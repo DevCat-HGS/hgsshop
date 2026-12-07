@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures";
 test.describe("descubrimiento de productos", () => {
   test("la portada busca en el catálogo mientras se escribe", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(/ADSOFT/);
+    await expect(page).toHaveTitle(/DEVCAT-HGS/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Software que se\s*puede probar/);
 
     const buscador = page.locator("#buscador");
@@ -76,7 +76,7 @@ test.describe("descubrimiento de productos", () => {
     await expect(page.getByText("Bajo cotización").first()).toBeVisible();
     await expect(page.getByText("Demo aún no disponible")).toBeVisible();
     await expect(page.getByRole("link", { name: /Abrir demo/ })).toHaveCount(0);
-    await expect(page).toHaveTitle("FlowAuto · ADSOFT");
+    await expect(page).toHaveTitle("FlowAuto · DEVCAT-HGS");
   });
 
   test("una idea en exploración no aparenta ser un producto", async ({ page }) => {

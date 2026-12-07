@@ -93,7 +93,7 @@ function DemoView({ product }: { product: Product }) {
     <div className="flex h-dvh flex-col bg-bg">
       <div data-ui role="note" aria-label="Entorno de demostración" className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-surface px-3 py-2 sm:px-4">
         <Link to={`/productos/${product.slug}`} className="flex items-center gap-2 rounded-sm text-sm font-semibold text-text-muted hover:text-text">
-          <LogoMark className="size-5" />
+          <LogoMark className="size-6" />
           <span>
             <span className="sr-only">Volver a </span>
             {product.name}
@@ -249,7 +249,7 @@ function DataDialog({ open, onClose, product, onChanged }: { open: boolean; onCl
     try {
       const backup = JSON.parse(await file.text());
       if (backup?.app !== "hgs-demo" || typeof backup.data !== "object" || backup.data === null) {
-        setError("Ese archivo no es una copia de seguridad de una demo de ADSOFT.");
+        setError("Ese archivo no es una copia de seguridad de una demo de DEVCAT-HGS.");
         return;
       }
       if (backup.product !== slug) {

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/layout/Logo";
 import { site } from "@/config/site";
+import { GithubIcon, LinkedinIcon } from "@/components/icons";
 
 const columns = [
   {
@@ -43,6 +44,23 @@ export function Footer() {
           <a href={`mailto:${site.contact.email}`} className="text-[13px] text-text-muted transition-colors hover:text-brand">
             {site.contact.email}
           </a>
+          <div className="mt-1 flex items-center gap-3">
+            {[
+              { href: site.social.github, label: "GitHub de DevCat-HGS", Icon: GithubIcon },
+              { href: site.social.linkedin, label: "LinkedIn de Harol Guerrero Salgado", Icon: LinkedinIcon },
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="flex size-10 items-center justify-center rounded-full border border-border-strong text-text-muted transition-colors hover:border-brand hover:text-brand"
+              >
+                <Icon className="size-[18px]" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
 
         {columns.map((column) => (

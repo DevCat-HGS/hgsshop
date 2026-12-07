@@ -17,7 +17,7 @@ function navLinkClasses({ isActive }: { isActive: boolean }) {
   }`;
 }
 
-/** Barra lisa: marca, tres enlaces y una acción. Fondo sólido al hacer scroll; sin vidrio ni líneas. */
+/** Barra lisa: marca, tres enlaces y una acción. Al hacer scroll se despega 1rem del borde superior y queda como una píldora redondeada. */
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -37,56 +37,66 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const floating = isScrolled || isMenuOpen;
+
   return (
-    <header className={`sticky top-0 z-40 transition-colors duration-200 ${isScrolled || isMenuOpen ? "bg-bg" : "bg-transparent"}`}>
-      <Container className="flex h-16 items-center justify-between gap-6">
-        <NavLink to="/" aria-label="ADSOFT, inicio" className="rounded-sm">
-          <Logo />
-        </NavLink>
-
-        <div className="hidden items-center gap-2 md:flex">
-          <nav aria-label="Navegación principal" className="flex items-center gap-1">
-            {navLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} className={navLinkClasses}>
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
-          <Button to="/desarrollo-a-medida" size="sm" className="ml-3">
-            Solicitar cotización
-          </Button>
-        </div>
-
-        <button
-          type="button"
-          className="press -mr-2 rounded-sm p-2 text-text md:hidden"
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-nav"
-          aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
-          onClick={() => setIsMenuOpen((open) => !open)}
+    <header className="pointer-events-none sticky top-0 z-40 h-16">
+      <Container>
+        <div
+          className={`pointer-events-auto mx-auto flex flex-col overflow-hidden border px-4 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out ${
+            floating
+              ? "translate-y-4 rounded-[1.75rem] border-border-strong bg-bg/95 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)]"
+              : "translate-y-1 rounded-[1.75rem] border-transparent bg-transparent"
+          }`}
         >
-          {isMenuOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
-        </button>
-      </Container>
+          <div className="flex h-14 items-center justify-between gap-6">
+            <NavLink to="/" aria-label="DEVCAT-HGS, inicio" className="rounded-sm">
+              <Logo compact={floating} />
+            </NavLink>
 
-      {isMenuOpen && (
-        <nav id="mobile-nav" aria-label="Navegación principal (móvil)" className="bg-bg md:hidden">
-          <Container className="flex flex-col gap-1 pb-6 pt-2">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) => `rounded-sm px-3 py-3 text-lg font-semibold ${isActive ? "bg-surface text-text" : "text-text-muted"}`}
-              >
-                {link.label}
-              </NavLink>
-            ))}
-            <Button to="/desarrollo-a-medida" className="mt-3">
-              Solicitar cotización
-            </Button>
-          </Container>
-        </nav>
-      )}
+            <div className="hidden items-center gap-2 md:flex">
+              <nav aria-label="Navegación principal" className="flex items-center gap-1">
+                {navLinks.map((link) => (
+                  <NavLink key={link.to} to={link.to} className={navLinkClasses}>
+                    {link.label}
+                  </NavLink>
+                ))}
+              </nav>
+              <Button to="/desarrollo-a-medida" size="sm" className="ml-3">
+                Solicitar cotización
+              </Button>
+            </div>
+
+            <button
+              type="button"
+              className="press -mr-2 rounded-sm p-2 text-text md:hidden"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav"
+              aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              {isMenuOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
+            </button>
+          </div>
+
+          {isMenuOpen && (
+            <nav id="mobile-nav" aria-label="Navegación principal (móvil)" className="flex flex-col gap-1 pb-4 md:hidden">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  className={({ isActive }) => `rounded-xl px-3 py-3 text-lg font-semibold ${isActive ? "bg-surface text-text" : "text-text-muted"}`}
+                >
+                  {link.label}
+                </NavLink>
+              ))}
+              <Button to="/desarrollo-a-medida" className="mt-3">
+                Solicitar cotización
+              </Button>
+            </nav>
+          )}
+        </div>
+      </Container>
     </header>
   );
 }

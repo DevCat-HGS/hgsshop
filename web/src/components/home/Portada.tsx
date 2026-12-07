@@ -1,131 +1,115 @@
-import { useEffect, useRef, type CSSProperties } from "react";
 import type { Product } from "@/types/product";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { StatusBoard } from "@/components/home/StatusBoard";
-import { TaskProFrame, QuoteFrame, ReceivedFrame, SearchFrame } from "@/components/home/ReelFrames";
+import devcatLogo from "@/assets/media/devcat-logo.webp";
 import { ArrowRightIcon } from "@/components/icons";
 
-// Pasos de la tira: catálogo → solicitud de cotización → TaskPro. Cada uno ocupa una pantalla de scroll.
-const STEPS = 3;
-const HEADER_HEIGHT = 64;
-// Alto de un fotograma: 35vw de ancho en 16:9. Los asomos del anterior y el siguiente miden 60 px + 24 de hueco.
-const FRAME_HEIGHT = "19.6875vw";
-
 /**
- * S1 · Portada. Dirección "product-performs", héroe "frase partida por un marco": la frase se abre a los
- * dos bordes y en el centro corre una tira de fragmentos reales de la plataforma. En escritorio el
- * escenario queda fijo durante tres pantallas y cada gesto de scroll avanza un fotograma (con un punto
- * de encaje por paso); la frase no se mueve. En móvil se muestra solo el estado del catálogo.
+ * S1 · Portada. Héroe en dos columnas: a la izquierda la promesa y las acciones, a la derecha la mascota
+ * de DEVCAT-HGS programando. Sin scroll secuestrado: la portada es una pantalla normal.
  */
 export function Portada({ products, ideaCount }: { products: Product[]; ideaCount: number }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const reel = reelRef.current;
-    if (!section || !reel) return;
-
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    let frame = 0;
-
-    // El progreso se escribe como variable CSS en la tira: sin re-renderizar React en cada scroll.
-    const update = () => {
-      frame = 0;
-      if (!desktop.matches) return;
-      const step = window.innerHeight - HEADER_HEIGHT;
-      const scrolled = HEADER_HEIGHT - section.getBoundingClientRect().top;
-      reel.style.setProperty("--reel", String(Math.min(STEPS - 1, Math.max(0, scrolled / step))));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    desktop.addEventListener("change", update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      desktop.removeEventListener("change", update);
-    };
-  }, []);
-
-  const frames = [
-    <SearchFrame key="buscar" />,
-    <StatusBoard key="estado" products={products} ideaCount={ideaCount} compact />,
-    <QuoteFrame key="cotizar" />,
-    <TaskProFrame key="taskpro" />,
-    <ReceivedFrame key="recibido" />,
+  const stats = [
+    { value: products.length, label: "aplicaciones" },
+    { value: ideaCount, label: "ideas en camino" },
   ];
 
   return (
-    <section ref={sectionRef} id="portada" aria-labelledby="portada-titulo" className="relative lg:h-[calc((100svh-4rem)*3)]">
-      {/* Un punto de encaje por fotograma: cada gesto de scroll avanza la tira un paso. */}
-      {Array.from({ length: STEPS }, (_, index) => (
+    <section
+      id="portada"
+      aria-labelledby="portada-titulo"
+      className="relative flex min-h-[calc(100svh-4rem)] snap-start items-center overflow-hidden py-12 lg:py-0"
+    >
+      {/* Fondo: resplandores estáticos y rejilla que se desvanece hacia los bordes. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div
-          key={index}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 hidden h-0 snap-start lg:block"
-          style={{ top: `calc((100svh - 4rem) * ${index})` }}
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 40% 55% at 75% 50%, color-mix(in srgb, var(--color-brand) 18%, transparent), transparent 70%), radial-gradient(ellipse 30% 35% at 10% 90%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%)",
+          }}
         />
-      ))}
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(var(--color-text) 1px, transparent 1px), linear-gradient(90deg, var(--color-text) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage: "radial-gradient(ellipse at 70% 50%, black 20%, transparent 70%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 70% 50%, black 20%, transparent 70%)",
+          }}
+        />
+      </div>
 
-      <div className="flex min-h-[calc(100svh-4rem)] flex-col justify-between lg:sticky lg:top-16 lg:h-[calc(100svh-4rem)]">
-        <Container className="relative flex flex-1 flex-col justify-center py-10 lg:py-0">
-          <h1
-            id="portada-titulo"
-            className="font-display flex flex-col text-[11vw] text-text lg:flex-row lg:items-center lg:justify-between lg:text-[clamp(2.5rem,3.6vw,4rem)]"
+      <Container className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+        <div className="flex flex-col items-start">
+          <p
+            data-reveal
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-3.5 py-1.5 text-[13px] text-text-muted"
           >
-            <span data-reveal>Software que se</span>
-            <span data-reveal className="self-end lg:self-auto">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent/60 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-2 rounded-full bg-accent" />
+            </span>
+            Demos que se prueban aquí mismo
+          </p>
+
+          <h1 id="portada-titulo" className="font-display text-[11vw] leading-[1.02] text-text sm:text-6xl lg:text-[clamp(3rem,5vw,5rem)]">
+            <span data-reveal className="block">
+              Software que se
+            </span>
+            <span data-reveal className="block bg-gradient-to-r from-brand-soft via-brand to-accent bg-clip-text text-transparent">
               puede probar
             </span>
           </h1>
 
-          <div data-reveal className="mt-8 aspect-[4/3] lg:hidden">
-            <StatusBoard products={products} ideaCount={ideaCount} compact />
-          </div>
-
-          <div
-            data-reveal
-            className="absolute left-1/2 top-1/2 hidden w-[35vw] -translate-x-1/2 -translate-y-1/2 overflow-hidden lg:block"
-            style={{ height: `calc(${FRAME_HEIGHT} + 168px)` }}
-          >
-            <div
-              ref={reelRef}
-              data-reel
-              className="flex flex-col gap-6 will-change-transform"
-              style={
-                {
-                  "--reel": 0,
-                  transform: `translateY(calc(84px - (var(--reel) + 1) * (${FRAME_HEIGHT} + 24px)))`,
-                } as CSSProperties
-              }
-            >
-              {frames.map((content, index) => (
-                <div key={index} className="shrink-0" style={{ height: FRAME_HEIGHT }}>
-                  {content}
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-
-        <Container className="flex flex-col gap-6 pb-12 sm:flex-row sm:items-end sm:justify-between lg:pb-16">
-          <p data-reveal className="max-w-md text-lg text-pretty text-text">
-            Aplicaciones para negocios, cada una con su etapa real. Las que tienen demo se usan aquí mismo; las demás, te
-            las muestro o las construimos a tu medida.
+          <p data-reveal className="mt-6 max-w-lg text-lg text-pretty text-text-muted">
+            Aplicaciones para negocios, cada una con su etapa real. Las que tienen demo se usan aquí mismo; las demás, te las
+            muestro o las construimos a tu medida.
           </p>
-          <Button to="/productos" size="lg" className="self-start sm:self-auto">
-            Ver el catálogo
-            <ArrowRightIcon className="size-4" aria-hidden="true" />
-          </Button>
-        </Container>
-      </div>
+
+          <div data-reveal className="mt-8 flex flex-wrap items-center gap-3">
+            <Button to="/productos" size="lg">
+              Ver el catálogo
+              <ArrowRightIcon className="size-4" aria-hidden="true" />
+            </Button>
+            <Button to="/desarrollo-a-medida" variant="secondary" size="lg">
+              Pedir a medida
+            </Button>
+          </div>
+
+          <dl data-reveal className="mt-10 flex gap-10">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="flex items-baseline gap-2">
+                  <span className="font-display text-4xl text-text">{stat.value}</span>
+                  <span className="text-sm text-text-subtle">{stat.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div data-reveal className="relative mx-auto w-full max-w-[40rem]">
+          <img
+            src={devcatLogo}
+            width={1100}
+            height={596}
+            alt="DevCat-HGS: logo de un gato negro con ojos azules sobre el símbolo de código, y el lema desarrollo de software a tu medida"
+            fetchPriority="high"
+            className="h-auto w-full"
+            style={{
+              maskImage:
+                "linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)",
+              maskComposite: "intersect",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)",
+              WebkitMaskComposite: "source-in",
+            }}
+          />
+        </div>
+      </Container>
     </section>
   );
 }

@@ -7,8 +7,8 @@
 
 export const site = {
   brand: {
-    name: "ADSOFT",
-    shortName: "ADSOFT",
+    name: "DEVCAT-HGS",
+    shortName: "DEVCAT-HGS",
     tagline: "Software a medida para quienes construyen un negocio digital",
   },
 
@@ -25,6 +25,11 @@ export const site = {
   /** Los formularios se envían al admin del portafolio, que los guarda y manda los correos (ver lib/formEndpoint.ts). */
   forms: {
     endpoint: "https://admin.hgsportafolio.site/api/shop-form",
+  },
+
+  social: {
+    github: "https://github.com/DevCat-HGS",
+    linkedin: "https://www.linkedin.com/in/harol-guerrero-salgado-498a60354/",
   },
 
   contact: {
