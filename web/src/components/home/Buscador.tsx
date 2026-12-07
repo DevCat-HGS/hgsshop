@@ -86,7 +86,7 @@ export function Buscador() {
             {hasTerms && results.length > 0 && (
               <Link
                 to={`/productos?q=${encodeURIComponent(query.trim())}`}
-                className="mt-5 inline-flex items-center gap-1.5 text-base font-semibold text-brand underline-offset-4 hover:underline"
+                className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-brand underline-offset-4 hover:underline"
               >
                 Ver todos los resultados en el catálogo
                 <ArrowRightIcon className="size-4" aria-hidden="true" />

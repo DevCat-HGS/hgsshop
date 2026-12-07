@@ -18,9 +18,9 @@ export function LogoMark({ className = "size-10" }: { className?: string }) {
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-3">
-      <LogoMark className={`transition-[width,height] duration-300 ${compact ? "size-10" : "size-12"}`} />
+      <LogoMark className={`transition-[width,height] duration-150 ${compact ? "size-10" : "size-12"}`} />
       <span
-        className={`font-display origin-left whitespace-nowrap pt-2 text-[1.7rem] font-bold leading-none tracking-tight transition-transform duration-300 ${
+        className={`font-display origin-left whitespace-nowrap pt-2 text-[1.7rem] font-bold leading-none tracking-tight transition-transform duration-150 ${
           compact ? "scale-[0.86]" : "scale-100"
         }`}
       >

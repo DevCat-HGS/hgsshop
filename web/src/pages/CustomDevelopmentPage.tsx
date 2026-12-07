@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { seoFor } from "@/data/seo";
 import { getProducts } from "@/lib/catalog";
 import type { Product } from "@/types/product";
 import { Container } from "@/components/ui/Container";
@@ -32,12 +33,7 @@ const scope = [
 ];
 
 export function CustomDevelopmentPage() {
-  useDocumentHead({
-    title: "Desarrollo a medida",
-    description:
-      "Aplicaciones, automatizaciones e integraciones diseñadas para tu negocio. Cuéntame el problema y recibe una propuesta con alcance, tiempos y costo.",
-    path: "/desarrollo-a-medida",
-  });
+  useDocumentHead(seoFor("/desarrollo-a-medida"));
 
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState<Product[] | null>(null);

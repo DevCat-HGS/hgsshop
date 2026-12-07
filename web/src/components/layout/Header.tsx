@@ -43,7 +43,7 @@ export function Header() {
     <header className="pointer-events-none sticky top-0 z-40 h-16">
       <Container>
         <div
-          className={`pointer-events-auto mx-auto flex flex-col overflow-hidden border px-4 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out ${
+          className={`pointer-events-auto mx-auto flex flex-col overflow-hidden border px-4 transition-[transform,background-color,border-color,box-shadow] duration-150 ease-out ${
             floating
               ? "translate-y-4 rounded-[1.75rem] border-border-strong bg-bg/95 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)]" // taste-skill-ignore: dirección visual pedida por el cliente (ver docs/marca/identidad.md)
               : "translate-y-1 rounded-[1.75rem] border-transparent bg-transparent"

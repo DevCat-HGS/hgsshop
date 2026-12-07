@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { seoFor } from "@/data/seo";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -12,12 +13,7 @@ const levels = [1, 2, 3] as FlowLevel[];
 
 /** Ejemplos de FlowAuto: qué módulos existen, qué hace cada uno y cómo crece la complejidad. */
 export function FlowAutoExamplesPage() {
-  useDocumentHead({
-    title: "Ejemplos de FlowAuto",
-    description:
-      "Ejemplos de automatizaciones dibujadas módulo a módulo, en tres niveles de complejidad: de un formulario a una hoja de cálculo hasta flujos con varios sistemas, ramas y reintentos.",
-    path: "/productos/flowauto/ejemplos",
-  });
+  useDocumentHead(seoFor("/productos/flowauto/ejemplos"));
 
   // Un nivel a la vez: así la página no abruma. El enlace #nivel-2 abre ese nivel directamente.
   const [level, setLevel] = useState<FlowLevel>(() => {

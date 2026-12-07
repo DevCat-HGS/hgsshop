@@ -1,15 +1,13 @@
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { seoFor } from "@/data/seo";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { site } from "@/config/site";
+import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export function ContactPage() {
-  useDocumentHead({
-    title: "Contacto",
-    description: `Escríbele a ${site.brand.name} para consultas sobre productos, colaboraciones o cualquier otra pregunta.`,
-    path: "/contacto",
-  });
+  useDocumentHead(seoFor("/contacto"));
 
   return (
     <Container className="grid grid-cols-1 gap-12 pb-14 pt-8 sm:pt-12 lg:grid-cols-[1fr_1.4fr]">
@@ -22,9 +20,17 @@ export function ContactPage() {
 
         <dl className="mt-8 flex flex-col gap-5">
           <div>
+            <dt className="text-[15px] font-semibold text-text-muted">WhatsApp</dt>
+            <dd className="mt-1">
+              <a href={whatsappUrl(whatsappMessage())} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-base font-semibold text-text hover:underline">
+                {site.contact.whatsapp.display}
+              </a>
+            </dd>
+          </div>
+          <div>
             <dt className="text-[15px] font-semibold text-text-muted">Correo</dt>
             <dd className="mt-1">
-              <a href={`mailto:${site.contact.email}`} className="text-sm text-text hover:underline">
+              <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center text-sm text-text hover:underline">
                 {site.contact.email}
               </a>
             </dd>
@@ -32,7 +38,7 @@ export function ContactPage() {
           <div>
             <dt className="text-[15px] font-semibold text-text-muted">Portafolio</dt>
             <dd className="mt-1">
-              <a href={site.owner.portfolioUrl} target="_blank" rel="noreferrer" className="text-sm text-text hover:underline">
+              <a href={site.owner.portfolioUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm text-text hover:underline">
                 {site.owner.portfolioUrl.replace("https://", "")}
               </a>
             </dd>

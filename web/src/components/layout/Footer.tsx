@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/layout/Logo";
 import { site } from "@/config/site";
-import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/icons";
+import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 
 const columns = [
   {
@@ -30,7 +31,7 @@ const columns = [
 ];
 
 const currentYear = new Date().getFullYear();
-const linkClasses = "text-sm text-text-muted transition-colors hover:text-text";
+const linkClasses = "inline-flex items-center text-sm text-text-muted transition-colors hover:text-text pointer-coarse:min-h-11";
 
 /** S11 · Footer. En la portada es el destino del último scroll, tras el cierre (snap-end). */
 export function Footer() {
@@ -41,11 +42,12 @@ export function Footer() {
         <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
           <Logo />
           <p className="max-w-xs text-sm text-pretty text-text-muted">{site.brand.tagline}.</p>
-          <a href={`mailto:${site.contact.email}`} className="text-[13px] text-text-muted transition-colors hover:text-brand">
+          <a href={`mailto:${site.contact.email}`} className="inline-flex items-center text-[13px] text-text-muted transition-colors hover:text-brand pointer-coarse:min-h-11">
             {site.contact.email}
           </a>
           <div className="mt-1 flex items-center gap-3">
             {[
+              { href: whatsappUrl(whatsappMessage()), label: "Escribir por WhatsApp", Icon: WhatsappIcon },
               { href: site.social.github, label: "GitHub de DevCat-HGS", Icon: GithubIcon },
               { href: site.social.linkedin, label: "LinkedIn de Harol Guerrero Salgado", Icon: LinkedinIcon },
             ].map(({ href, label, Icon }) => (
@@ -66,7 +68,7 @@ export function Footer() {
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>
             <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-text-subtle">{column.title}</p>
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col gap-2.5 pointer-coarse:gap-0">
               {column.links.map((link) => (
                 <li key={link.label}>
                   {"external" in link && link.external ? (

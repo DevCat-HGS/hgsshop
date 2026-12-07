@@ -1,0 +1,49 @@
+// Escribe una copia de dist/index.html por cada ruta indexable (/productos, cada ficha, las páginas fijas)
+// con su propio título, descripción, canonical y Open Graph. Es una SPA sin servidor: sin esto, compartir el
+// enlace de un producto en WhatsApp o LinkedIn muestra siempre la vista previa de la portada, porque esos
+// rastreadores no ejecutan JavaScript. La app, al arrancar, vuelve a poner los mismos valores (useDocumentHead).
+// Netlify sirve un archivo existente antes que una regla de redirección 200, así que /productos/<slug> sale de
+// aquí; una ficha inexistente cae en dist/404.html con estado 404 real.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { products } from "../src/data/products.ts";
+import { productSeo, staticPageSeo, type PageSeo } from "../src/data/seo.ts";
+import { site } from "../src/config/site.ts";
+
+const dist = new URL("../dist/", import.meta.url);
+const template = readFileSync(new URL("index.html", dist), "utf8");
+
+const escapeAttr = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function replaceOnce(html: string, pattern: RegExp, replacement: string, what: string): string {
+  if (!pattern.test(html)) throw new Error(`prerender: no encontré ${what} en dist/index.html`);
+  return html.replace(pattern, () => replacement);
+}
+
+function render(page: PageSeo): string {
+  const title = escapeAttr(`${page.title} · ${site.brand.name}`);
+  const description = escapeAttr(page.description);
+  const url = `${site.url}${page.path}`;
+  let html = template;
+  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`, "<title>");
+  html = replaceOnce(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${description}" />`, "meta description");
+  html = replaceOnce(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${url}" />`, "canonical");
+  html = replaceOnce(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${title}" />`, "og:title");
+  html = replaceOnce(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${description}" />`, "og:description");
+  html = replaceOnce(html, /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`, "og:url");
+  html = replaceOnce(html, /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${title}" />`, "twitter:title");
+  html = replaceOnce(html, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${description}" />`, "twitter:description");
+  return html;
+}
+
+const pages = [...staticPageSeo, ...products.map(productSeo)];
+for (const page of pages) {
+  const folder = new URL(`.${page.path}/`, dist);
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(new URL("index.html", folder), render(page));
+}
+
+// Si algo no se escribió, el build falla: mejor eso que publicar fichas que responden 404.
+for (const page of pages) {
+  if (!existsSync(new URL(`.${page.path}/index.html`, dist))) throw new Error(`prerender: falta ${page.path}`);
+}
+console.log(`prerender: ${pages.length} rutas con su propio título y descripción`);

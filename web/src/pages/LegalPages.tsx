@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { seoFor } from "@/data/seo";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/config/site";
 
@@ -18,11 +19,7 @@ function LegalLayout({ title, children }: { title: string; children: ReactNode }
 }
 
 export function PrivacyPage() {
-  useDocumentHead({
-    title: "Aviso de privacidad",
-    description: `Qué datos recoge ${site.brand.name}, para qué y cómo puedes pedir que se eliminen.`,
-    path: "/privacidad",
-  });
+  useDocumentHead(seoFor("/privacidad"));
 
   return (
     <LegalLayout title="Aviso de privacidad">
@@ -70,11 +67,7 @@ export function PrivacyPage() {
 }
 
 export function TermsPage() {
-  useDocumentHead({
-    title: "Términos del servicio",
-    description: `Condiciones de uso del catálogo y de las demos de ${site.brand.name}.`,
-    path: "/terminos",
-  });
+  useDocumentHead(seoFor("/terminos"));
 
   return (
     <LegalLayout title="Términos del servicio">

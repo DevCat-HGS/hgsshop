@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { seoFor } from "@/data/seo";
 import { getCategories, getProducts } from "@/lib/catalog";
 import { statusLabels } from "@/lib/format";
 import type { Category } from "@/types/category";
@@ -25,11 +26,7 @@ function sortProducts(products: Product[], sort: SortOption): Product[] {
 }
 
 export function CatalogPage() {
-  useDocumentHead({
-    title: "Catálogo de productos",
-    description: "Explora aplicaciones y herramientas de software por categoría y estado: disponibles, en desarrollo, prototipos o bajo cotización.",
-    path: "/productos",
-  });
+  useDocumentHead(seoFor("/productos"));
 
   const [searchParams, setSearchParams] = useSearchParams();
   const urlQuery = searchParams.get("q") ?? "";

@@ -133,13 +133,18 @@ oculto, y con movimiento reducido solo hay fundido.
 ### Contacto siempre a mano e información a un clic
 
 - **Botón flotante "Contáctame"** (`components/layout/ContactFab.tsx`, montado en `Layout`): aparece tras 240 px de
-  scroll al borde derecho y abre un panel con las vías rápidas (cotización, mensaje, correo). Se oculta en
-  `/contacto` y `/desarrollo-a-medida`, y no existe dentro de las demos (usan su propio marco). Cuando haya
-  número de WhatsApp en `site.contact`, es la primera opción que añadir.
+  scroll al borde derecho y abre un panel con las vías rápidas: **WhatsApp primero** (el mensaje lleva el nombre de la
+  página desde la que se escribe), cotización y correo. El número vive en `site.contact.whatsapp`; `lib/whatsapp.ts`
+  arma el enlace `wa.me`. WhatsApp también está en la ficha de cada producto, en `/contacto` y en el footer. Se oculta en
+  `/contacto` y `/desarrollo-a-medida`, y no existe dentro de las demos (usan su propio marco). 
 - **Menos texto de entrada:** las fichas muestran el primer párrafo, 3 beneficios, 4 características y 2
   limitaciones, y el resto tras "Ver más" (`InfoList`, `Description`). `/desarrollo-a-medida` pone el formulario
   primero y deja los tipos de proyecto, el proceso y el alcance en un desplegable. Los ejemplos de FlowAuto
   muestran un nivel a la vez. Criterio: el visitante decide cuánto lee; nada importante queda enterrado.
+- **Teléfonos:** se revisó a 360 y 390 px (13 páginas): ninguna tiene scroll horizontal. Las zonas táctiles
+  pequeñas (footer, migas de pan, "Ver más", barra de las demos) se agrandan con la variante `pointer-coarse:` de Tailwind,
+  que solo actúa en pantallas táctiles: en escritorio no cambia nada. `Btn` del kit de las demos sube a 40–44 px de alto en
+  táctil. Las tarjetas son un solo enlace (`after:absolute after:inset-0`), así que toda la tarjeta es zona táctil.
 - **Sin huecos:** las portadas de página usan altura natural (antes algunas ocupaban toda la pantalla y dejaban
   vacíos). Las cuadrículas se llenan por completo (p. ej. 3 + 2 tarjetas con `col-span`) y las columnas cortas
   junto a un formulario largo son `sticky`.
@@ -242,14 +247,12 @@ páginas `/demos/*` llevan `noindex` (meta y cabecera `X-Robots-Tag`) y están f
 - **404 reales:** `netlify.toml` solo sirve la app con 200 en las rutas conocidas; cualquier otra URL recibe
   `404.html` (copia de `index.html`) con estado 404 real.
 
+- **Vista previa propia por página (prerender de las cabeceras):** `scripts/prerender-routes.ts`, en el build, escribe una copia de `dist/index.html` por cada ruta indexable (el catálogo, cada ficha y las páginas fijas) con su título, descripción, canonical y Open Graph. Los textos salen de `src/data/seo.ts`, que usan también las páginas (`useDocumentHead`), así que build y navegador no se desincronizan. Resultado: compartir `/productos/imeon` en WhatsApp o LinkedIn muestra el título y la descripción de Imeon y no los de la portada. Netlify sirve un archivo existente antes que una regla 200, por eso `netlify.toml` ya no tiene regla para `/productos/*`: una ficha inexistente da un 404 real. Si falta alguna ruta, el build falla.
+
 **Limitaciones abiertas:**
-- Es una SPA sin SSR. Google ejecuta JavaScript y verá títulos y contenido; otros buscadores y las
-  vistas previas de redes sociales ven solo los metadatos por defecto de `index.html`. Si las fichas de
-  producto deben posicionar o compartirse con vista previa propia, el siguiente paso es prerenderizar
-  las rutas del catálogo en el build.
-- Un slug inexistente bajo `/productos/*` responde 200 (el servidor no conoce el catálogo); la app muestra
-  la página 404 con `noindex`. Se resuelve junto con el prerender.
-- No hay datos estructurados (schema.org): se añadirán solo cuando haya precios y disponibilidad reales.
+- Sigue siendo una SPA sin SSR: el prerender solo reescribe las cabeceras (título, descripción, Open Graph), no el cuerpo. Google ejecuta JavaScript y ve el contenido; los rastreadores sociales ven las cabeceras propias. **La imagen para compartir es la misma de la marca (`og.jpg`) en todas las páginas**: una imagen por producto exigiría generarla en el build.
+- Un slug inexistente bajo `/demos/*` responde 200 (las demos no se prerenderizan: llevan `noindex`); la app muestra la página 404.
+- No hay datos estructurados (schema.org) de producto: se añadirán solo cuando haya precios y disponibilidad reales en todos (Imeon ya los tiene).
 
 ## Seguridad
 

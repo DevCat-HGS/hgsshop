@@ -8,7 +8,7 @@ function MoreToggle({ expanded, hidden, onClick }: { expanded: boolean; hidden: 
       type="button"
       onClick={onClick}
       aria-expanded={expanded}
-      className="press mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:text-brand-hover"
+      className="press mt-2 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand hover:text-brand-hover"
     >
       {expanded ? "Ver menos" : `Ver ${hidden} más`}
       <ChevronDownIcon className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />

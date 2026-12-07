@@ -25,7 +25,7 @@ export function Btn({
   type = "button",
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; size?: "sm" | "md" }) {
-  const sizes = size === "sm" ? "px-2.5 py-1 text-[13px]" : "px-3.5 py-2 text-sm";
+  const sizes = size === "sm" ? "px-2.5 py-1 text-[13px] pointer-coarse:min-h-10" : "px-3.5 py-2 text-sm pointer-coarse:min-h-11";
   return (
     <button
       type={type}

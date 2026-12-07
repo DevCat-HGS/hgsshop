@@ -96,7 +96,7 @@ function DemoView({ product }: { product: Product }) {
   return (
     <div style={theme ? themeStyle(theme) : undefined} className="flex h-dvh flex-col bg-bg">
       <div data-ui role="note" aria-label="Entorno de demostración" className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-surface px-3 py-2 sm:px-4">
-        <Link to={`/productos/${product.slug}`} className="flex items-center gap-2 rounded-sm text-sm font-semibold text-text-muted hover:text-text">
+        <Link to={`/productos/${product.slug}`} className="flex items-center gap-2 rounded-sm text-sm font-semibold text-text-muted hover:text-text pointer-coarse:min-h-10">
           <LogoMark className="size-6" />
           <span>
             <span className="sr-only">Volver a </span>
@@ -114,7 +114,7 @@ function DemoView({ product }: { product: Product }) {
           <Btn variant="ghost" size="sm" onClick={() => setDataOpen(true)}>
             Tus datos
           </Btn>
-          <Button to={`/desarrollo-a-medida?producto=${product.slug}`} size="sm" className="ml-1 !py-1 !text-[13px]">
+          <Button to={`/desarrollo-a-medida?producto=${product.slug}`} size="sm" className="ml-1 !py-1 !text-[13px] pointer-coarse:min-h-10">
             Cotizar
           </Button>
         </div>

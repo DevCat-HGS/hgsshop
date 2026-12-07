@@ -34,6 +34,8 @@ export const site = {
 
   contact: {
     email: "hdevelopergs@gmail.com",
+    /** WhatsApp de contacto: es el mismo que ya publica el portafolio. `number` va sin "+" ni espacios (formato wa.me). */
+    whatsapp: { number: "573215634429", display: "+57 321 563 4429" },
   },
 
   locale: {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { productSeo } from "@/data/seo";
 import { getCategoryBySlug, getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { commercialModelLabels, formatPrice } from "@/lib/format";
 import { trackEvent } from "@/lib/analytics";
@@ -22,7 +23,8 @@ import { CheckList, DetailSection, LimitationsList } from "@/components/product/
 import { Lifecycle } from "@/components/product/Lifecycle";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { site } from "@/config/site";
-import { ArrowRightIcon, ExternalLinkIcon } from "@/components/icons";
+import { ArrowRightIcon, ExternalLinkIcon, WhatsappIcon } from "@/components/icons";
+import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 
 type LoadState = { status: "loading" } | { status: "not_found" } | { status: "ready"; product: Product; category?: Category; related: Product[] };
 
@@ -72,11 +74,7 @@ function ProductDetailSkeleton() {
 }
 
 function ProductDetail({ product, category, related }: { product: Product; category?: Category; related: Product[] }) {
-  useDocumentHead({
-    title: product.name,
-    description: product.shortDescription,
-    path: `/productos/${product.slug}`,
-  });
+  useDocumentHead(productSeo(product));
 
   useEffect(() => {
     trackEvent("product_viewed", { product: product.slug, status: product.status });
@@ -234,8 +232,9 @@ function ProductDetail({ product, category, related }: { product: Product; categ
                   {isReadyToSell ? "Contratar" : isIdea ? "Me interesa" : "Solicitar cotización"}
                 </Button>
               )}
-              <Button to="/contacto" variant="ghost" className="mt-2 w-full">
-                {isIdea ? "Proponer cómo lo usarías" : "Hablar con ventas"}
+              <Button to={whatsappUrl(whatsappMessage(product.name))} variant="secondary" className="mt-2 w-full">
+                <WhatsappIcon className="size-4" aria-hidden="true" />
+                {isIdea ? "Proponer cómo lo usarías" : "Escribir por WhatsApp"}
               </Button>
             </div>
 
@@ -281,7 +280,7 @@ function Description({ paragraphs }: { paragraphs: string[] }) {
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="press self-start text-[15px] font-semibold text-brand hover:text-brand-hover"
+          className="press inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-brand hover:text-brand-hover"
         >
           {expanded ? "Leer menos" : "Leer más"}
         </button>
