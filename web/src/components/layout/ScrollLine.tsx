@@ -31,7 +31,7 @@ export function ScrollLine() {
       id="cierre"
       aria-labelledby="cierre-titulo"
       data-slide
-      className="relative flex snap-start flex-col justify-center py-16"
+      className="relative flex flex-col justify-center py-16"
     >
       <Container>
         <h2 id="cierre-titulo" data-reveal className="font-display max-w-4xl text-[length:var(--text-step-head)] text-text">

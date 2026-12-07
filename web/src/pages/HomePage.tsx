@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
-import { useSlideDeck } from "@/hooks/useSlideDeck";
 import { getCategories, getProducts } from "@/lib/catalog";
 import type { Category } from "@/types/category";
 import type { Product } from "@/types/product";
@@ -23,7 +22,6 @@ export function HomePage() {
     path: "/",
   });
 
-  useSlideDeck();
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);

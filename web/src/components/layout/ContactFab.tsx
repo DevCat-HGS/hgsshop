@@ -17,6 +17,7 @@ const SHOW_AFTER = 240;
 export function ContactFab() {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [footerInView, setFooterInView] = useState(false);
   // El panel se recuerda con la ruta en la que se abrió: al navegar deja de contar como abierto, sin efectos.
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
@@ -28,6 +29,15 @@ export function ContactFab() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Con el footer a la vista el botón sobra (el footer ya trae WhatsApp y los enlaces) y taparía sus iconos.
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -44,7 +54,7 @@ export function ContactFab() {
   }, [open]);
 
   if (HIDDEN_ON.includes(pathname)) return null;
-  const visible = scrolled || open;
+  const visible = (scrolled && !footerInView) || open;
 
   return (
     <div

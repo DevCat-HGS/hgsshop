@@ -18,7 +18,7 @@ export function Portada({ products, ideaCount }: { products: Product[]; ideaCoun
     <section
       id="portada"
       aria-labelledby="portada-titulo"
-      className="relative flex min-h-[calc(100svh-4rem)] snap-start items-center overflow-hidden py-12 lg:py-0"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-12 lg:py-0"
     >
       {/* Fondo: resplandores estáticos y rejilla que se desvanece hacia los bordes. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

@@ -34,7 +34,7 @@ lib/validation.ts       reglas de formularios, puras: reutilizables en un backen
 lib/format.ts           etiquetas de estado, línea de vida, formato de precio
 lib/formEndpoint.ts     envío de formularios al admin del portafolio
 lib/analytics.ts        eventos comerciales, sin proveedor
-hooks/                  useDocumentHead (SEO por ruta), useFormSubmission, useSlideDeck, useReveal
+hooks/                  useDocumentHead (SEO por ruta), useFormSubmission, useReveal
 components/ui/          sistema de diseño: Button, StatusBadge, FormField, Accordion…
 components/product/     tarjeta, filtros, línea de vida, ilustraciones por categoría
 components/home/        secciones de la portada
@@ -109,17 +109,19 @@ producto actúa en la página en lugar de describirse. Hoja guardada en `.taste-
 - **Fondo:** aurora en CSS (solo `transform`) y grano fino de película (ruido SVG incrustado). Las
   partículas del diseño original se retiraron a pedido. Todo quieto con `prefers-reduced-motion`.
 
-### Portada en diapositivas
+### Portada por secciones
 
-S1 Portada es una pantalla normal en dos columnas (promesa y botones + `ServerStack`, una ilustración SVG animada); ya no tiene escenario
-fijo ni tira de fotogramas. Detalle en `docs/marca/identidad.md`. Las otras secciones son diapositivas de pantalla completa (`components/home/`, componente `Slide`), nombradas para poder
-referirse a ellas: S1 Portada, S2 Buscador, S3 Categorías, S4 Productos, S5 Demo, S6 Proceso, S7 Entregados, S8 A medida,
-S9 Preguntas, S10 Cierre y S11 Footer.
+S1 Portada es una pantalla de altura completa en dos columnas (promesa y botones + `ServerStack`, una ilustración SVG
+animada); ya no tiene escenario fijo ni tira de fotogramas. Detalle en `docs/marca/identidad.md`. Las demás secciones
+(`components/home/`, componente `Slide`) tienen **el alto de su contenido**, nombradas para poder referirse a ellas:
+S1 Portada, S2 Buscador, S3 Categorías, S4 Productos, S5 Demo, S6 Proceso, S7 Entregados, S8 A medida, S9 Preguntas,
+S10 Cierre y S11 Footer.
 
-- `useSlideDeck` activa `scroll-snap` nativo en escritorio: cada gesto encaja en la siguiente sección, S10 se
-  detiene y el footer (`snap-end`) pide un scroll más. No se intercepta la rueda ni el teclado.
-- Si en la pantalla actual alguna sección no cabe entera, el encaje pasa de obligatorio a proximidad para no
-  dejar contenido inalcanzable (en 1440×900 caben todas).
+- **Sin encaje de scroll.** Antes la portada usaba `scroll-snap` (`useSlideDeck`, `snap-start`, `snap-end` en el footer). Se
+  retiró: con secciones del alto de su contenido ya no aporta, y el encaje podía dejar el footer "levantado" con espacio
+  vacío debajo. Ahora el scroll es libre y el footer es siempre lo último de la página.
+- **Footer corto** (`components/layout/Footer.tsx`): una sola franja de ~80 px en escritorio (marca, cinco enlaces y las redes,
+  con WhatsApp) y ~220 px en móvil. El botón flotante "Contáctame" se oculta mientras el footer está a la vista.
 - S10 Cierre existe solo en la portada. Las páginas interiores tienen un botón Volver (`BackButton`): un paso
   atrás en el historial, o la página padre si se entró directo.
 
