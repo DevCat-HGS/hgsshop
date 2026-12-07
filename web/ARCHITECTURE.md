@@ -100,8 +100,8 @@ producto actúa en la página en lugar de describirse. Hoja guardada en `.taste-
   comprueba; las excepciones intencionales llevan `taste-skill-ignore` con su motivo.
 - **Fragmentos de interfaz (`data-ui`):** la portada muestra piezas reales de la plataforma (tablero de
   estado, buscador, TaskPro) con sus propias convenciones de interfaz.
-- **Isotipos en lugar de fotos:** cada producto tiene su isotipo (`ProductIcon`): los de las cuatro apps son
-  los de sus demos; FlowAuto y las ideas tienen el suyo en el mismo idioma. Fuera de las demos solo usan la
+- **Isotipos en lugar de fotos:** cada producto tiene su isotipo (`ProductIcon`): los de las primeras cuatro apps son
+  los de sus demos (las cuatro nuevas usan un glifo marcador hasta que lleguen los iconos definitivos); FlowAuto y las ideas tienen el suyo en el mismo idioma. Fuera de las demos solo usan la
   paleta y el color dice qué es: Ice Blue el software que existe, Emerald Mint el servicio a medida, Steel
   Blue las ideas. Dentro de su demo cada app conserva su acento. El sitio no lleva fotografías.
 - **Franjas claras (`.tone-paper`):** Cloud White de fondo con la paleta invertida (texto Midnight Navy,
@@ -197,12 +197,12 @@ Criterio para elegir: demos ligeras y sin backend → dentro de la app (como Tas
 base de datos o autenticación → despliegue propio en un subdominio (`demo-<producto>.…`), con su propia
 base de datos de prueba que se reinicia, nunca compartiendo datos ni credenciales con producción.
 
-Hay cuatro demos internas (StockFlow, Clientia, RoboAcademy y TaskPro). Cada una es la aplicación completa,
+Hay ocho demos internas: StockFlow, Clientia, RoboAcademy y TaskPro, más Cotizador, Cartera, Comanda y Pase (primeras versiones, en estado prototipo). Cada una es la aplicación completa,
 a pantalla completa en `/demos/<slug>` (fuera del `Layout`, con una barra de entorno de prueba). Comparten
 `src/demos/kit/`: `AppShell` (navegación), `useView` (pantalla en `?vista=`), `usePersistentState`
 (localStorage con el prefijo `hgs-demo:<slug>:`, con respaldo en memoria si no hay almacenamiento) y piezas
 de interfaz. Sin red: nada sale del navegador, y "Reiniciar datos" borra el prefijo y vuelve a montar la
-app. Lo que la demo simula (los envíos de recordatorios de Clientia) lo dice en pantalla y en la ficha.
+app. Lo que la demo simula (los recordatorios de Clientia, Cartera y Pase; la impresora de comandas de Comanda; el envío de cotizaciones) lo dice en pantalla y en la ficha. Cada demo trae su recorrido (`kit/tours.ts`), su tema (`kit/themes.ts`) y su `e2e/demo-<slug>.spec.ts`.
 Encima de las apps, la página de demo agrega:
 
 - **Recorrido** de 4 pasos en la primera visita (`kit/tours.ts`), que se puede volver a abrir desde "Acerca
@@ -281,7 +281,7 @@ implementarlo en `src/lib/analytics.ts` y ampliar `script-src`/`connect-src` en 
 
 - `npm test`: Vitest, unitarias de validación, catálogo y formato (`src/**/*.test.ts`).
 - `npm run test:e2e`: Playwright en escritorio y móvil (`e2e/`): búsqueda, filtros en la URL, estado
-  vacío, ficha de servicio sin demo fingida, 404 con `noindex`, las cuatro demos (`e2e/demo-*.spec.ts`), salto de contenido con
+  vacío, ficha de servicio sin demo fingida, 404 con `noindex`, las ocho demos (`e2e/demo-*.spec.ts`), salto de contenido con
   teclado, y los dos formularios (validación, envío con etiquetas legibles, error del servidor y límite). El
   POST al admin se intercepta: el envío real se comprueba en producción.
 

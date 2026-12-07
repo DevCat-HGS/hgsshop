@@ -38,7 +38,7 @@ test.describe("descubrimiento de productos", () => {
   test("las tarjetas con demo la abren en la misma pestaña; las demás no la ofrecen", async ({ page }) => {
     await page.goto("/productos");
     const demos = page.getByRole("link", { name: /^Probar demo de .*$/ });
-    await expect(demos).toHaveCount(4);
+    await expect(demos).toHaveCount(8);
     await expect(page.getByRole("link", { name: /Probar demo de FlowAuto/ })).toHaveCount(0);
 
     await page.getByRole("link", { name: /Probar demo de RoboAcademy/ }).click();
