@@ -7,15 +7,15 @@
 
 export const site = {
   brand: {
-    name: "DEVCAT-HGS",
-    shortName: "DEVCAT-HGS",
+    name: "DevCat-HGS",
+    shortName: "DevCat-HGS",
     tagline: "Software a medida para quienes construyen un negocio digital",
   },
 
   domain: "products.hgsportafolio.site",
   url: "https://products.hgsportafolio.site",
   /** Imagen para compartir por defecto (design/scripts/generar-marca.py), 1200x630. */
-  ogImage: "/og.png",
+  ogImage: "/og.jpg",
 
   owner: {
     name: "Harol Guerrero Salgado",

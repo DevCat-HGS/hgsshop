@@ -1,0 +1,73 @@
+/* Animaciones de ServerStack.tsx. Los nombres llevan prefijo para no chocar con otros keyframes. */
+
+.server-stack .ss-float {
+  animation: ss-float 4s infinite ease-in-out;
+}
+
+.server-stack .ss-strobe {
+  animation: ss-strobe 0.8s infinite;
+}
+
+.server-stack .ss-strobe-2 {
+  animation: ss-strobe-2 0.8s infinite;
+}
+
+/* El degradado de las paredes recorre la paleta: Ocean Blue → Ice Blue → Emerald Mint. */
+.server-stack .ss-stop {
+  animation: ss-gradient 4s infinite alternate;
+}
+
+@keyframes ss-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes ss-strobe {
+  0%,
+  50%,
+  100% {
+    fill: #17e300;
+  }
+  25%,
+  75% {
+    fill: #17e300b4;
+  }
+}
+
+@keyframes ss-strobe-2 {
+  0%,
+  50%,
+  100% {
+    fill: #ff5f4a;
+  }
+  25%,
+  75% {
+    fill: #ffd001;
+  }
+}
+
+@keyframes ss-gradient {
+  0% {
+    stop-color: #1d3b68;
+  }
+  50% {
+    stop-color: #6ea8ff;
+  }
+  100% {
+    stop-color: #48d6b0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .server-stack .ss-float,
+  .server-stack .ss-strobe,
+  .server-stack .ss-strobe-2,
+  .server-stack .ss-stop {
+    animation: none;
+  }
+}

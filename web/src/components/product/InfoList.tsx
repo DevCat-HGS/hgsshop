@@ -1,30 +1,60 @@
-import type { ReactNode } from "react";
-import { CheckIcon, AlertTriangleIcon } from "@/components/icons";
+import { useState, type ReactNode } from "react";
+import { CheckIcon, AlertTriangleIcon, ChevronDownIcon } from "@/components/icons";
 
-export function CheckList({ items }: { items: string[] }) {
+/** Botón de "ver más / ver menos" para listas largas: la persona decide si quiere el detalle. */
+function MoreToggle({ expanded, hidden, onClick }: { expanded: boolean; hidden: number; onClick: () => void }) {
   return (
-    <ul className="flex flex-col gap-3">
-      {items.map((item) => (
-        <li key={item} className="flex items-start gap-2.5 text-base text-text">
-          <CheckIcon className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
-          {item}
-        </li>
-      ))}
-    </ul>
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={expanded}
+      className="press mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:text-brand-hover"
+    >
+      {expanded ? "Ver menos" : `Ver ${hidden} más`}
+      <ChevronDownIcon className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+    </button>
   );
 }
 
-export function LimitationsList({ items }: { items: string[] }) {
+function useLimited(items: string[], limit?: number) {
+  const [expanded, setExpanded] = useState(false);
+  const collapsible = limit !== undefined && items.length > limit + 1; // si solo sobra uno, se muestra entero
+  const shown = collapsible && !expanded ? items.slice(0, limit) : items;
+  return { shown, collapsible, expanded, hidden: items.length - (limit ?? items.length), toggle: () => setExpanded((v) => !v) };
+}
+
+export function CheckList({ items, limit }: { items: string[]; limit?: number }) {
+  const { shown, collapsible, expanded, hidden, toggle } = useLimited(items, limit);
+  return (
+    <>
+      <ul className="flex flex-col gap-3">
+        {shown.map((item) => (
+          <li key={item} className="flex items-start gap-2.5 text-base text-text">
+            <CheckIcon className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>
+      {collapsible && <MoreToggle expanded={expanded} hidden={hidden} onClick={toggle} />}
+    </>
+  );
+}
+
+export function LimitationsList({ items, limit }: { items: string[]; limit?: number }) {
+  const { shown, collapsible, expanded, hidden, toggle } = useLimited(items, limit);
   if (items.length === 0) return null;
   return (
-    <ul className="flex flex-col gap-3">
-      {items.map((item) => (
-        <li key={item} className="flex items-start gap-2.5 text-base text-text">
-          <AlertTriangleIcon className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
-          {item}
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="flex flex-col gap-3">
+        {shown.map((item) => (
+          <li key={item} className="flex items-start gap-2.5 text-base text-text">
+            <AlertTriangleIcon className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>
+      {collapsible && <MoreToggle expanded={expanded} hidden={hidden} onClick={toggle} />}
+    </>
   );
 }
 

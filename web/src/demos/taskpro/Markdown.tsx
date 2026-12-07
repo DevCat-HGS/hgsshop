@@ -71,7 +71,7 @@ function inline(text: string): ReactNode[] {
       if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) return <strong key={i} className="font-semibold text-text">{part.slice(2, -2)}</strong>;
       if (part.length > 2 && part.startsWith("`") && part.endsWith("`"))
         return (
-          <code key={i} className="rounded-sm font-sans bg-surface-hover px-1 py-0.5 text-[0.92em] text-brand-soft">
+          <code key={i} className="rounded-sm font-sans bg-surface-hover px-1 py-0.5 text-[0.92em] text-brand-ink">
             {part.slice(1, -1)}
           </code>
         );

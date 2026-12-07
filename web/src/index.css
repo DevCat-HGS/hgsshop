@@ -35,6 +35,8 @@
   --color-brand: #6ea8ff; /* Ice Blue: botones, enlaces y énfasis */
   --color-brand-hover: #8cbbff;
   --color-brand-soft: #a9cbff;
+  /* Tinta del acento para TEXTO (enlaces, cifras). En la marca oscura es el propio acento; las demos con fondo pastel la oscurecen. */
+  --color-brand-ink: #6ea8ff;
   --color-brand-muted: #6ea8ff1f;
   /* Texto sobre Ice Blue: el blanco no alcanza 4.5:1, el navy sí (~8.7:1). */
   --color-brand-contrast: #080d18;

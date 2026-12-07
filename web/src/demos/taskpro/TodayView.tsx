@@ -80,7 +80,7 @@ export function TodayView({
                 return (
                   <li key={task.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
                     <div className="min-w-0 flex-1">
-                      <button type="button" onClick={() => onOpenTask(task)} className="text-left text-sm font-semibold text-text hover:text-brand">
+                      <button type="button" onClick={() => onOpenTask(task)} className="text-left text-sm font-semibold text-text hover:text-brand-ink">
                         {task.title}
                       </button>
                       <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[13px] text-text-muted">
@@ -116,7 +116,7 @@ export function TodayView({
                 return (
                   <li key={task.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
                     <div className="min-w-0 flex-1">
-                      <button type="button" onClick={() => onOpenTask(task)} className="text-left text-sm font-semibold text-text hover:text-brand">
+                      <button type="button" onClick={() => onOpenTask(task)} className="text-left text-sm font-semibold text-text hover:text-brand-ink">
                         {task.title}
                       </button>
                       <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[13px] text-text-muted">

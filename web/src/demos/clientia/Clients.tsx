@@ -134,7 +134,7 @@ export function Clients({ store, selectedId, onSelect, onEdit, notify, creating,
             return (
               <tr key={c.id}>
                 <th scope="row" className="font-normal">
-                  <button type="button" onClick={() => onSelect(c.id)} className="text-left font-semibold text-text hover:text-brand">
+                  <button type="button" onClick={() => onSelect(c.id)} className="text-left font-semibold text-text hover:text-brand-ink">
                     {c.name}
                   </button>
                   {c.email && <span className="block text-[12px] text-text-subtle">{c.email}</span>}

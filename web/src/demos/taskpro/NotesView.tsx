@@ -174,7 +174,7 @@ function NoteEditor({
       className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-bg p-4"
     >
       <div className="flex items-center justify-between gap-2">
-        <button type="button" onClick={onBack} className="text-sm text-brand hover:underline lg:hidden">
+        <button type="button" onClick={onBack} className="text-sm text-brand-ink hover:underline lg:hidden">
           ← Volver a notas
         </button>
         <p className="text-[12px] text-text-subtle">{note ? (dirty ? "Cambios sin guardar" : `Guardada ${formatDateTime(note.updatedAt)}`) : "Nota nueva"}</p>

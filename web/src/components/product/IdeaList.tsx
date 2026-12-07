@@ -21,8 +21,8 @@ export function IdeaList({ products, headingLevel = "h2" }: { products: Product[
       </p>
       <ul className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
         {products.map((product) => (
-          <li key={product.id}>
-            <article className="press group relative flex items-start gap-5 rounded-sm bg-surface p-5 transition-colors duration-200 hover:bg-surface-hover">
+          <li key={product.id} className="flex">
+            <article className="press group relative flex w-full items-start gap-5 rounded-sm bg-surface p-5 transition-colors duration-200 hover:bg-surface-hover">
               <ProductMark slug={product.slug} status={product.status} size={44} />
               <div className="min-w-0 flex-1">
                 <h3 className="font-display text-2xl text-text">

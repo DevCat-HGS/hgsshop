@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Product } from "@/types/product";
-import { FacetStage } from "@/components/product/FacetStage";
+import { StageMeter } from "@/components/product/StageMeter";
 import { ProductCoverArt } from "@/components/product/ProductCoverArt";
 import { DemoButton } from "@/components/product/DemoButton";
 import { ProductIcon, hasProductIcon } from "@/components/product/ProductIcon";
@@ -30,8 +30,8 @@ export function ProductCard({ product }: { product: Product }) {
           </Link>
         </h3>
         <p className="line-clamp-2 flex-1 text-base text-pretty text-text">{product.shortDescription}</p>
-        <div className="flex items-end justify-between gap-4 pt-2">
-          <FacetStage status={product.status} className="size-9" />
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 pt-2">
+          <StageMeter status={product.status} />
           <div className="flex items-center gap-4">
             <DemoButton product={product} className="relative z-10" />
             <span className="inline-flex items-center gap-1 text-[15px] font-semibold text-brand" aria-hidden="true">

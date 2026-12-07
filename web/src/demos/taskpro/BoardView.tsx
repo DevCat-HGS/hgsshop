@@ -116,7 +116,7 @@ export function BoardView({
         </div>
         <SearchField label="Buscar tareas" placeholder="Buscar tareas…" value={filters.query} onChange={(query) => set({ query })} />
         {filtering && (
-          <button type="button" onClick={() => set({ priority: "all", tag: "all", query: "" })} className="self-start rounded-md px-2 py-2 text-sm text-brand hover:underline sm:self-end">
+          <button type="button" onClick={() => set({ priority: "all", tag: "all", query: "" })} className="self-start rounded-md px-2 py-2 text-sm text-brand-ink hover:underline sm:self-end">
             Limpiar filtros
           </button>
         )}
@@ -227,7 +227,7 @@ function TaskCard({
       }}
       className="rounded-md border border-border bg-surface p-3"
     >
-      <button type="button" onClick={onOpen} className={`text-left text-sm font-semibold break-words hover:text-brand ${task.status === "done" ? "text-text-muted" : "text-text"}`}>
+      <button type="button" onClick={onOpen} className={`text-left text-sm font-semibold break-words hover:text-brand-ink ${task.status === "done" ? "text-text-muted" : "text-text"}`}>
         {task.title}
       </button>
       {showProject && (

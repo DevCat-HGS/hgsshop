@@ -1,29 +1,190 @@
 import type { CSSProperties } from "react";
 
 /**
- * Identidad de cada producto dentro de su app: un acento propio que reemplaza al Ice Blue de HGS en botones,
- * selección y gráficos. Todos son claros, así que el texto sobre el acento sigue siendo navy (`brand-contrast`)
- * con contraste AA. Se aplica redefiniendo los tokens en el contenedor de la app: los diálogos y avisos que
- * cuelgan de él heredan el mismo acento.
+ * Identidad de cada producto dentro de su app. Hay dos niveles:
+ *
+ * - Acento (`brand`, `hover`, `soft`): lo mínimo. Lo usan también los isotipos del catálogo (`ProductIcon`).
+ * - Paleta completa (`palette`) y carácter (`radius`, `displayFont`): cada demo con fondo, superficies, tintas y
+ *   acento pastel propios, para que no se parezcan entre sí. Se aplica redefiniendo los tokens en el contenedor
+ *   de la app (`themeStyle`): los diálogos y avisos que cuelgan de él heredan todo.
+ *
+ * Reglas de las paletas pastel (se comprueban con `themes.test.ts`):
+ * - `brand` es el relleno pastel (botones, selección, barras) y el texto sobre él es `contrast`, oscuro.
+ * - `ink` es el mismo tono, más profundo, para TEXTO de acento (enlaces, cifras): el pastel no tendría contraste
+ *   sobre un fondo claro. Los componentes usan `text-brand-ink`, nunca `text-brand`.
  */
 export interface ProductTheme {
   brand: string;
   hover: string;
   soft: string;
+  palette?: ThemePalette;
+  /** Radio de las esquinas dentro de la app (px). Cambia el carácter: recto y técnico, o blando y amable. */
+  radius?: number;
+  /** Familia de los titulares dentro de la app; por defecto, la de la marca. */
+  displayFont?: string;
 }
 
+export interface ThemePalette {
+  /** Barra lateral y superficies de fondo. */
+  bg: string;
+  /** Área de contenido. */
+  raised: string;
+  /** Tarjetas y paneles. */
+  surface: string;
+  surfaceHover: string;
+  /** Capas y estados seleccionados. */
+  depth: string;
+  border: string;
+  borderStrong: string;
+  text: string;
+  textMuted: string;
+  textSubtle: string;
+  ink: string;
+  contrast: string;
+  success: string;
+  warning: string;
+  danger: string;
+}
+
+const FIGTREE = '"Figtree", ui-sans-serif, system-ui, sans-serif';
+
 export const productThemes = {
-  stockflow: { brand: "#f5b84a", hover: "#f8c86f", soft: "#f9d58f" },
-  clientia: { brand: "#f49ab8", hover: "#f7b2c9", soft: "#f9c7d8" },
-  roboacademy: { brand: "#5fd39a", hover: "#7ddcae", soft: "#a3e8c6" },
-  taskpro: { brand: "#b49cff", hover: "#c4b1ff", soft: "#d4c6ff" },
+  // Almacén cálido: crema, durazno y ámbar. Recto y ordenado, como una estantería.
+  stockflow: {
+    brand: "#f3b95f",
+    hover: "#f6c77a",
+    soft: "#f9d58f",
+    radius: 6,
+    palette: {
+      bg: "#fbeed7",
+      raised: "#fff8ec",
+      surface: "#ffffff",
+      surfaceHover: "#fdecc9",
+      depth: "#f6dfb4",
+      border: "#efdcc0",
+      borderStrong: "#e2c898",
+      text: "#3a2a14",
+      textMuted: "#6a5434",
+      textSubtle: "#7d6643",
+      ink: "#9a5a08",
+      contrast: "#3a2a14",
+      success: "#1f7a55",
+      warning: "#8a5a00",
+      danger: "#b3364f",
+    },
+  },
+  // Estudio suave: rosa empolvado y malva. Esquinas amplias y titulares blandos, trato cercano.
+  clientia: {
+    brand: "#f2a6c0",
+    hover: "#f5b8cd",
+    soft: "#f9c7d8",
+    radius: 14,
+    displayFont: FIGTREE,
+    palette: {
+      bg: "#fbe6ee",
+      raised: "#fff5f8",
+      surface: "#ffffff",
+      surfaceHover: "#fbdde8",
+      depth: "#f4cddd",
+      border: "#f0d3de",
+      borderStrong: "#e6bccd",
+      text: "#3b2230",
+      textMuted: "#6e4a5c",
+      textSubtle: "#80586b",
+      ink: "#ab2f5d",
+      contrast: "#3b2230",
+      success: "#1f7a55",
+      warning: "#8a5a00",
+      danger: "#b3364f",
+    },
+  },
+  // Aula fresca: menta, salvia y cielo. Esquinas medias, aire de laboratorio escolar.
+  roboacademy: {
+    brand: "#8fdcb8",
+    hover: "#a5e5c7",
+    soft: "#a3e8c6",
+    radius: 10,
+    palette: {
+      bg: "#dff3ea",
+      raised: "#f2fbf6",
+      surface: "#ffffff",
+      surfaceHover: "#d3efe2",
+      depth: "#c2e6d4",
+      border: "#cfe8dc",
+      borderStrong: "#b4d9c6",
+      text: "#17372b",
+      textMuted: "#3d6354",
+      textSubtle: "#4a6f60",
+      ink: "#1c7650",
+      contrast: "#17372b",
+      success: "#17704c",
+      warning: "#855500",
+      danger: "#b3364f",
+    },
+  },
+  // Taller sereno: lavanda y cielo. Esquinas casi rectas y precisas, herramienta de trabajo.
+  taskpro: {
+    brand: "#b9a6ff",
+    hover: "#c8b9ff",
+    soft: "#d4c6ff",
+    radius: 4,
+    palette: {
+      bg: "#e9e4fb",
+      raised: "#f6f4ff",
+      surface: "#ffffff",
+      surfaceHover: "#e0daf8",
+      depth: "#d3cbf3",
+      border: "#dcd6f2",
+      borderStrong: "#c6bdea",
+      text: "#241c47",
+      textMuted: "#4e467a",
+      textSubtle: "#5f5890",
+      ink: "#5a3fd6",
+      contrast: "#241c47",
+      success: "#1f7a55",
+      warning: "#8a5a00",
+      danger: "#b3364f",
+    },
+  },
 } satisfies Record<string, ProductTheme>;
 
 export function themeStyle(theme: ProductTheme): CSSProperties {
-  return {
+  const style: Record<string, string> = {
     "--color-brand": theme.brand,
     "--color-brand-hover": theme.hover,
     "--color-brand-soft": theme.soft,
-    "--color-brand-muted": `${theme.brand}1f`,
-  } as CSSProperties;
+    "--color-brand-muted": `${theme.brand}33`,
+  };
+  const p = theme.palette;
+  if (p) {
+    Object.assign(style, {
+      "--color-bg": p.bg,
+      "--color-bg-raised": p.raised,
+      "--color-surface": p.surface,
+      "--color-surface-hover": p.surfaceHover,
+      "--color-depth": p.depth,
+      "--color-border": p.border,
+      "--color-border-strong": p.borderStrong,
+      "--color-text": p.text,
+      "--color-text-muted": p.textMuted,
+      "--color-text-subtle": p.textSubtle,
+      "--color-brand-ink": p.ink,
+      "--color-brand-contrast": p.contrast,
+      "--color-success": p.success,
+      "--color-success-muted": `${p.success}1f`,
+      "--color-warning": p.warning,
+      "--color-warning-muted": `${p.warning}22`,
+      "--color-danger": p.danger,
+      "--color-danger-muted": `${p.danger}1f`,
+      "--color-info": p.textMuted,
+      "--color-info-muted": `${p.textMuted}1a`,
+    });
+  } else {
+    style["--color-brand-ink"] = theme.brand;
+  }
+  if (theme.radius !== undefined) {
+    for (const size of ["sm", "md", "lg", "xl", "2xl", "3xl"]) style[`--radius-${size}`] = `${theme.radius}px`;
+  }
+  if (theme.displayFont) style["--font-display"] = theme.displayFont;
+  return style as CSSProperties;
 }

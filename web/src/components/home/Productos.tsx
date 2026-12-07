@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import type { Product } from "@/types/product";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { FacetStage } from "@/components/product/FacetStage";
+import { StageMeter } from "@/components/product/StageMeter";
 import { DemoButton } from "@/components/product/DemoButton";
 import { ProductMark } from "@/components/product/ProductIcon";
 import { Slide } from "@/components/home/Slide";
@@ -10,7 +10,7 @@ import { ArrowRightIcon } from "@/components/icons";
 
 /**
  * S4 · Productos. Índice tipográfico del catálogo sobre papel: cada producto es una fila con su isotipo, su
- * nombre a tamaño de titular y su hexágono de etapa. Nada de rejilla de tarjetas: la escala hace el trabajo. La fila entera
+ * nombre a tamaño de titular y su barra de etapa. Nada de rejilla de tarjetas: la escala hace el trabajo. La fila entera
  * lleva al detalle (enlace estirado con `after:inset-0`); el botón de demo queda encima con `relative`.
  */
 export function Productos({
@@ -36,8 +36,8 @@ export function Productos({
             Lo que hay en el taller
           </h2>
           <p className="max-w-sm text-lg text-pretty text-text">
-            El hexágono dice la etapa: un prototipo tiene dos facetas en su
-            sitio; un producto disponible, las seis.
+            La barra dice la etapa: un prototipo llena dos de los cuatro pasos;
+            un producto disponible, los cuatro.
           </p>
           <Button to="/productos" className="self-start">
             Abrir el catálogo
@@ -68,7 +68,7 @@ export function Productos({
                 </span>
               </span>
               <span className="col-span-2 row-start-2 flex flex-wrap items-center gap-4 sm:col-span-1 sm:row-start-auto">
-                <FacetStage status={product.status} className="size-10" />
+                <StageMeter status={product.status} />
                 <DemoButton
                   product={product}
                   variant="secondary"

@@ -288,7 +288,7 @@ function ProjectDialog({
         {clients.length === 0 ? (
           <p className="text-sm text-warning">
             Aún no tienes clientes.{" "}
-            <button type="button" className="text-brand hover:underline" onClick={onNewClient}>
+            <button type="button" className="text-brand-ink hover:underline" onClick={onNewClient}>
               Registrar un cliente
             </button>
           </p>

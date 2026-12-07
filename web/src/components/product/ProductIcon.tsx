@@ -22,6 +22,17 @@ function Tile({ size, children }: { size: number; children: ReactNode }) {
 
 // Isotipos de los productos que todavía no tienen app propia, en el mismo idioma que los de las demos.
 const glyphs: Record<string, (size: number) => ReactNode> = {
+  // Imeon: un celular con su código de barras (el IMEI).
+  imeon: (size) => (
+    <Tile size={size}>
+      <rect x="8" y="4" width="12" height="20" rx="3" fill={C} />
+      <rect x="10" y="7" width="8" height="8" rx="1.2" fill={B} />
+      <rect x="10" y="17.5" width="1.4" height="3.5" fill={B} />
+      <rect x="12.6" y="17.5" width="0.9" height="3.5" fill={B} />
+      <rect x="14.7" y="17.5" width="1.8" height="3.5" fill={B} />
+      <rect x="17.4" y="17.5" width="0.8" height="3.5" fill={B} />
+    </Tile>
+  ),
   // FlowAuto: un dato que sale de una herramienta y llega a otra.
   flowauto: (size) => (
     <Tile size={size}>

@@ -80,7 +80,7 @@ export function PublicForm({ academy, notify, goTo }: ScreenProps & { goTo: GoTo
       }
     >
       <header className="mb-6">
-        <p className="text-[13px] font-semibold tracking-wide text-brand-soft uppercase">{settings.name}</p>
+        <p className="text-[13px] font-semibold tracking-wide text-brand-ink uppercase">{settings.name}</p>
         <h3 className="font-display text-2xl text-text">Inscribe a tu hijo o hija</h3>
         <p className="mt-1 text-sm text-text-muted">
           Clases de robótica y programación para niños y jóvenes de {Math.min(...groups.map((g) => g.minAge), 7)} a {Math.max(...groups.map((g) => g.maxAge), 16)} años.

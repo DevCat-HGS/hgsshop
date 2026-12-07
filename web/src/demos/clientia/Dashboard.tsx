@@ -99,7 +99,7 @@ export function Dashboard({ store, onEdit, onGo, onOpenClient }: { store: Client
                 <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
                   <span className="w-28 shrink-0 text-sm text-text tabular-nums">{formatDateTime(r.sendAt)}</span>
                   <span className="min-w-0 flex-1">
-                    <button type="button" onClick={() => r.client && onOpenClient(r.client.id)} className="block truncate text-left text-sm font-semibold text-text hover:text-brand">
+                    <button type="button" onClick={() => r.client && onOpenClient(r.client.id)} className="block truncate text-left text-sm font-semibold text-text hover:text-brand-ink">
                       {r.client?.name}
                     </button>
                     <span className="block truncate text-[12px] text-text-muted">
@@ -123,7 +123,7 @@ export function Dashboard({ store, onEdit, onGo, onOpenClient }: { store: Client
               const isToday = d.day === today;
               return (
                 <li key={d.day} className="flex items-center gap-3 text-sm">
-                  <span className={`w-20 shrink-0 ${isToday ? "font-semibold text-brand" : "text-text-muted"}`}>
+                  <span className={`w-20 shrink-0 ${isToday ? "font-semibold text-brand-ink" : "text-text-muted"}`}>
                     {WEEKDAYS_SHORT[new Date(d.day).getDay()]} {formatDate(d.day).replace(/ .*/, "")}
                   </span>
                   <span className="h-2 flex-1 overflow-hidden rounded-full bg-surface-hover" aria-hidden="true">

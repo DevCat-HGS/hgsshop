@@ -109,7 +109,7 @@ export function CatalogPage() {
   const ideas = paginated.filter((product) => product.status === "idea");
 
   return (
-    <Container className="pb-12 pt-14 sm:pt-20">
+    <Container className="pb-10 pt-8 sm:pt-12">
       <div className="max-w-2xl">
         <h1 className="font-display text-[length:var(--text-step-head)] text-balance text-text">
           Todo lo que hay en el taller

@@ -22,6 +22,7 @@ import { CheckList, DetailSection, LimitationsList } from "@/components/product/
 import { Lifecycle } from "@/components/product/Lifecycle";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { site } from "@/config/site";
+import { ArrowRightIcon, ExternalLinkIcon } from "@/components/icons";
 
 type LoadState = { status: "loading" } | { status: "not_found" } | { status: "ready"; product: Product; category?: Category; related: Product[] };
 
@@ -100,8 +101,8 @@ function ProductDetail({ product, category, related }: { product: Product; categ
 
   return (
     <>
-      {/* Portada del producto: ocupa la pantalla como una diapositiva de la portada del sitio. */}
-      <section aria-labelledby="producto-titulo" className="flex min-h-[calc(100svh-8rem)] flex-col justify-center py-12">
+      {/* Portada del producto: altura natural, sin huecos. */}
+      <section aria-labelledby="producto-titulo" className="py-8 lg:py-12">
         <Container>
           <Breadcrumbs
             items={[
@@ -123,6 +124,12 @@ function ProductDetail({ product, category, related }: { product: Product; categ
               <div className="mt-8 max-w-xl">
                 <Lifecycle status={product.status} />
               </div>
+              {product.examples && (
+                <Button to={product.examples.path} variant="secondary" size="lg" className="mt-8">
+                  {product.examples.label}
+                  <ArrowRightIcon className="size-4" aria-hidden="true" />
+                </Button>
+              )}
             </div>
             <div>{media}</div>
           </div>
@@ -130,7 +137,7 @@ function ProductDetail({ product, category, related }: { product: Product; categ
       </section>
 
       {/* El problema, dicho en grande sobre papel: es lo que el visitante viene a reconocer. */}
-      <section aria-labelledby="problema-titulo" className="tone-paper py-20 lg:py-28">
+      <section aria-labelledby="problema-titulo" className="tone-paper py-12 lg:py-16">
         <Container>
           <h2 id="problema-titulo" className="text-[15px] font-semibold text-text-muted">
             El problema
@@ -160,25 +167,21 @@ function ProductDetail({ product, category, related }: { product: Product; categ
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_20rem]">
           <div>
             <DetailSection title="Qué es">
-              <div className="flex max-w-3xl flex-col gap-3 text-lg leading-relaxed text-text">
-                {product.description.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
+              <Description paragraphs={product.description} />
             </DetailSection>
 
             <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
               <DetailSection title="Beneficios">
-                <CheckList items={product.benefits} />
+                <CheckList items={product.benefits} limit={3} />
               </DetailSection>
               <DetailSection title="Características principales">
-                <CheckList items={product.features} />
+                <CheckList items={product.features} limit={4} />
               </DetailSection>
             </div>
 
             <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
               <DetailSection title="Estado actual y limitaciones conocidas">
-                <LimitationsList items={product.limitations} />
+                <LimitationsList items={product.limitations} limit={2} />
               </DetailSection>
 
               {Boolean(product.technologies?.length || product.requirements?.length) && (
@@ -221,9 +224,16 @@ function ProductDetail({ product, category, related }: { product: Product; categ
                 ))}
               </div>
 
-              <Button to={`/desarrollo-a-medida?producto=${product.slug}`} className="mt-6 w-full">
-                {isReadyToSell ? "Contratar" : isIdea ? "Me interesa" : "Solicitar cotización"}
-              </Button>
+              {product.website ? (
+                <Button to={product.website.actionUrl} className="mt-6 w-full">
+                  {product.website.actionLabel}
+                  <ExternalLinkIcon className="size-4" aria-hidden="true" />
+                </Button>
+              ) : (
+                <Button to={`/desarrollo-a-medida?producto=${product.slug}`} className="mt-6 w-full">
+                  {isReadyToSell ? "Contratar" : isIdea ? "Me interesa" : "Solicitar cotización"}
+                </Button>
+              )}
               <Button to="/contacto" variant="ghost" className="mt-2 w-full">
                 {isIdea ? "Proponer cómo lo usarías" : "Hablar con ventas"}
               </Button>
@@ -242,7 +252,7 @@ function ProductDetail({ product, category, related }: { product: Product; categ
       </Container>
 
       {related.length > 0 && (
-        <section aria-labelledby="relacionados-titulo" className="bg-surface py-20">
+        <section aria-labelledby="relacionados-titulo" className="bg-surface py-12 lg:py-16">
           <Container>
             <h2 id="relacionados-titulo" className="font-display text-[length:var(--text-step-lead)] text-text">
               Productos relacionados
@@ -254,6 +264,29 @@ function ProductDetail({ product, category, related }: { product: Product; categ
         </section>
       )}
     </>
+  );
+}
+
+/** Primer párrafo a la vista; el resto, a un clic. */
+function Description({ paragraphs }: { paragraphs: string[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const shown = expanded ? paragraphs : paragraphs.slice(0, 1);
+  return (
+    <div className="flex max-w-3xl flex-col gap-3 text-lg leading-relaxed text-text">
+      {shown.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+      {paragraphs.length > 1 && (
+        <button
+          type="button"
+          onClick={() => setExpanded((value) => !value)}
+          aria-expanded={expanded}
+          className="press self-start text-[15px] font-semibold text-brand hover:text-brand-hover"
+        >
+          {expanded ? "Leer menos" : "Leer más"}
+        </button>
+      )}
+    </div>
   );
 }
 

@@ -14,22 +14,34 @@ async function interceptFormPost(page: Page, status: number) {
   return bodies;
 }
 
+// La cotización es un formulario de tres pasos: deja la pantalla en el último, lista para pulsar "Enviar solicitud".
 async function fillQuoteForm(page: Page) {
-  await page.getByLabel("Nombre").fill("Ana Pérez");
-  await page.getByLabel("Correo electrónico").fill("ana@empresa.com");
   await page.getByLabel("Tipo de proyecto").selectOption("app-web");
   await page.getByLabel("¿Qué problema quieres resolver?").fill("Necesitamos un panel para gestionar pedidos de clientes.");
+  await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByLabel("Presupuesto orientativo").selectOption("500-2000");
   await page.getByLabel("Plazo deseado").selectOption("1-3-meses");
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByLabel("Nombre").fill("Ana Pérez");
+  await page.getByLabel("Correo electrónico").fill("ana@empresa.com");
   await page.getByLabel(/Acepto que/).check();
 }
 
 test("la cotización valida antes de enviar", async ({ page }) => {
   const bodies = await interceptFormPost(page, 200);
   await page.goto("/desarrollo-a-medida");
-  await page.getByRole("button", { name: "Enviar solicitud" }).click();
+  await expect(page.getByText("Paso 1 de 3")).toBeVisible();
+  await page.getByRole("button", { name: "Continuar" }).click();
 
-  await expect(page.getByText("Revisa los campos marcados antes de enviar.")).toBeVisible();
+  // No avanza con el paso incompleto y marca lo que falta.
+  await expect(page.getByText("Revisa los campos marcados para continuar.")).toBeVisible();
+  await expect(page.getByText("Selecciona el tipo de proyecto.")).toBeVisible();
+  await expect(page.getByText("Paso 1 de 3")).toBeVisible();
+
+  // En el último paso, el envío también valida lo que corresponde.
+  await fillQuoteForm(page);
+  await page.getByLabel("Nombre").fill("");
+  await page.getByRole("button", { name: "Enviar solicitud" }).click();
   await expect(page.getByText("El nombre debe tener al menos 2 caracteres.")).toBeVisible();
   expect(bodies).toHaveLength(0);
 });
@@ -56,6 +68,17 @@ test("la cotización se envía con el producto preseleccionado desde su página"
     ["Plazo deseado", "Entre 1 y 3 meses"],
   ]);
   expect(sent.elapsed).toBeGreaterThan(0);
+});
+
+test("el botón Atrás conserva lo escrito en el paso anterior", async ({ page }) => {
+  await page.goto("/desarrollo-a-medida");
+  await page.getByLabel("Tipo de proyecto").selectOption("app-web");
+  await page.getByLabel("¿Qué problema quieres resolver?").fill("Necesitamos un panel para gestionar pedidos de clientes.");
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByText("Paso 2 de 3")).toBeVisible();
+  await page.getByRole("button", { name: "Atrás" }).click();
+  await expect(page.getByLabel("Tipo de proyecto")).toHaveValue("app-web");
+  await expect(page.getByLabel("¿Qué problema quieres resolver?")).toHaveValue("Necesitamos un panel para gestionar pedidos de clientes.");
 });
 
 test("si llegan demasiados envíos seguidos, lo dice y sugiere esperar", async ({ page }) => {

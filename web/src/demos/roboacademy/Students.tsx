@@ -106,7 +106,7 @@ export function Students({ academy, notify, goToGroups, initialProfileId = null 
           {visible.map((s) => (
             <tr key={s.id}>
               <th scope="row" className="font-normal">
-                <button type="button" onClick={() => setProfileId(s.id)} className="text-left font-semibold text-text hover:text-brand-soft hover:underline">
+                <button type="button" onClick={() => setProfileId(s.id)} className="text-left font-semibold text-text hover:text-brand-ink hover:underline">
                   {s.name}
                 </button>
                 <p className="text-[12px] text-text-subtle">{s.age} años</p>

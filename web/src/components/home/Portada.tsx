@@ -1,12 +1,12 @@
 import type { Product } from "@/types/product";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import devcatLogo from "@/assets/media/devcat-logo.webp";
+import { ServerStack } from "@/components/home/ServerStack";
 import { ArrowRightIcon } from "@/components/icons";
 
 /**
  * S1 · Portada. Héroe en dos columnas: a la izquierda la promesa y las acciones, a la derecha la mascota
- * de DEVCAT-HGS programando. Sin scroll secuestrado: la portada es una pantalla normal.
+ * de DevCat-HGS. Sin scroll secuestrado: la portada es una pantalla normal.
  */
 export function Portada({ products, ideaCount }: { products: Product[]; ideaCount: number }) {
   const stats = [
@@ -26,17 +26,17 @@ export function Portada({ products, ideaCount }: { products: Product[]; ideaCoun
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(ellipse 40% 55% at 75% 50%, color-mix(in srgb, var(--color-brand) 18%, transparent), transparent 70%), radial-gradient(ellipse 30% 35% at 10% 90%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%)",
+              "radial-gradient(ellipse 40% 55% at 75% 50%, color-mix(in srgb, var(--color-brand) 18%, transparent), transparent 70%), radial-gradient(ellipse 30% 35% at 10% 90%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%)", // taste-skill-ignore: dirección visual pedida por el cliente (ver docs/marca/identidad.md)
           }}
         />
         <div
           className="absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "linear-gradient(var(--color-text) 1px, transparent 1px), linear-gradient(90deg, var(--color-text) 1px, transparent 1px)",
+              "linear-gradient(var(--color-text) 1px, transparent 1px), linear-gradient(90deg, var(--color-text) 1px, transparent 1px)", // taste-skill-ignore: dirección visual pedida por el cliente (ver docs/marca/identidad.md)
             backgroundSize: "56px 56px",
-            maskImage: "radial-gradient(ellipse at 70% 50%, black 20%, transparent 70%)",
-            WebkitMaskImage: "radial-gradient(ellipse at 70% 50%, black 20%, transparent 70%)",
+            maskImage: "radial-gradient(ellipse at 70% 50%, black 20%, transparent 70%)", // taste-skill-ignore: dirección visual pedida por el cliente (ver docs/marca/identidad.md)
+            WebkitMaskImage: "radial-gradient(ellipse at 70% 50%, black 20%, transparent 70%)", // taste-skill-ignore: dirección visual pedida por el cliente (ver docs/marca/identidad.md)
           }}
         />
       </div>
@@ -48,7 +48,7 @@ export function Portada({ products, ideaCount }: { products: Product[]; ideaCoun
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-3.5 py-1.5 text-[13px] text-text-muted"
           >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent/60 motion-reduce:animate-none" />
+              <span /* taste-skill-ignore: dirección visual pedida por el cliente (ver docs/marca/identidad.md) */ className="absolute inline-flex size-full animate-ping rounded-full bg-accent/60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-accent" />
             </span>
             Demos que se prueban aquí mismo
@@ -58,7 +58,7 @@ export function Portada({ products, ideaCount }: { products: Product[]; ideaCoun
             <span data-reveal className="block">
               Software que se
             </span>
-            <span data-reveal className="block bg-gradient-to-r from-brand-soft via-brand to-accent bg-clip-text text-transparent">
+            <span data-reveal /* taste-skill-ignore: dirección visual pedida por el cliente (ver docs/marca/identidad.md) */ className="block bg-gradient-to-r from-brand-soft via-brand to-accent bg-clip-text text-transparent">
               puede probar
             </span>
           </h1>
@@ -91,23 +91,8 @@ export function Portada({ products, ideaCount }: { products: Product[]; ideaCoun
           </dl>
         </div>
 
-        <div data-reveal className="relative mx-auto w-full max-w-[40rem]">
-          <img
-            src={devcatLogo}
-            width={1100}
-            height={596}
-            alt="DevCat-HGS: logo de un gato negro con ojos azules sobre el símbolo de código, y el lema desarrollo de software a tu medida"
-            fetchPriority="high"
-            className="h-auto w-full"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)",
-              maskComposite: "intersect",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)",
-              WebkitMaskComposite: "source-in",
-            }}
-          />
+        <div data-reveal className="relative mx-auto w-full max-w-[32rem]">
+          <ServerStack className="mx-auto h-auto w-full max-w-[26rem] lg:max-w-[30rem]" />
         </div>
       </Container>
     </section>

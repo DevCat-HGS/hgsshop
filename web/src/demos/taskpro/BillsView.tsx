@@ -112,7 +112,7 @@ export function BillsView({
       <div className="flex flex-col gap-4">
         <PrintStyle />
         <div className="tp-no-print flex flex-col gap-3">
-          <button type="button" onClick={() => onSelect(null)} className="flex items-center gap-1.5 self-start rounded-md py-1 text-sm text-brand hover:underline">
+          <button type="button" onClick={() => onSelect(null)} className="flex items-center gap-1.5 self-start rounded-md py-1 text-sm text-brand-ink hover:underline">
             <ArrowRightIcon className="size-4 rotate-180" aria-hidden="true" />
             Todas las cuentas de cobro
           </button>
@@ -173,7 +173,7 @@ export function BillsView({
             <p className="flex items-center gap-2 text-sm text-warning">
               <AlertTriangleIcon className="size-4 shrink-0" aria-hidden="true" />
               Faltan tus datos de emisor o bancarios.
-              <button type="button" onClick={onGoSettings} className="text-brand hover:underline">
+              <button type="button" onClick={onGoSettings} className="text-brand-ink hover:underline">
                 Completar en Ajustes
               </button>
             </p>

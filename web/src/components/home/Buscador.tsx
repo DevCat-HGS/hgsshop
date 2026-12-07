@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import type { Product } from "@/types/product";
 import { getProducts, queryTerms } from "@/lib/catalog";
 import { Container } from "@/components/ui/Container";
-import { FacetStage } from "@/components/product/FacetStage";
+import { StageMeter } from "@/components/product/StageMeter";
 import { Slide } from "@/components/home/Slide";
 import { ArrowRightIcon } from "@/components/icons";
 
@@ -61,7 +61,7 @@ export function Buscador() {
                 {results.slice(0, MAX_RESULTS).map((product) => (
                   <li key={product.id} /* taste-skill-ignore: dentro de un fragmento data-ui */ className="border-b border-border last:border-b-0">
                     <Link to={`/productos/${product.slug}`} className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface">
-                      <FacetStage status={product.status} className="size-8" label={false} />
+                      <StageMeter status={product.status} size="sm" label={false} />
                       <span className="min-w-0 flex-1">
                         <span className="block text-[15px] font-semibold text-text">{product.name}</span>
                         <span className="block truncate text-[14px] text-text-muted">{product.shortDescription}</span>

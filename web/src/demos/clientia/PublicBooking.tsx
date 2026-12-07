@@ -247,7 +247,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   return (
     <section aria-label={title} className="flex flex-col gap-2">
       <h4 className="flex items-center gap-2 text-sm font-semibold text-text">
-        <span className="flex size-6 items-center justify-center rounded-full bg-brand-muted text-[12px] text-brand-soft">{n}</span>
+        <span className="flex size-6 items-center justify-center rounded-full bg-brand-muted text-[12px] text-brand-ink">{n}</span>
         {title}
       </h4>
       {children}
@@ -281,7 +281,7 @@ function CancelBooking({ store, notify }: { store: ClientiaStore; notify: (msg: 
     return (
       <p>
         ¿Necesitas cancelar?{" "}
-        <button type="button" className="font-semibold text-brand underline-offset-2 hover:underline" onClick={() => setOpen(true)}>
+        <button type="button" className="font-semibold text-brand-ink underline-offset-2 hover:underline" onClick={() => setOpen(true)}>
           Cancelar mi reserva
         </button>
       </p>

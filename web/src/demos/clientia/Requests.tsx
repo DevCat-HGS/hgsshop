@@ -159,7 +159,7 @@ export function Requests({
                 <li key={a.id} className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center">
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2">
-                      <button type="button" onClick={() => c && onOpenClient(c.id)} className="text-left text-sm font-semibold text-text hover:text-brand">
+                      <button type="button" onClick={() => c && onOpenClient(c.id)} className="text-left text-sm font-semibold text-text hover:text-brand-ink">
                         {name}
                       </button>
                       {expired ? <Pill tone="danger">Hora vencida</Pill> : <Pill tone="warning">Por confirmar</Pill>}

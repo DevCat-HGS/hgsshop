@@ -62,7 +62,7 @@ export type Tone = "neutral" | "brand" | "success" | "warning" | "danger";
 
 const toneClasses: Record<Tone, string> = {
   neutral: "bg-surface-hover text-text-muted",
-  brand: "bg-brand-muted text-brand-soft",
+  brand: "bg-brand-muted text-brand-ink",
   success: "bg-success-muted text-success",
   warning: "bg-warning-muted text-warning",
   danger: "bg-danger-muted text-danger",

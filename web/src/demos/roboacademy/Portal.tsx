@@ -96,7 +96,7 @@ export function Portal({ academy, goTo, initialStudentId = null }: Omit<ScreenPr
       >
         <article aria-label={`Portal de ${student.name}`} className="space-y-6 text-sm">
           <header>
-            <p className="text-[13px] font-semibold tracking-wide text-brand-soft uppercase">{settings.name}</p>
+            <p className="text-[13px] font-semibold tracking-wide text-brand-ink uppercase">{settings.name}</p>
             <h3 className="font-display text-2xl text-text">Hola, {student.guardian.split(" ")[0]}</h3>
             <p className="mt-1 text-text-muted">
               Así va {student.name}

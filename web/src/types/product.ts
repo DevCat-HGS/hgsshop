@@ -50,6 +50,13 @@ export interface Product {
   requirements?: string[];
   limitations: string[];
   demo?: DemoInfo;
+  /**
+   * Producto ya en vivo en su propio sitio (un SaaS propio). `actionUrl` es la acción principal de la ficha
+   * (p. ej. la prueba gratis); no sustituye a `demo`: si el sitio exige registro, no hay demo pública aquí.
+   */
+  /** Página de ejemplos del producto (p. ej. flujos de FlowAuto). Añade un botón "Ver ejemplos" a su ficha. */
+  examples?: { path: string; label: string };
+  website?: { url: string; actionLabel: string; actionUrl: string };
   faqs: ProductFaq[];
   relatedSlugs?: string[];
   /** Contenido ilustrativo (capturas, copys) pendiente de reemplazar antes de publicar en producción. */

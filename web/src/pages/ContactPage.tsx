@@ -12,7 +12,7 @@ export function ContactPage() {
   });
 
   return (
-    <Container className="grid grid-cols-1 gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_1.4fr]">
+    <Container className="grid grid-cols-1 gap-12 pb-14 pt-8 sm:pt-12 lg:grid-cols-[1fr_1.4fr]">
       <div>
         <h1 className="font-display text-[length:var(--text-step-head)] text-text">Hablemos</h1>
         <p className="mt-5 text-lg text-pretty text-text">

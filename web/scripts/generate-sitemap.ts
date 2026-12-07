@@ -5,7 +5,7 @@ import { writeFileSync } from "node:fs";
 import { products } from "../src/data/products.ts";
 import { site } from "../src/config/site.ts";
 
-const staticPaths = ["/", "/productos", "/desarrollo-a-medida", "/contacto", "/privacidad", "/terminos"];
+const staticPaths = ["/", "/productos", "/productos/flowauto/ejemplos", "/desarrollo-a-medida", "/contacto", "/privacidad", "/terminos"];
 const productPaths = products.map((product) => `/productos/${product.slug}`);
 
 const urls = [...staticPaths, ...productPaths]

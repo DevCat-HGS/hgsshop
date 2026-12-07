@@ -234,7 +234,7 @@ test("comprobante imprimible de una cita: en papel solo sale el comprobante", as
 test("identidad propia: acento rosa e isotipo, con el negocio en la cabecera", async ({ page }) => {
   await openDemo(page);
   const shell = page.locator("[data-ui]").filter({ has: page.getByRole("navigation", { name: "Secciones de Clientia" }) });
-  await expect(shell).toHaveAttribute("style", /--color-brand:\s*#f49ab8/);
+  await expect(shell).toHaveAttribute("style", /--color-brand:\s*#f2a6c0/);
   const navEl = page.getByRole("navigation", { name: "Secciones de Clientia" });
   if (!test.info().project.name.includes("mobile")) {
     await expect(navEl.locator("svg").first()).toBeVisible();

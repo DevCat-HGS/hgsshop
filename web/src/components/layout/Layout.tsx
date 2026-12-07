@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BackButton } from "@/components/layout/BackButton";
+import { ContactFab } from "@/components/layout/ContactFab";
 import { Container } from "@/components/ui/Container";
 import { SiteBackground } from "@/components/background/SiteBackground";
 import { useReveal } from "@/hooks/useReveal";
@@ -27,6 +28,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <ContactFab />
     </div>
   );
 }

@@ -45,7 +45,7 @@
 }
 
 .boot-loader__claws {
-  filter: drop-shadow(0 0 10px #1f7affaa) drop-shadow(0 0 28px #1f7aff55);
+  filter: drop-shadow(0 0 10px #1f7affaa) drop-shadow(0 0 28px #1f7aff55); /* taste-skill-ignore: brillo de la marca en el loader */
   animation: claw-cycle 2.4s ease-in-out infinite;
 }
 

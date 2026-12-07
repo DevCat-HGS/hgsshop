@@ -9,6 +9,7 @@ import { clearDemoData, clearUiFlag, DEMO_CHANGE_EVENT, exportDemoData, importDe
 import { tours } from "@/demos/kit/tours";
 import { Btn, ConfirmButton, Dialog, FormError } from "@/demos/kit/ui";
 import { LogoMark } from "@/components/layout/Logo";
+import { productThemes, themeStyle, type ProductTheme } from "@/demos/kit/themes";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -89,8 +90,11 @@ function DemoView({ product }: { product: Product }) {
     );
   }
 
+  // La paleta de la demo cubre también su barra superior y sus diálogos (recorrido, "Acerca de", "Tus datos").
+  const theme = (productThemes as Record<string, ProductTheme>)[product.slug];
+
   return (
-    <div className="flex h-dvh flex-col bg-bg">
+    <div style={theme ? themeStyle(theme) : undefined} className="flex h-dvh flex-col bg-bg">
       <div data-ui role="note" aria-label="Entorno de demostración" className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-surface px-3 py-2 sm:px-4">
         <Link to={`/productos/${product.slug}`} className="flex items-center gap-2 rounded-sm text-sm font-semibold text-text-muted hover:text-text">
           <LogoMark className="size-6" />
@@ -249,7 +253,7 @@ function DataDialog({ open, onClose, product, onChanged }: { open: boolean; onCl
     try {
       const backup = JSON.parse(await file.text());
       if (backup?.app !== "hgs-demo" || typeof backup.data !== "object" || backup.data === null) {
-        setError("Ese archivo no es una copia de seguridad de una demo de DEVCAT-HGS.");
+        setError("Ese archivo no es una copia de seguridad de una demo de DevCat-HGS.");
         return;
       }
       if (backup.product !== slug) {

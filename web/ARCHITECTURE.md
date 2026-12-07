@@ -1,4 +1,4 @@
-# Arquitectura de HGS Digital
+# Arquitectura de DevCat-HGS
 
 Plataforma comercial para presentar, demostrar y vender productos de software. Este documento recoge las
 decisiones importantes, el estado real de cada parte y lo que falta. Si el código y este documento no
@@ -25,7 +25,8 @@ en CSS. Cada dependencia nueva debe justificarse aquí.
 ## Estructura de `src/`
 
 ```
-config/site.ts          marca, dominio, contacto: la única fuente de esos valores
+config/site.ts          marca, dominio, contacto y redes: la única fuente de esos valores
+assets/media/           logo y emblema de la marca (webp) y medios de las demos
 types/                  modelo de datos (Product, Category)
 data/                   contenido del catálogo (productos, categorías, FAQ generales)
 lib/catalog.ts          única puerta de entrada al catálogo (async a propósito)
@@ -58,6 +59,11 @@ router.tsx              rutas; mantener sincronizado con netlify.toml y el sitem
   muestra una cifra si el tipo es `quote`, aunque exista `amount`.
 - `demo` opcional: URL, instrucciones, nivel de aislamiento y limitaciones. Sin `demo`, la interfaz dice
   claramente que no hay demo y ofrece una sesión guiada.
+- `examples` opcional: página de ejemplos del producto; añade el botón "Ver ejemplos" a su ficha. Hoy solo
+  FlowAuto (`/productos/flowauto/ejemplos`, datos en `src/data/flowExamples.ts`, diagramas en `FlowDiagram`).
+- `website` opcional: producto ya en vivo en su propio sitio (un SaaS propio, p. ej. Imeon en imeon.shop). Su
+  acción principal (`actionUrl`, "Probar 7 días gratis") reemplaza a "Contratar" en la ficha. Si el sitio exige
+  registro no hay demo pública aquí y la ficha lo dice; los datos de la ficha salen de lo que el propio sitio publica.
 - `limitations`: obligatorio y no vacío para todo producto no disponible (lo verifica un test).
 - `isSampleContent`: marca contenido ilustrativo que debe revisarse antes del lanzamiento comercial.
 
@@ -69,15 +75,25 @@ relacionados válidos, ninguna demo interna anunciada sin implementar.
 Dirección de arte tomada con taste-skill (`.claude/skills/design-taste-frontend`): **"product-performs"**, el
 producto actúa en la página en lugar de describirse. Hoja guardada en `.taste-skill/direction.json` (local).
 
-- **La idea:** el isotipo de HGS es un hexágono de seis facetas; cada producto muestra cuántas tiene
-  ensambladas según su etapa (`FacetStage`: prototipo 2, en desarrollo 4, disponible 6; los servicios a
-  medida, contorno vacío). Hace visible el diferencial de la marca: ningún producto aparenta más de lo que es.
+- **La idea:** el producto actúa en la página en lugar de describirse. La etapa de cada producto se lee en un
+  medidor de cuatro pasos (`StageMeter`: idea, prototipo, en desarrollo, disponible; cada etapa llena un
+  segmento más, con su color; un servicio a medida muestra los cuatro en contorno). Hace visible el diferencial
+  de la marca: ningún producto aparenta más de lo que es. Sustituyó al hexágono de seis facetas de la identidad
+  anterior.
+- **Cada demo tiene su propia identidad** (`src/demos/kit/themes.ts`): paleta pastel completa (fondo, superficies,
+  tintas y acento), radio de esquinas y, en una, otra tipografía de titulares. StockFlow es crema y ámbar,
+  Clientia rosa empolvado con esquinas amplias, RoboAcademy menta y TaskPro lavanda con esquinas casi rectas.
+  Se aplican redefiniendo los tokens en el contenedor (`themeStyle`), también en la barra y los diálogos de
+  `DemoPage`. El texto de acento usa `text-brand-ink` (el pastel no tendría contraste sobre fondo claro).
+  `themes.test.ts` exige AAA para el texto principal y AA para el resto. Una demo nueva define su tema ahí.
 - **Paleta** (`docs/marca/paleta.md` en el repositorio privado): Midnight Navy de fondo, Deep Navy y Ocean
   Blue como campos, Ice Blue para las acciones, Emerald Mint solo como detalle. El texto de los botones
   primarios va en navy: el blanco sobre Ice Blue da 2.25:1 y falla WCAG AA.
 - **Tipografía:** League Spartan 700 en titulares y Figtree en texto (OFL, autoalojadas por `@fontsource`,
   solo el subconjunto latino). Clash Grotesk, la que proponía la dirección, se descartó: su licencia no deja
   claro que se pueda redistribuir en el espejo público y su CDN rompería la CSP.
+- **Excepciones pedidas por el cliente** (identidad DevCat-HGS: titular con degradado, header en píldora con
+  sombra, brillo del loader): listadas en `docs/marca/identidad.md` y marcadas con `taste-skill-ignore`.
 - **Reglas de la casa:** un solo radio casi recto, superficies separadas por tono en lugar de bordes, sin
   etiquetas en mayúsculas espaciadas, sin monoespaciado, sin vidrio ni sombras en reposo, texto corrido a
   16 px o más en la tinta principal. `node .claude/skills/design-taste-frontend/scripts/lint.mjs web/src` lo
@@ -95,7 +111,8 @@ producto actúa en la página en lugar de describirse. Hoja guardada en `.taste-
 
 ### Portada en diapositivas
 
-Diez secciones de pantalla completa (`components/home/`, componente `Slide`), nombradas para poder
+S1 Portada es una pantalla normal en dos columnas (promesa y botones + `ServerStack`, una ilustración SVG animada); ya no tiene escenario
+fijo ni tira de fotogramas. Detalle en `docs/marca/identidad.md`. Las otras secciones son diapositivas de pantalla completa (`components/home/`, componente `Slide`), nombradas para poder
 referirse a ellas: S1 Portada, S2 Buscador, S3 Categorías, S4 Productos, S5 Demo, S6 Proceso, S7 Entregados, S8 A medida,
 S9 Preguntas, S10 Cierre y S11 Footer.
 
@@ -113,22 +130,48 @@ respuesta de 0.97 al pulsar (`.press`). Las partes de cada sección entran escal
 `data-reveal`); la clase que las oculta la pone el propio script, así que sin JavaScript nada queda
 oculto, y con movimiento reducido solo hay fundido.
 
+### Contacto siempre a mano e información a un clic
+
+- **Botón flotante "Contáctame"** (`components/layout/ContactFab.tsx`, montado en `Layout`): aparece tras 240 px de
+  scroll al borde derecho y abre un panel con las vías rápidas (cotización, mensaje, correo). Se oculta en
+  `/contacto` y `/desarrollo-a-medida`, y no existe dentro de las demos (usan su propio marco). Cuando haya
+  número de WhatsApp en `site.contact`, es la primera opción que añadir.
+- **Menos texto de entrada:** las fichas muestran el primer párrafo, 3 beneficios, 4 características y 2
+  limitaciones, y el resto tras "Ver más" (`InfoList`, `Description`). `/desarrollo-a-medida` pone el formulario
+  primero y deja los tipos de proyecto, el proceso y el alcance en un desplegable. Los ejemplos de FlowAuto
+  muestran un nivel a la vez. Criterio: el visitante decide cuánto lee; nada importante queda enterrado.
+- **Sin huecos:** las portadas de página usan altura natural (antes algunas ocupaban toda la pantalla y dejaban
+  vacíos). Las cuadrículas se llenan por completo (p. ej. 3 + 2 tarjetas con `col-span`) y las columnas cortas
+  junto a un formulario largo son `sticky`.
+
 ## Loader de arranque
 
-Origen: `docs/marca/recursos/loader-ciervo.md` en el repositorio privado (figura de ciervo low-poly, Uiverse). Se integró sin `styled-components` y con los
-colores remapeados a la paleta (los 103 recorridos de los fragmentos se conservan). Está como HTML estático
-en `index.html` para verse desde el primer pintado; `src/boot/dismissBootLoader.ts` lo retira cuando la app
-montó y las fuentes cargaron, con un mínimo de 1,3 s medido desde el inicio de la navegación (en
-conexiones lentas no añade espera). Si el JavaScript falla, una animación CSS lo retira a los 12 s; sin
-JavaScript no se muestra.
+Tres rasguños de garra que se dibujan en bucle (`docs/marca/recursos/loader-rasgunos.md`; el del ciervo low-poly
+quedó retirado). Está como HTML estático en `index.html` para verse desde el primer pintado;
+`src/boot/dismissBootLoader.ts` lo retira cuando la app montó y las fuentes cargaron, con un mínimo de 1,3 s
+medido desde el inicio de la navegación (en conexiones lentas no añade espera). Si el JavaScript falla, una
+animación CSS lo retira a los 12 s; sin JavaScript no se muestra. Se genera con
+`design/scripts/generar-rasgunos.py`.
 
-Coste: su CSS (~27 KB sin comprimir) viaja en la hoja principal, que es render-blocking. Si el LCP lo
-resiente, la primera palanca es bajar `MIN_VISIBLE_MS`.
+Coste: su CSS es ahora de pocos KB (el del ciervo pesaba ~27 KB) y viaja en la hoja principal, que es
+render-blocking. Si el LCP lo resiente, la primera palanca es bajar `MIN_VISIBLE_MS`.
+
+## Ejemplos de FlowAuto
+
+Seis flujos ilustrativos en tres niveles (básico, intermedio, avanzado), dibujados como módulos conectados al
+estilo de las herramientas de automatización visual: cinco tipos de módulo (disparador, acción, condición, datos,
+aviso), cada uno con su color e icono, y al tocar un módulo se explica qué hace. **No son demos ni casos de
+clientes** y la página lo dice. `FlowDiagram` coloca los módulos en una cuadrícula y las conexiones son curvas SVG;
+cada módulo es un botón (teclado y lector de pantalla) y la lista ordenada de pasos va oculta visualmente. La ruta
+está en `router.tsx` y en el sitemap (`scripts/generate-sitemap.ts`); `netlify.toml` ya la cubre con `/productos/*`.
 
 ## Formularios
 
 Cotización (`/desarrollo-a-medida`) y contacto (`/contacto`). Flujo:
 
+0. **La cotización es un formulario de tres pasos** (qué necesitas / presupuesto y plazo / a dónde responderte;
+   `QuoteForm`). "Continuar" valida solo los campos del paso, Enter equivale a "Continuar", "Atrás" conserva lo
+   escrito y el foco pasa al título del paso nuevo. El contacto (cuatro campos) sigue siendo de una pantalla.
 1. Validación en cliente con `src/lib/validation.ts` (longitudes, correo, valores de lista cerrada,
    consentimiento). Un valor de `<select>` manipulado se rechaza.
 2. Envío por `fetch` (JSON) al admin del portafolio, `https://admin.hgsportafolio.site/api/shop-form` (repo
@@ -192,7 +235,8 @@ páginas `/demos/*` llevan `noindex` (meta y cabecera `X-Robots-Tag`) y están f
 ## SEO
 
 - Título, descripción, canonical y Open Graph por ruta con `useDocumentHead`. `index.html` trae valores
-  por defecto para quien no ejecuta JavaScript.
+  por defecto para quien no ejecuta JavaScript. La imagen para compartir es `public/og.jpg` (1200×630, ~77 KB;
+  WhatsApp exige < 300 KB).
 - `robots.txt` estático; `sitemap.xml` generado en el build desde `src/data` (`scripts/generate-sitemap.ts`),
   así no puede listar un producto que no existe.
 - **404 reales:** `netlify.toml` solo sirve la app con 200 en las rutas conocidas; cualquier otra URL recibe

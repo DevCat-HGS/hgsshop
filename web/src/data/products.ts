@@ -9,6 +9,71 @@ import type { Product } from "@/types/product";
  */
 export const products: Product[] = [
   {
+    id: "imeon",
+    slug: "imeon",
+    name: "Imeon",
+    categorySlug: "inventario-y-operaciones",
+    shortDescription: "Inventario por IMEI y punto de venta para tiendas de celulares e iPhone en Colombia.",
+    description: [
+      "Imeon es un sistema de inventario por IMEI y punto de venta para tiendas de celulares. Su lema lo resume: cada equipo, rastreado, desde que entra a la tienda hasta que sale.",
+      "Cada equipo queda con su serie, condición, batería y precio, y con un historial de cambios que no se borra. La venta, la garantía y el servicio técnico se ligan al IMEI del equipo.",
+    ],
+    problem:
+      "En una tienda de celulares cada equipo es único: saber cuál tienes, dónde está y qué le ha pasado no se resuelve con un inventario por referencias.",
+    audience: "Tiendas de iPhone y celulares en Colombia, con uno o varios puntos de venta.",
+    status: "available",
+    commercialModels: ["subscription"],
+    pricing: {
+      type: "from",
+      amount: 70000,
+      currency: "COP",
+      period: "monthly",
+      note: "Planes Starter ($70.000), Business ($99.900) y Enterprise ($199.900) al mes, con cobro cada 30 días, según sucursales y usuarios. Precios publicados en imeon.shop.",
+    },
+    coverImage: "",
+    screenshots: [],
+    features: [
+      "Inventario por IMEI con serie, condición, batería y precio; valida el IMEI y bloquea duplicados",
+      "Historial de entradas y cambios de estado que no se borra",
+      "Verificación de IMEI con registro de quién la hizo y cuándo",
+      "Usuarios para empleados sin correo, con código de tienda y roles",
+      "Punto de venta con búsqueda por IMEI o código de barras y pagos mixtos",
+      "Permutas y equipos usados con checklist y evidencia fotográfica",
+      "Caja con arqueo, garantías ligadas a la venta y órdenes de servicio técnico",
+      "Crédito con plazo, abonos y devoluciones",
+      "Compras y proveedores",
+    ],
+    benefits: [
+      "Trazabilidad de cada equipo, de la entrada a la venta",
+      "Garantías y servicio técnico ligados al IMEI",
+      "Datos aislados por tienda y exportación a Excel del historial si decides dejar el servicio",
+    ],
+    requirements: ["Conexión a internet", "Navegador moderno: sirve en mostrador, computador, tableta o celular"],
+    limitations: [
+      "La verificación de IMEI registra quién y cuándo la hizo; no consulta fuentes oficiales y no garantiza que un equipo esté libre de reportes.",
+      "En desarrollo o en gestión, sin fechas prometidas: factura electrónica en todos los planes, consulta de IMEI con proveedores oficiales, otros dispositivos (Android de cualquier marca, tabletas, portátiles, consolas) y modo sin internet para el punto de venta.",
+    ],
+    website: { url: "https://imeon.shop", actionLabel: "Probar 7 días gratis", actionUrl: "https://imeon.shop/registro" },
+    faqs: [
+      {
+        question: "¿Puedo probarlo antes de pagar?",
+        answer:
+          "Sí: hay una prueba gratuita de 7 días, sin tarjeta de crédito (solo un correo). Al terminar, la cuenta se suspende hasta que elijas un plan y no se borran tus datos. No hay una demo sin registro: la prueba se hace con tu propia cuenta en imeon.shop.",
+      },
+      {
+        question: "¿Cuánto cuesta?",
+        answer:
+          "Desde $70.000 COP al mes (Starter: 1 sucursal y 2 usuarios). Business cuesta $99.900 (3 sucursales y 5 usuarios) y Enterprise $199.900 (10 sucursales y 20 usuarios). Se cobra cada 30 días y puedes cambiar de plan cuando quieras.",
+      },
+      {
+        question: "¿Dice si un IMEI está reportado o bloqueado?",
+        answer: "No. Registra la verificación con evidencia, pero no consulta fuentes oficiales todavía; esa consulta está en desarrollo.",
+      },
+    ],
+    relatedSlugs: ["stockflow", "mostrador"],
+    isSampleContent: false,
+  },
+  {
     id: "stockflow",
     slug: "stockflow",
     name: "StockFlow",
@@ -279,6 +344,7 @@ export const products: Product[] = [
       "Es un servicio a medida, no un producto instalable: cada automatización se cotiza según el caso.",
       "No hay demo genérica porque no hay un flujo único que mostrar.",
     ],
+    examples: { path: "/productos/flowauto/ejemplos", label: "Ver ejemplos" },
     faqs: [
       {
         question: "¿Cómo empiezo si no sé si se puede automatizar?",

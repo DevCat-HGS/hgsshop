@@ -195,9 +195,9 @@ function capitalize(text: string) {
 function DayHeader({ day, now, onPick }: { day: number; now: number; onPick: () => void }) {
   const today = day === startOfDay(now);
   return (
-    <button type="button" onClick={onPick} aria-label={`Ver el día ${formatDateLong(day)}`} className="w-full rounded text-left hover:text-brand">
-      <span className={`block text-[12px] ${today ? "text-brand" : "text-text-muted"}`}>{WEEKDAYS_SHORT[new Date(day).getDay()]}</span>
-      <span className={`text-sm font-semibold tabular-nums ${today ? "text-brand" : "text-text"}`}>
+    <button type="button" onClick={onPick} aria-label={`Ver el día ${formatDateLong(day)}`} className="w-full rounded text-left hover:text-brand-ink">
+      <span className={`block text-[12px] ${today ? "text-brand-ink" : "text-text-muted"}`}>{WEEKDAYS_SHORT[new Date(day).getDay()]}</span>
+      <span className={`text-sm font-semibold tabular-nums ${today ? "text-brand-ink" : "text-text"}`}>
         {formatDate(day)}
         {today && <span className="ml-1 text-[12px] font-normal">(hoy)</span>}
       </span>
@@ -264,7 +264,7 @@ function DayColumn({
             type="button"
             onClick={() => onEdit({ mode: "new", start, professionalId: single?.id ?? freePro(start)?.id ?? working[0]?.id })}
             aria-label={`Agendar el ${dateLabel} a las ${minutesLabel(m)}${single ? ` con ${single.name}` : ""}`}
-            className={`group block w-full ${base} px-2 text-left text-[12px] text-transparent hover:bg-brand-muted hover:text-brand-soft focus-visible:text-brand-soft`}
+            className={`group block w-full ${base} px-2 text-left text-[12px] text-transparent hover:bg-brand-muted hover:text-brand-ink focus-visible:text-brand-ink`}
             style={style}
           >
             + Agendar
