@@ -14,8 +14,8 @@ const tones: Record<SlideTone, string> = {
 };
 
 /**
- * Una sección de la portada a pantalla completa (menos la barra superior). En escritorio la portada
- * encaja cada diapositiva al hacer scroll (ver `useSlideDeck`); en móvil el scroll es libre.
+ * Una sección de la portada, del alto de su contenido (sin pantallas medio vacías). En escritorio el scroll
+ * se ayuda a asentar cada sección (ver `useSlideDeck`); en móvil es libre.
  */
 export function Slide({
   id,
@@ -35,7 +35,7 @@ export function Slide({
       id={id}
       aria-labelledby={labelledBy}
       data-slide
-      className={`relative flex min-h-[calc(100svh-4rem)] snap-start flex-col justify-center py-20 lg:py-24 ${tones[tone]} ${className}`}
+      className={`relative flex snap-start flex-col justify-center py-14 lg:py-16 ${tones[tone]} ${className}`}
     >
       {children}
     </section>
