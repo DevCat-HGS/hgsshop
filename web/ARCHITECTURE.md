@@ -209,6 +209,8 @@ a pantalla completa en `/demos/<slug>` (fuera del `Layout`, con una barra de ent
 (localStorage con el prefijo `hgs-demo:<slug>:`, con respaldo en memoria si no hay almacenamiento) y piezas
 de interfaz. Sin red: nada sale del navegador, y "Reiniciar datos" borra el prefijo y vuelve a montar la
 app. Lo que la demo simula (los recordatorios de Clientia, Cartera y Pase; la impresora de comandas de Comanda; el envío de cotizaciones) lo dice en pantalla y en la ficha (Imeon, además, deja claro que es una maqueta con datos ficticios y que su verificación de IMEI no consulta fuentes oficiales). Cada demo trae su recorrido (`kit/tours.ts`), su tema (`kit/themes.ts`) y su `e2e/demo-<slug>.spec.ts`.
+Para una demo nueva: `npm run demo:nueva -- <slug> "Nombre"` crea la base y la registra; los pasos siguientes están en `docs/crear-demo.md`.
+
 Encima de las apps, la página de demo agrega:
 
 - **Recorrido** de 4 pasos en la primera visita (`kit/tours.ts`), que se puede volver a abrir desde "Acerca
@@ -252,7 +254,9 @@ páginas `/demos/*` llevan `noindex` (meta y cabecera `X-Robots-Tag`) y están f
 
 **Limitaciones abiertas:**
 - **Imagen para compartir por producto:** `scripts/generate-og.ts` (antes del prerender) rasteriza con `@resvg/resvg-js` una tarjeta 1200x630 por ficha en `dist/og/<slug>.png` (nombre, lema, color de su demo y estado; ~45 KB cada una, WhatsApp exige < 300 KB). Usa League Spartan y Figtree de `@fontsource`, cuyos WOFF se descomprimen a TTF en el propio script. El prerender apunta `og:image` y `twitter:image` a esa imagen (`PageSeo.image`) y el build falla si falta alguna. Las páginas fijas siguen con `og.jpg`.
-- Sigue siendo una SPA sin SSR: el prerender solo reescribe las cabeceras (título, descripción, Open Graph), no el cuerpo. Google ejecuta JavaScript y ve el contenido; los rastreadores sociales ven las cabeceras propias. **La imagen para compartir es la misma de la marca (`og.jpg`) en todas las páginas**: una imagen por producto exigiría generarla en el build.
+- **Datos estructurados por ficha:** el prerender agrega a cada `/productos/<slug>` un JSON-LD (`SoftwareApplication` + `BreadcrumbList`, de `productJsonLd` en `src/data/seo.ts`), junto al de la organización de `index.html`. Sin precios ni valoraciones; `<` se escapa para que ningún texto cierre la etiqueta; el build falla si alguna ficha no lo lleva o no se puede parsear.
+- **Presupuesto de peso:** `npm run budget` (paso del CI tras el build) falla si el JS inicial pasa de 160 KB gzip, el CSS de 20 KB, o si el código de una demo entra en la carga inicial. Mediciones y pendientes en `docs/rendimiento.md`. Mientras carga una página lazy o una ficha, el fallback ocupa al menos una pantalla (`min-h-dvh`): si fuera más bajo, el footer subía a la vista y el contenido lo empujaba (CLS 0,5).
+- Sigue siendo una SPA sin SSR: el prerender solo reescribe las cabeceras (título, descripción, Open Graph), no el cuerpo. Google ejecuta JavaScript y ve el contenido; los rastreadores sociales ven las cabeceras propias. Las fichas de producto tienen su propia imagen para compartir (ver arriba); las páginas fijas usan la de la marca (`og.jpg`).
 - Un slug inexistente bajo `/demos/*` responde 200 (las demos no se prerenderizan: llevan `noindex`); la app muestra la página 404.
 - No hay datos estructurados (schema.org) de producto: se añadirán solo cuando haya precios y disponibilidad reales en todos (Imeon ya los tiene).
 
