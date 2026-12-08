@@ -370,6 +370,10 @@ test("empezar vacío: sin socios ni pagos, con los planes, y se mantiene al reca
   await page.getByRole("dialog", { name: "Tus datos en esta demo" }).getByRole("button", { name: "Empezar vacío" }).click();
   await page.getByRole("dialog", { name: "Empezar vacío" }).getByRole("button", { name: "Empezar vacío" }).click();
   await expect(page.getByText("El club está vacío")).toBeVisible();
+  // Regresión: la asistencia de ejemplo se quedaba guardada (Chrome reordena las claves al borrar por índice).
+  await expect(page.getByText("Entradas de hoy", { exact: true }).locator("xpath=following-sibling::p[1]")).toHaveText("0");
+  await nav(page, "Asistencia").click();
+  await expect(page.getByText("Socio eliminado")).toHaveCount(0);
   await nav(page, "Socios").click();
   await expect(page.getByText("Todavía no hay socios")).toBeVisible();
   await nav(page, "Planes").click();

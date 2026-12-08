@@ -92,10 +92,14 @@ export function importDemoData(slug: string, data: Record<string, unknown>) {
 export function clearDemoData(slug: string) {
   try {
     const prefix = `${PREFIX}${slug}:`;
-    for (let i = window.localStorage.length - 1; i >= 0; i--) {
+    // Primero se juntan las claves y luego se borran: quitar una mientras se recorre por índice reordena las demás
+    // en Chrome y se salta alguna (en Pase quedaba la asistencia de ejemplo tras "Empezar vacío").
+    const keys: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
       const key = window.localStorage.key(i);
-      if (key?.startsWith(prefix)) window.localStorage.removeItem(key);
+      if (key?.startsWith(prefix)) keys.push(key);
     }
+    for (const key of keys) window.localStorage.removeItem(key);
   } catch {
     // Nada que borrar.
   }
