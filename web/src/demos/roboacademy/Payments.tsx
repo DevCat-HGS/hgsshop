@@ -132,7 +132,7 @@ function MonthPayments({ academy, notify, onReceipt }: ScreenProps & { onReceipt
           <input type="checkbox" checked={onlyPending} onChange={(e) => setOnlyPending(e.target.checked)} className="size-4 pointer-coarse:size-6 accent-[var(--color-brand)]" />
           Solo pendientes
         </label>
-        <Btn size="sm" className="sm:ml-auto sm:mb-1" aria-label="Exportar pagos a CSV" onClick={exportCsv} disabled={visible.length === 0}>
+        <Btn size="sm" className="sm:ml-auto sm:mb-1" aria-label="Exportar CSV de pagos" onClick={exportCsv} disabled={visible.length === 0}>
           Exportar CSV
         </Btn>
       </div>
@@ -195,7 +195,7 @@ function MonthPayments({ academy, notify, onReceipt }: ScreenProps & { onReceipt
                     </Btn>
                   </div>
                 ) : (
-                  <Btn size="sm" aria-label={`Registrar pago de ${student.name}`} onClick={() => setPaying(student)}>
+                  <Btn size="sm" aria-label={`Marcar pagado: ${student.name}`} onClick={() => setPaying(student)}>
                     Marcar pagado
                   </Btn>
                 )}
@@ -321,7 +321,7 @@ function ReceiptHistory({ academy, onReceipt }: { academy: Academy; onReceipt: (
         <p className="text-[13px] text-text-muted sm:flex-1">
           Próximo número: <span className="font-semibold text-text tabular-nums">{receiptLabel(academy.nextReceipt)}</span>
         </p>
-        <Btn size="sm" aria-label="Exportar recibos a CSV" onClick={exportCsv} disabled={rows.length === 0}>
+        <Btn size="sm" aria-label="Exportar CSV de recibos" onClick={exportCsv} disabled={rows.length === 0}>
           Exportar CSV
         </Btn>
       </div>

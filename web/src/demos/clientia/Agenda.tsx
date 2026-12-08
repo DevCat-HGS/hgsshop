@@ -138,7 +138,7 @@ export function Agenda({
             </select>
           )}
         </Field>
-        <Btn size="sm" onClick={exportCsv} disabled={visibleAppts.length === 0} aria-label={`Exportar citas ${mode === "week" ? "de la semana" : "del día"} a CSV`}>
+        <Btn size="sm" onClick={exportCsv} disabled={visibleAppts.length === 0} aria-label={`Exportar CSV de citas ${mode === "week" ? "de la semana" : "del día"}`}>
           Exportar CSV
         </Btn>
       </div>

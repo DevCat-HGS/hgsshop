@@ -65,7 +65,7 @@ export function Suppliers({
         <p className="text-[13px] text-text-subtle sm:ml-auto sm:self-center">
           {rows.length} proveedor{rows.length === 1 ? "" : "es"}
         </p>
-        <Btn size="sm" className="sm:self-center" aria-label="Exportar proveedores a CSV" disabled={rows.length === 0} onClick={exportCsv}>
+        <Btn size="sm" className="sm:self-center" aria-label="Exportar CSV de proveedores" disabled={rows.length === 0} onClick={exportCsv}>
           Exportar CSV
         </Btn>
       </Toolbar>

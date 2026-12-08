@@ -126,7 +126,7 @@ export function BoardView({
         <p className="text-[13px] text-text-subtle">
           {visible.length} de {scope.length} tareas. Usa las flechas de cada tarjeta, o arrástrala, para moverla de columna.
         </p>
-        <Btn size="sm" onClick={exportCsv} disabled={visible.length === 0} aria-label="Exportar tareas a CSV">
+        <Btn size="sm" onClick={exportCsv} disabled={visible.length === 0} aria-label="Exportar CSV de tareas">
           Exportar CSV
         </Btn>
       </div>

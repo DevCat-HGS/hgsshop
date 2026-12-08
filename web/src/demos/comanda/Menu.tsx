@@ -79,7 +79,7 @@ export function Menu({
               </td>
               <td>
                 <div className="flex flex-wrap justify-end gap-1">
-                  <Btn size="sm" onClick={() => toggle(d)} aria-label={d.available ? `Marcar ${d.name} como agotado` : `Marcar ${d.name} como disponible`} className="min-h-10!">
+                  <Btn size="sm" onClick={() => toggle(d)} aria-label={d.available ? `Marcar agotado: ${d.name}` : `Marcar disponible: ${d.name}`} className="min-h-10!">
                     {d.available ? "Marcar agotado" : "Marcar disponible"}
                   </Btn>
                   <Btn size="sm" variant="ghost" onClick={() => setEditing(d)} aria-label={`Editar ${d.name}`} className="min-h-10!">

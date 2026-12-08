@@ -73,7 +73,7 @@ export function Orders({
             </option>
           ))}
         </select>
-        <Btn size="sm" className="sm:ml-auto sm:self-center" aria-label="Exportar pedidos a CSV" disabled={rows.length === 0} onClick={exportCsv}>
+        <Btn size="sm" className="sm:ml-auto sm:self-center" aria-label="Exportar CSV de pedidos" disabled={rows.length === 0} onClick={exportCsv}>
           Exportar CSV
         </Btn>
       </Toolbar>

@@ -145,7 +145,7 @@ async function readCsv(download: Download, prefix: string) {
 test("exporta a CSV las tareas filtradas del tablero y las entradas de tiempo", async ({ page }) => {
   await open(page, "tablero");
   await page.getByLabel("Prioridad").selectOption({ label: "Urgente" });
-  const boardBtn = page.getByRole("button", { name: "Exportar tareas a CSV" });
+  const boardBtn = page.getByRole("button", { name: "Exportar CSV de tareas" });
   const [download] = await Promise.all([page.waitForEvent("download"), boardBtn.click()]);
   const csv = await readCsv(download, "taskpro-tareas");
   expect(csv).toContain("Tarea;Proyecto;Estado;Prioridad;Etiquetas;Fecha límite;Subtareas hechas");
@@ -156,7 +156,7 @@ test("exporta a CSV las tareas filtradas del tablero y las entradas de tiempo", 
 
   await nav(page).getByRole("button", { name: "Tiempo" }).click();
   // Esperar a la pantalla de Tiempo: mientras cambia, el filtro "Proyecto" del tablero sigue en pantalla.
-  const timeBtn = page.getByRole("button", { name: "Exportar entradas de tiempo a CSV" });
+  const timeBtn = page.getByRole("button", { name: "Exportar CSV de entradas de tiempo" });
   await expect(timeBtn).toBeVisible();
   await page.getByLabel("Proyecto", { exact: true }).selectOption({ label: "App de citas Bienestar" });
   const [timeDownload] = await Promise.all([page.waitForEvent("download"), timeBtn.click()]);

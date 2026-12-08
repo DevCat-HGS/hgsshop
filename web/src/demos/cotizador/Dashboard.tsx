@@ -1,7 +1,7 @@
 import { formatDate, formatMoney } from "@/demos/kit/format";
 import { Btn, Empty, Panel, Stat } from "@/demos/kit/ui";
 import { StatusPill } from "./shared";
-import { daysLeft, effectiveStatus, expiringSoon, formatQuoteNumber, percent, quoteStats, quoteTotals, STATUSES, STATUS_LABEL, validUntil, type QuoteStatus } from "./data";
+import { daysLeft, effectiveStatus, expiringSoon, formatQuoteNumber, percent, quoteStats, quoteTotals, STATUSES, validUntil, type QuoteStatus } from "./data";
 import type { CotizadorStore } from "./store";
 
 export function Dashboard({ store, onOpen, onFilter }: { store: CotizadorStore; onOpen: (id: string) => void; onFilter: (status: QuoteStatus) => void }) {
@@ -26,7 +26,7 @@ export function Dashboard({ store, onOpen, onFilter }: { store: CotizadorStore; 
           <ul aria-label="Cotizaciones por estado" className="flex flex-col gap-1">
             {STATUSES.map((s) => (
               <li key={s}>
-                <button type="button" onClick={() => onFilter(s)} aria-label={`Ver cotizaciones: ${STATUS_LABEL[s]} (${stats.counts[s]})`} className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-md px-2 py-2 text-left hover:bg-surface-hover">
+                <button type="button" onClick={() => onFilter(s)} className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-md px-2 py-2 text-left hover:bg-surface-hover">
                   <span className="w-24 shrink-0">
                     <StatusPill status={s} />
                   </span>
@@ -35,6 +35,7 @@ export function Dashboard({ store, onOpen, onFilter }: { store: CotizadorStore; 
                     <span className="block h-full rounded-full bg-brand" style={{ width: `${(stats.values[s] / maxValue) * 100}%` }} />
                   </span>
                   <span className="ml-auto w-28 shrink-0 text-right text-sm text-text tabular-nums">{formatMoney(stats.values[s])}</span>
+                  <span className="sr-only">, ver cotizaciones</span>
                 </button>
               </li>
             ))}

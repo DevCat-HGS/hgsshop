@@ -102,7 +102,7 @@ test("un plato agotado no se puede pedir y el cambio se refleja en el pedido y e
 
   // Se agota en la carta mientras el pedido sigue sin enviar: no sale a cocina.
   await nav(page, "Carta").click();
-  await page.getByRole("button", { name: "Marcar Limonada de coco como agotado" }).click();
+  await page.getByRole("button", { name: "Marcar agotado: Limonada de coco" }).click();
   await expect(page.getByRole("status")).toHaveText("Limonada de coco: agotado");
   await nav(page, "Mesas").click();
   await page.getByRole("region", { name: "Pedido de Mesa 6" }).getByRole("button", { name: /^Enviar a cocina/ }).click();

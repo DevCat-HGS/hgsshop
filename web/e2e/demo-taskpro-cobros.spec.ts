@@ -102,7 +102,7 @@ test("del tiempo facturable a la cuenta de cobro: total en COP, consecutivo, sin
   await clientWithBillableTime(page);
 
   await go(page, "Clientes", "Clientes");
-  await page.getByRole("button", { name: 'Nueva cuenta de cobro para "Ferretería Norte S.A.S."' }).click();
+  await page.getByRole("button", { name: 'Cobrar: nueva cuenta de cobro para "Ferretería Norte S.A.S."' }).click();
   // La semilla trae CC-0001 y CC-0002: sigue la CC-0003.
   const dialog = page.getByRole("dialog", { name: "Nueva cuenta de cobro CC-0003" });
   await expect(dialog.getByRole("table", { name: "Vista previa de horas" })).toContainText("2,5 h");
@@ -158,7 +158,7 @@ test("una entrada no facturable no entra en la cuenta de cobro", async ({ page }
   await expect(row).toContainText("No facturable");
 
   await go(page, "Clientes", "Clientes");
-  await page.getByRole("button", { name: 'Nueva cuenta de cobro para "Ferretería Norte S.A.S."' }).click();
+  await page.getByRole("button", { name: 'Cobrar: nueva cuenta de cobro para "Ferretería Norte S.A.S."' }).click();
   const dialog = page.getByRole("dialog", { name: "Nueva cuenta de cobro CC-0003" });
   await expect(dialog.getByText("No hay horas facturables sin cobrar de este cliente en el periodo.")).toBeVisible();
 });

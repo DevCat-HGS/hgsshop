@@ -123,7 +123,7 @@ export function PublicBooking({ store, notify }: { store: ClientiaStore; notify:
           <Step n={1} title="Servicio">
             <div role="group" aria-label="Servicio" className="grid gap-2 sm:grid-cols-2">
               {services.map((s) => (
-                <Choice key={s.id} pressed={s.id === serviceId} onClick={() => pickService(s.id)} label={s.name}>
+                <Choice key={s.id} pressed={s.id === serviceId} onClick={() => pickService(s.id)} label={`${s.name} ${durationLabel(s.duration)} · ${formatMoney(s.price)}`}>
                   <span className="block font-semibold text-text">{s.name}</span>
                   <span className="block text-[12px] text-text-muted">
                     {durationLabel(s.duration)} · {formatMoney(s.price)}

@@ -109,7 +109,7 @@ export function Products({
         <p className="text-[13px] text-text-subtle sm:ml-auto sm:self-center">
           {rows.length} producto{rows.length === 1 ? "" : "s"}
         </p>
-        <Btn size="sm" className="sm:self-center" aria-label="Exportar productos a CSV" disabled={rows.length === 0} onClick={exportCsv}>
+        <Btn size="sm" className="sm:self-center" aria-label="Exportar CSV de productos" disabled={rows.length === 0} onClick={exportCsv}>
           Exportar CSV
         </Btn>
         <ImportProductsButton store={store} onClick={onImport} size="sm" className="sm:self-center" />

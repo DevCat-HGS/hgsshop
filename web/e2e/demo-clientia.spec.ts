@@ -167,7 +167,7 @@ test("recordatorios: plantilla validada, bandeja simulada y desactivación", asy
 test("exporta a CSV los clientes filtrados y las citas visibles de la agenda", async ({ page }) => {
   await openDemo(page, "clientes");
   await page.getByLabel("Canal de recordatorio").selectOption({ label: "Correo" });
-  const button = page.getByRole("button", { name: "Exportar clientes a CSV" });
+  const button = page.getByRole("button", { name: "Exportar CSV de clientes" });
   await expect(button).toHaveText("Exportar CSV");
   let [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
   expect(download.suggestedFilename()).toMatch(/^clientia-clientes-.*\.csv$/);
@@ -179,7 +179,7 @@ test("exporta a CSV los clientes filtrados y las citas visibles de la agenda", a
   await nav(page, "Agenda").click();
   await page.getByRole("group", { name: "Vista de la agenda" }).getByRole("button", { name: "Semana" }).click();
   await page.getByLabel("Profesional", { exact: true }).selectOption({ label: "Daniela Ortiz" });
-  [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Exportar citas de la semana a CSV" }).click()]);
+  [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Exportar CSV de citas de la semana" }).click()]);
   expect(download.suggestedFilename()).toMatch(/^clientia-citas-.*\.csv$/);
   csv = fs.readFileSync(await download.path(), "utf8");
   expect(csv.split("\r\n")[0]).toContain("Fecha;Hora;Duración;Cliente;Servicio;Profesional;Estado;Precio (COP)");

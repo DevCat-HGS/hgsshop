@@ -290,7 +290,7 @@ export function BillsView({
               </Field>
             </div>
             <div className="flex flex-wrap gap-2 sm:ml-auto">
-              <Btn size="sm" onClick={exportCsv} disabled={listed.length === 0} aria-label="Exportar cuentas de cobro a CSV">
+              <Btn size="sm" onClick={exportCsv} disabled={listed.length === 0} aria-label="Exportar CSV de cuentas de cobro">
                 Exportar CSV
               </Btn>
               <Btn variant="primary" onClick={() => setCreating({ clientId: clientFilter !== "all" ? clientFilter : null })} disabled={billable.length === 0}>

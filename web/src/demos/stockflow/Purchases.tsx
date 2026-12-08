@@ -172,7 +172,7 @@ function Suggestion({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         {explanation}
-        <Btn size="sm" className="shrink-0" aria-label="Exportar sugerencia de compra a CSV" disabled={rows.length === 0} onClick={exportCsv}>
+        <Btn size="sm" className="shrink-0" aria-label="Exportar CSV de sugerencia de compra" disabled={rows.length === 0} onClick={exportCsv}>
           Exportar CSV
         </Btn>
       </div>
@@ -299,7 +299,7 @@ function PurchaseList({ store, onOpen }: { store: StockFlow; onOpen: (id: string
             </option>
           ))}
         </select>
-        <Btn size="sm" className="sm:ml-auto sm:self-center" aria-label="Exportar órdenes de compra a CSV" disabled={rows.length === 0} onClick={exportCsv}>
+        <Btn size="sm" className="sm:ml-auto sm:self-center" aria-label="Exportar CSV de órdenes de compra" disabled={rows.length === 0} onClick={exportCsv}>
           Exportar CSV
         </Btn>
       </Toolbar>

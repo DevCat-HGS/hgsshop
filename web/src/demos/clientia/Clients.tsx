@@ -105,7 +105,7 @@ export function Clients({ store, selectedId, onSelect, onEdit, notify, creating,
         <p className="text-[13px] text-text-muted sm:ml-auto">
           {visible.length} de {clients.length} clientes
         </p>
-        <Btn size="sm" onClick={exportCsv} disabled={visible.length === 0} aria-label="Exportar clientes a CSV">
+        <Btn size="sm" onClick={exportCsv} disabled={visible.length === 0} aria-label="Exportar CSV de clientes">
           Exportar CSV
         </Btn>
       </div>

@@ -75,7 +75,7 @@ export function ClientsView({
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <SearchField label="Buscar clientes" placeholder="Nombre, NIT, contacto o ciudad…" value={query} onChange={setQuery} />
         <div className="flex flex-wrap gap-2 sm:ml-auto">
-          <Btn size="sm" onClick={exportCsv} disabled={visible.length === 0} aria-label="Exportar clientes a CSV">
+          <Btn size="sm" onClick={exportCsv} disabled={visible.length === 0} aria-label="Exportar CSV de clientes">
             Exportar CSV
           </Btn>
           <Btn variant="primary" onClick={onNew}>
@@ -117,7 +117,7 @@ export function ClientsView({
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-1 border-t border-border px-3 py-2">
-                  <Btn variant="ghost" size="sm" onClick={() => onNewBill(client.id)} disabled={own.length === 0} aria-label={`Nueva cuenta de cobro para "${client.name}"`}>
+                  <Btn variant="ghost" size="sm" onClick={() => onNewBill(client.id)} disabled={own.length === 0} aria-label={`Cobrar: nueva cuenta de cobro para "${client.name}"`}>
                     Cobrar
                   </Btn>
                   <Btn variant="ghost" size="sm" onClick={() => onReport(client.id)} disabled={own.length === 0} aria-label={`Informe para "${client.name}"`}>

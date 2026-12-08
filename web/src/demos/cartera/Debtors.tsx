@@ -49,7 +49,7 @@ export function Debtors({ store, notify, onViewAccounts, creating, onCreatingCha
         <p className="text-[13px] text-text-muted sm:ml-auto" aria-live="polite">
           {rows.length} de {debtors.length} clientes
         </p>
-        <Btn size="sm" onClick={exportCsv} disabled={rows.length === 0} aria-label="Exportar clientes a CSV">
+        <Btn size="sm" onClick={exportCsv} disabled={rows.length === 0} aria-label="Exportar CSV de clientes">
           Exportar CSV
         </Btn>
       </div>

@@ -94,7 +94,7 @@ export function TodayView({
                         <span className="text-success tabular-nums">{formatClock(now - timer.start)}</span> Detener
                       </Btn>
                     ) : (
-                      <Btn variant="ghost" size="sm" onClick={() => onStartTimer(task.id)} aria-label={`Iniciar temporizador en "${task.title}"`}>
+                      <Btn variant="ghost" size="sm" onClick={() => onStartTimer(task.id)} aria-label={`Iniciar tiempo en "${task.title}"`}>
                         Iniciar tiempo
                       </Btn>
                     )}

@@ -122,7 +122,7 @@ function QuoteList({ store, onRoute, statusFilter, onStatusFilter }: Pick<Props,
         <p className="text-[13px] text-text-muted sm:ml-auto">
           {visible.length} de {quotes.length} cotizaciones
         </p>
-        <Btn size="sm" onClick={exportCsv} disabled={visible.length === 0} aria-label="Exportar cotizaciones a CSV">
+        <Btn size="sm" onClick={exportCsv} disabled={visible.length === 0} aria-label="Exportar CSV de cotizaciones">
           Exportar CSV
         </Btn>
       </div>

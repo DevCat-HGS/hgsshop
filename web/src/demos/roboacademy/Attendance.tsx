@@ -142,7 +142,7 @@ export function Attendance({ academy, notify, goTo }: ScreenProps & { goTo: GoTo
       <section aria-label="Historial de sesiones" className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-semibold text-text">Historial de {group.name}</h3>
-          <Btn size="sm" aria-label={`Exportar asistencia de ${group.name} a CSV`} onClick={exportCsv} disabled={historyRows === 0}>
+          <Btn size="sm" aria-label={`Exportar CSV de asistencia de ${group.name}`} onClick={exportCsv} disabled={historyRows === 0}>
             Exportar CSV
           </Btn>
         </div>
@@ -162,7 +162,7 @@ export function Attendance({ academy, notify, goTo }: ScreenProps & { goTo: GoTo
                 <td className="tabular-nums">{values.filter((v) => v === "excusa").length}</td>
                 <td className={`tabular-nums ${pending ? "text-warning" : "text-text-muted"}`}>{pending}</td>
                 <td className="text-right">
-                  <Btn size="sm" variant="ghost" aria-label={`Abrir sesión del ${formatDate(d)}`} onClick={() => setPicked(d)} disabled={d === date}>
+                  <Btn size="sm" variant="ghost" aria-label={`${d === date ? "Abierta" : "Abrir"} sesión del ${formatDate(d)}`} onClick={() => setPicked(d)} disabled={d === date}>
                     {d === date ? "Abierta" : "Abrir"}
                   </Btn>
                 </td>

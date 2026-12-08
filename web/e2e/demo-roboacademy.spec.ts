@@ -90,19 +90,19 @@ test("registrar y deshacer un pago actualiza los pendientes", async ({ page }) =
   const before = Number((await navPagos.innerText()).replace(/\D/g, ""));
 
   await page.getByLabel("Solo pendientes").check();
-  const payButton = page.getByRole("button", { name: /^Registrar pago de / }).first();
-  const name = (await payButton.getAttribute("aria-label"))!.replace("Registrar pago de ", "");
+  const payButton = page.getByRole("button", { name: /^Marcar pagado: / }).first();
+  const name = (await payButton.getAttribute("aria-label"))!.replace("Marcar pagado: ", "");
   await payButton.click();
   const dialog = page.getByRole("dialog", { name: `Pago de ${name}` });
   await dialog.getByLabel("Método").selectOption("efectivo");
   await dialog.getByRole("button", { name: "Registrar pago" }).click();
 
-  await expect(page.getByRole("button", { name: `Registrar pago de ${name}` })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: `Marcar pagado: ${name}` })).toHaveCount(0);
   await expect(navPagos).toHaveText(new RegExp(`${before - 1}$`));
 
   await page.getByLabel("Solo pendientes").uncheck();
   await page.getByRole("button", { name: `Deshacer pago de ${name}` }).click();
-  await expect(page.getByRole("button", { name: `Registrar pago de ${name}` })).toBeVisible();
+  await expect(page.getByRole("button", { name: `Marcar pagado: ${name}` })).toBeVisible();
   await expect(navPagos).toHaveText(new RegExp(`${before}$`));
 });
 
@@ -125,7 +125,7 @@ test("avanzar de módulo se refleja en el reporte para acudientes", async ({ pag
 
 test("exporta a CSV los estudiantes visibles según el filtro de estado", async ({ page }) => {
   await open(page, /^Estudiantes$/);
-  const button = page.getByRole("button", { name: "Exportar estudiantes a CSV" });
+  const button = page.getByRole("button", { name: "Exportar CSV de estudiantes" });
 
   const [first] = await Promise.all([page.waitForEvent("download"), button.click()]);
   expect(first.suggestedFilename()).toMatch(/^roboacademy-estudiantes-.*\.csv$/);

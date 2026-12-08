@@ -87,7 +87,7 @@ export function Movements({ store }: { store: StockFlow }) {
         <p className="text-[13px] text-text-subtle sm:ml-auto sm:self-center">
           {rows.length} movimiento{rows.length === 1 ? "" : "s"}
         </p>
-        <Btn size="sm" className="sm:self-center" aria-label="Exportar movimientos a CSV" disabled={rows.length === 0} onClick={exportCsv}>
+        <Btn size="sm" className="sm:self-center" aria-label="Exportar CSV de movimientos" disabled={rows.length === 0} onClick={exportCsv}>
           Exportar CSV
         </Btn>
       </Toolbar>

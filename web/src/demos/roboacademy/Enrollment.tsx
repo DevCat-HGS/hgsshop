@@ -140,7 +140,7 @@ export function Enrollment({
           </Field>
         </div>
         <div className="flex gap-2 sm:ml-auto">
-          <Btn size="sm" className="sm:mb-1" aria-label="Exportar aspirantes a CSV" onClick={exportCsv} disabled={visible.length === 0}>
+          <Btn size="sm" className="sm:mb-1" aria-label="Exportar CSV de aspirantes" onClick={exportCsv} disabled={visible.length === 0}>
             Exportar CSV
           </Btn>
           <Btn variant="primary" className="flex-1 sm:flex-none" onClick={() => goTo("formulario")}>
@@ -187,7 +187,7 @@ export function Enrollment({
                     </Btn>
                   )}
                   {(a.status === "nuevo" || a.status === "contactado" || a.status === "prueba") && (
-                    <Btn size="sm" variant={a.status === "prueba" ? "ghost" : "secondary"} aria-label={`${a.status === "prueba" ? "Reagendar" : "Agendar"} clase de prueba de ${a.childName}`} onClick={() => setAction({ kind: "prueba", id: a.id })}>
+                    <Btn size="sm" variant={a.status === "prueba" ? "ghost" : "secondary"} aria-label={`${a.status === "prueba" ? "Reagendar prueba" : "Clase de prueba"} de ${a.childName}`} onClick={() => setAction({ kind: "prueba", id: a.id })}>
                       {a.status === "prueba" ? "Reagendar prueba" : "Clase de prueba"}
                     </Btn>
                   )}

@@ -84,8 +84,8 @@ test("cada pago emite un recibo con número consecutivo y los datos de Ajustes",
   await page.getByLabel("Solo pendientes").check();
 
   async function payFirst() {
-    const button = page.getByRole("button", { name: /^Registrar pago de / }).first();
-    const name = (await button.getAttribute("aria-label"))!.replace("Registrar pago de ", "");
+    const button = page.getByRole("button", { name: /^Marcar pagado: / }).first();
+    const name = (await button.getAttribute("aria-label"))!.replace("Marcar pagado: ", "");
     await button.click();
     await page.getByRole("dialog", { name: `Pago de ${name}` }).getByRole("button", { name: "Registrar pago" }).click();
     return name;

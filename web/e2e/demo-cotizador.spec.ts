@@ -99,8 +99,8 @@ test("el panel resume los estados, la tasa de aceptación y las que vencen pront
   await openDemo(page);
   await expect(page.getByText("Tasa de aceptación")).toBeVisible();
   const byStatus = page.getByRole("list", { name: "Cotizaciones por estado" });
-  await expect(byStatus.getByRole("button", { name: "Ver cotizaciones: Aceptada (3)" })).toBeVisible();
-  await expect(byStatus.getByRole("button", { name: "Ver cotizaciones: Vencida (1)" })).toBeVisible();
+  await expect(byStatus.getByRole("button", { name: "Aceptada 3 " })).toBeVisible();
+  await expect(byStatus.getByRole("button", { name: "Vencida 1 " })).toBeVisible();
   await expect(page.getByRole("region", { name: "Vencen pronto" })).toContainText("COT-0007");
 
   await byStatus.getByRole("button", { name: /Aceptada/ }).click();
@@ -211,7 +211,7 @@ test("al imprimir solo sale la cotización, con la marca del negocio, el número
 test("exporta a CSV las cotizaciones filtradas", async ({ page }) => {
   await openDemo(page, "cotizaciones");
   await page.getByLabel("Estado", { exact: true }).selectOption("accepted");
-  const button = page.getByRole("button", { name: "Exportar cotizaciones a CSV" });
+  const button = page.getByRole("button", { name: "Exportar CSV de cotizaciones" });
   const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
   expect(download.suggestedFilename()).toMatch(/^cotizador-cotizaciones-.*\.csv$/);
   const csv = fs.readFileSync(await download.path(), "utf8");

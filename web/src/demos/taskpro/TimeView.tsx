@@ -240,7 +240,7 @@ export function TimeView({
             {listedPending.minutes > 0 && <span> · {formatHours(listedPending.minutes)} por cobrar</span>}
           </p>
           <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
-            <Btn size="sm" onClick={exportCsv} disabled={listed.length === 0} aria-label="Exportar entradas de tiempo a CSV">
+            <Btn size="sm" onClick={exportCsv} disabled={listed.length === 0} aria-label="Exportar CSV de entradas de tiempo">
               Exportar CSV
             </Btn>
             <Btn variant="primary" onClick={() => setEditing("new")}>

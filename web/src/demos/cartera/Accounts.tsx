@@ -122,7 +122,7 @@ export function Accounts({ store, selectedId, onSelect, debtorFilter, onDebtorFi
         <p className="text-[13px] text-text-muted sm:ml-auto" aria-live="polite">
           {visible.length} de {invoices.length} cuentas
         </p>
-        <Btn size="sm" onClick={() => exportInvoices(visible, debtors, today)} disabled={visible.length === 0} aria-label="Exportar cuentas a CSV">
+        <Btn size="sm" onClick={() => exportInvoices(visible, debtors, today)} disabled={visible.length === 0} aria-label="Exportar CSV de cuentas">
           Exportar CSV
         </Btn>
       </div>

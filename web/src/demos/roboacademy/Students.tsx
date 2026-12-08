@@ -64,7 +64,7 @@ export function Students({ academy, notify, goToGroups, initialProfileId = null 
             )}
           </Field>
         </div>
-        <Btn size="sm" className="sm:ml-auto sm:mb-1" aria-label="Exportar estudiantes a CSV" onClick={exportCsv} disabled={visible.length === 0}>
+        <Btn size="sm" className="sm:ml-auto sm:mb-1" aria-label="Exportar CSV de estudiantes" onClick={exportCsv} disabled={visible.length === 0}>
           Exportar CSV
         </Btn>
         <div className="flex gap-2">

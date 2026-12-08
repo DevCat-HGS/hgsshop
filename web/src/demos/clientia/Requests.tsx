@@ -136,7 +136,7 @@ export function Requests({
             ? "Las reservas que llegan por tu página entran aquí. Mientras esperan respuesta, su franja queda bloqueada en la agenda."
             : "Tus reservas en línea entran directo como programadas, sin pasar por esta bandeja. Puedes exigir confirmación en Reservas en línea › Reglas."}
         </p>
-        <Btn size="sm" onClick={exportCsv} disabled={pending.length + answered.length === 0} aria-label="Exportar solicitudes a CSV">
+        <Btn size="sm" onClick={exportCsv} disabled={pending.length + answered.length === 0} aria-label="Exportar CSV de solicitudes">
           Exportar CSV
         </Btn>
       </div>
@@ -185,7 +185,7 @@ export function Requests({
                     <Btn size="sm" variant="danger" onClick={() => setRejecting(a)} aria-label={`Rechazar la reserva de ${name}`}>
                       Rechazar
                     </Btn>
-                    <Btn size="sm" variant="ghost" onClick={() => onEdit({ mode: "edit", id: a.id })} aria-label={`Ver la cita de ${name}`}>
+                    <Btn size="sm" variant="ghost" onClick={() => onEdit({ mode: "edit", id: a.id })} aria-label={`Ver cita de ${name}`}>
                       Ver cita
                     </Btn>
                   </div>

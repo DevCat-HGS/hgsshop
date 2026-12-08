@@ -210,7 +210,7 @@ test("enlace para compartir con código QR generado en el navegador", async ({ p
 
 test("comprobante imprimible de una cita: en papel solo sale el comprobante", async ({ page }) => {
   await openDemo(page, "solicitudes");
-  await page.getByRole("list", { name: "Solicitudes por confirmar" }).getByRole("button", { name: "Ver la cita de Paula Quintero" }).click();
+  await page.getByRole("list", { name: "Solicitudes por confirmar" }).getByRole("button", { name: "Ver cita de Paula Quintero" }).click();
   const dialog = page.getByRole("dialog", { name: "Cita" });
   await dialog.getByRole("button", { name: "Comprobante" }).click();
   const receipt = dialog.getByRole("article", { name: /^Comprobante de la cita/ });

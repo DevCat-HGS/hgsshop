@@ -170,7 +170,7 @@ test("exporta a CSV solo los productos filtrados", async ({ page }) => {
   await open(page);
   await go(page, /^Productos/);
   await page.getByLabel("Filtrar por categoría").selectOption("Pinturas");
-  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Exportar productos a CSV" }).click()]);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Exportar CSV de productos" }).click()]);
   expect(download.suggestedFilename()).toMatch(/^stockflow-productos.*\.csv$/);
   const csv = fs.readFileSync(await download.path(), "utf8");
   expect(csv).toContain("Producto;SKU;Categoría;Unidad;Stock;Mínimo;Costo (COP);Precio (COP);Estado");
