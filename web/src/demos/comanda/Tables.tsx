@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { formatMoney } from "@/demos/kit/format";
 import { Dialog, Empty, Field, FormError, inputClass, Pill, type Tone } from "@/demos/kit/ui";
-import { formatMinutes, openTable, seatsOf, TABLE_STATUS_LABEL, tableLabel, validateGuests, visibleTables, type Table, type TableStatus } from "./data";
+import { billTotals, formatMinutes, openTable, seatsOf, TABLE_STATUS_LABEL, tableLabel, validateGuests, visibleTables, type Table, type TableStatus } from "./data";
 import { BillDialog } from "./Bill";
 import { OrderPanel } from "./OrderPanel";
 import type { ComandaStore } from "./store";
@@ -78,7 +79,7 @@ export function Tables({ store, notify, selectedId, onSelect }: { store: Comanda
       {selected ? (
         <OrderPanel store={store} table={selected} notify={notify} onBack={() => onSelect(null)} onBill={() => setBilling(selected.id)} onSelect={onSelect} />
       ) : (
-        <div className="hidden items-center justify-center rounded-xl border-2 border-dashed border-border-strong p-8 text-center text-sm text-text-muted lg:flex">Elige una mesa para ver o tomar su pedido.</div>
+        <ServiceSummary store={store} onSelect={onSelect} />
       )}
 
       <OpenTableDialog
@@ -104,6 +105,44 @@ export function Tables({ store, notify, selectedId, onSelect }: { store: Comanda
         notify={notify}
       />
     </div>
+  );
+}
+
+/** Con ninguna mesa elegida, en pantalla ancha: qué está abierto ahora y cuánto va en cada cuenta. */
+function ServiceSummary({ store, onSelect }: { store: ComandaStore; onSelect: (id: string) => void }) {
+  const { tables, lines, tickets, now } = store;
+  const open = visibleTables(tables).filter((t) => t.status === "occupied" || t.status === "bill");
+  const inKitchen = tickets.filter((k) => k.status === "new" || k.status === "preparing").length;
+  const ready = tickets.filter((k) => k.status === "ready").length;
+  const rows = open.map((t) => ({ t, total: billTotals(lines.filter((l) => l.tableId === t.id), 0).total }));
+  const onTables = rows.reduce((sum, r) => sum + r.total, 0);
+  return (
+    <section aria-label="Servicio ahora" className="hidden flex-col gap-3 self-start rounded-xl border border-border bg-bg p-4 lg:flex">
+      <h2 className="font-display text-base text-text">Servicio ahora</h2>
+      <p className="text-sm text-text-muted">
+        {open.length === 0 ? "Ninguna mesa abierta todavía." : `${formatMoney(onTables)} en ${open.length} ${open.length === 1 ? "cuenta abierta" : "cuentas abiertas"}.`}
+      </p>
+      <ul className="flex gap-2 text-[13px]" aria-label="Cocina">
+        <li><Pill tone={inKitchen ? "brand" : "neutral"}>En cocina: {inKitchen}</Pill></li>
+        <li><Pill tone={ready ? "success" : "neutral"}>Listas para servir: {ready}</Pill></li>
+      </ul>
+      {rows.length > 0 && (
+        <ul className="-mx-2 flex flex-col">
+          {rows.map(({ t, total }) => (
+            <li key={t.id}>
+              <button type="button" onClick={() => onSelect(t.id)} className="flex w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left hover:bg-surface-hover">
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold text-text">{tableLabel(tables, t.id)}</span>
+                  <span className="block text-[12px] text-text-muted">{t.status === "bill" ? "Pidió la cuenta" : t.openedAt ? formatMinutes(now - t.openedAt) : "Recién abierta"}</span>
+                </span>
+                <span className="shrink-0 text-sm font-semibold tabular-nums text-text">{formatMoney(total)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="text-[12px] text-text-subtle">Toca una mesa para ver o tomar su pedido.</p>
+    </section>
   );
 }
 

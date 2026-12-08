@@ -19,17 +19,16 @@ export function Dashboard({ store, onOpenMember, onPay, onGo }: { store: PaseSto
           El club está vacío. Crea tu primer socio en Socios, o impórtalos desde un CSV.
         </p>
       )}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <Stat label="Socios activos" value={stats.active} detail={`${stats.frozen} congelados`} />
         <Stat label="Vencen esta semana" value={stats.expiringWeek} tone={stats.expiringWeek ? "warning" : undefined} detail="en 7 días o menos" />
         <Stat label="Vencidos" value={stats.expired} tone={stats.expired ? "danger" : undefined} detail="sin entrada hasta renovar" />
         <Stat label="Entradas de hoy" value={stats.attendanceToday} />
         <Stat label="Ingresos del mes" value={formatMoney(stats.incomeMonth)} />
-        <Stat label="Altas del mes" value={stats.joinedMonth} tone={stats.joinedMonth ? "success" : undefined} />
-        <Stat label="Bajas del mes" value={stats.leftMonth} />
+        <Stat label="Altas y bajas del mes" value={`+${stats.joinedMonth} / −${stats.leftMonth}`} tone={stats.joinedMonth > stats.leftMonth ? "success" : undefined} detail="socios nuevos / que se fueron" />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className={`grid gap-4 ${expired.length > 0 ? "lg:grid-cols-3" : "xl:grid-cols-2"}`}>
         <Panel
           title="Por vencer esta semana"
           actions={

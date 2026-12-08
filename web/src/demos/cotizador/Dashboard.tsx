@@ -21,7 +21,7 @@ export function Dashboard({ store, onOpen, onFilter }: { store: CotizadorStore; 
         <Stat label="Vencen en 7 días" value={soon.length} tone={soon.length ? "warning" : undefined} detail={soon.length ? "Conviene hacerles seguimiento" : "Nada urgente"} />
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-2">
         <Panel title="Cotizaciones por estado">
           <ul aria-label="Cotizaciones por estado" className="flex flex-col gap-1">
             {STATUSES.map((s) => (

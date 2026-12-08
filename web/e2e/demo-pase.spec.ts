@@ -339,7 +339,7 @@ test("importa socios desde CSV: valida documentos repetidos y planes que no exis
 test("panel: cifras del club y atajo para renovar", async ({ page }) => {
   await openDemo(page);
   await expect(page.getByText("Socios activos")).toBeVisible();
-  for (const label of ["Vencen esta semana", "Vencidos", "Entradas de hoy", "Ingresos del mes", "Altas del mes", "Bajas del mes"]) {
+  for (const label of ["Vencen esta semana", "Vencidos", "Entradas de hoy", "Ingresos del mes", "Altas y bajas del mes"]) {
     await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
   }
   const week = page.getByRole("region", { name: "Por vencer esta semana" });
