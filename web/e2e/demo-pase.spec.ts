@@ -111,6 +111,25 @@ test("un pago renueva desde el vencimiento actual, o desde hoy si ya venció, y 
   await expect(table.getByRole("row", { name: /Mariana/ })).toHaveCount(0);
 });
 
+test("el carné del socio muestra su QR y el código sirve en el mostrador", async ({ page }) => {
+  const card = await openMember(page, "Paula Jaramillo");
+  await card.getByRole("button", { name: "Carné con QR" }).click();
+  const dialog = page.getByRole("dialog", { name: "Carné de socio" });
+  const carnet = dialog.getByRole("article", { name: "Carné de Paula Jaramillo" });
+  await expect(carnet).toBeVisible();
+  const code = (await carnet.locator("p.tabular-nums").innerText()).trim();
+  expect(code).toMatch(/^S-[0-9]{3}$/);
+  await expect(carnet.getByRole("img", { name: `Código QR de ${code}` }).locator("svg path")).toHaveCount(1);
+  await expect(dialog.getByRole("button", { name: "Imprimir carné" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Cerrar" }).click();
+
+  await nav(page, "Asistencia").click();
+  const input = page.getByLabel("Documento o código del socio");
+  await input.fill(code);
+  await input.press("Enter");
+  await expect(page.getByRole("region", { name: "Resultado de la entrada" })).toContainText("Paula");
+});
+
 test("el comprobante se puede imprimir: al imprimir solo queda el comprobante", async ({ page }) => {
   await openDemo(page, "pagos");
   await page.getByRole("button", { name: /^Ver comprobante P-/ }).first().click();

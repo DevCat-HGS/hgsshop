@@ -4,10 +4,12 @@ import {
   applyCheckIn,
   buildNotices,
   canFreeze,
+  carnetPayload,
   dashboardStats,
   dayKey,
   diffDays,
   evaluateCheckIn,
+  findByCodeOrDocument,
   freezeMember,
   memberStatus,
   normalizeDocument,
@@ -136,6 +138,17 @@ describe("congelamiento", () => {
 });
 
 describe("entrada", () => {
+  it("el código del carné encuentra al socio, y vencido o congelado no entra", () => {
+    const ok = member({ id: "a", code: "S-007" });
+    const vencido = member({ id: "b", code: "S-008", expires: addDays(TODAY, -3) });
+    const congelado = member({ id: "c", code: "S-009", freezeSince: addDays(TODAY, -1) });
+    const todos = [ok, vencido, congelado];
+    for (const m of todos) expect(findByCodeOrDocument(todos, carnetPayload(m))?.id).toBe(m.id);
+    expect(evaluateCheckIn(ok, TODAY, false).kind).toBe("ok");
+    expect(evaluateCheckIn(vencido, TODAY, false)).toEqual({ kind: "expired", since: vencido.expires });
+    expect(evaluateCheckIn(congelado, TODAY, false)).toEqual({ kind: "frozen" });
+  });
+
   it("deja entrar a quien está al día y descuenta entradas solo en pases por clases", () => {
     expect(evaluateCheckIn(member(), TODAY, false)).toEqual({ kind: "ok", entriesLeft: null });
     const pase = member({ entries: 3 });

@@ -32,6 +32,7 @@ import {
 } from "./data";
 import { FieldError } from "./fields";
 import { focusFirstInvalid, invalidProps } from "./formHelpers";
+import { Carnet } from "./Carnet";
 import { MemberCard } from "./MemberCard";
 import { freezeById, unfreezeById, type PaseStore } from "./store";
 
@@ -133,6 +134,8 @@ function Ficha({ store, member, onBack, notify, onPay, onReceipt, onEdit }: { st
   const last30 = visits.filter((a) => a.day > addDays(today, -30)).length;
   const freezeProblem = canFreeze(member, today);
 
+  const [carnet, setCarnet] = useState(false);
+
   function freeze() {
     const problem = freezeById(store, member.id);
     notify(problem ?? "Membresía congelada");
@@ -181,6 +184,7 @@ function Ficha({ store, member, onBack, notify, onPay, onReceipt, onEdit }: { st
               )
             )}
             <Btn onClick={onEdit}>Editar datos</Btn>
+            <Btn onClick={() => setCarnet(true)}>Carné con QR</Btn>
             {member.leftAt ? (
               <Btn onClick={rejoin}>Reactivar socio</Btn>
             ) : (
@@ -261,6 +265,9 @@ function Ficha({ store, member, onBack, notify, onPay, onReceipt, onEdit }: { st
           </Panel>
         </div>
       </div>
+      <Dialog open={carnet} onClose={() => setCarnet(false)} title="Carné de socio">
+        <Carnet member={member} club={store.club} />
+      </Dialog>
     </section>
   );
 }

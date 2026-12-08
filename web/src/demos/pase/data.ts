@@ -323,6 +323,9 @@ export function findByCodeOrDocument(members: Member[], query: string): Member |
   return members.find((m) => m.code === code || m.code === `S-${code.replace(/^S-?/, "").padStart(3, "0")}` || normalizeDocument(m.document) === doc);
 }
 
+/** Texto que lleva el QR del carné: el código del socio, tal como se escribe en Asistencia. */
+export const carnetPayload = (m: Member) => m.code;
+
 export function nextCode(members: Member[]): string {
   const max = members.reduce((acc, m) => Math.max(acc, Number(m.code.replace(/\D/g, "")) || 0), 0);
   return `S-${String(max + 1).padStart(3, "0")}`;
