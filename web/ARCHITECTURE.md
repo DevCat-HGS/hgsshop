@@ -120,8 +120,7 @@ S10 Cierre y S11 Footer.
 - **Sin encaje de scroll.** Antes la portada usaba `scroll-snap` (`useSlideDeck`, `snap-start`, `snap-end` en el footer). Se
   retiró: con secciones del alto de su contenido ya no aporta, y el encaje podía dejar el footer "levantado" con espacio
   vacío debajo. Ahora el scroll es libre y el footer es siempre lo último de la página.
-- **Footer corto** (`components/layout/Footer.tsx`): una sola franja de ~80 px en escritorio (marca, cinco enlaces y las redes,
-  con WhatsApp) y ~220 px en móvil. El botón flotante "Contáctame" se oculta mientras el footer está a la vista.
+- **Footer compacto** (`components/layout/Footer.tsx`): marca, correo, redes (WhatsApp, GitHub, LinkedIn) y tres columnas de enlaces (Producto, Empresa, Legal) en ~190 px en escritorio y ~390 px en móvil. `html` lleva `overscroll-behavior-y: none` (`index.css`): al llegar al footer no hay rebote ni arrastre más allá del final. El botón flotante "Contáctame" se oculta mientras el footer está a la vista.
 - S10 Cierre existe solo en la portada. Las páginas interiores tienen un botón Volver (`BackButton`): un paso
   atrás en el historial, o la página padre si se entró directo.
 

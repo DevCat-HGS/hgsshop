@@ -107,6 +107,8 @@
   }
 
   html {
+    /* Sin rebote ni arrastre más allá del final: al llegar al footer la página no se mueve más. */
+    overscroll-behavior-y: none;
     color-scheme: dark;
     scroll-padding-top: 4rem;
     -webkit-font-smoothing: antialiased;
