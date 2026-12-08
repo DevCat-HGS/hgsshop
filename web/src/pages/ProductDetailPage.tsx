@@ -63,7 +63,7 @@ function ProductLoader({ slug }: { slug: string }) {
 
 function ProductDetailSkeleton() {
   return (
-    <Container className="py-12">
+    <Container className="min-h-dvh py-12">
       <div aria-busy="true" aria-label="Cargando producto">
         <div /* taste-skill-ignore: esqueleto de carga */ className="h-4 w-48 animate-pulse rounded bg-surface" />
         <div /* taste-skill-ignore: esqueleto de carga */ className="mt-6 h-10 w-72 animate-pulse rounded bg-surface" />

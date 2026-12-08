@@ -19,7 +19,7 @@ const TermsPage = lazy(() => import("@/pages/LegalPages").then((m) => ({ default
 
 function PageFallback() {
   return (
-    <div className="flex items-center justify-center py-32 text-text-subtle" aria-busy="true" aria-label="Cargando página">
+    <div className="flex min-h-dvh items-center justify-center py-32 text-text-subtle" aria-busy="true" aria-label="Cargando página">
       <SpinnerIcon className="size-5" />
     </div>
   );

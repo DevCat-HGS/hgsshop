@@ -42,6 +42,9 @@ jobs:
       - name: Typecheck and build
         run: npm run build
 
+      - name: Performance budget (initial JS and CSS)
+        run: npm run budget
+
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
