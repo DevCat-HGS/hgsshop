@@ -372,7 +372,7 @@ function MemberFields({ store, member, onClose, notify, onCreated }: { store: Pa
             )}
           </Field>
           <label className="flex items-center gap-2 text-sm text-text">
-            <input type="checkbox" className="size-4 accent-brand" checked={payNow} onChange={(e) => setPayNow(e.target.checked)} />
+            <input type="checkbox" className="size-4 pointer-coarse:size-6 accent-brand" checked={payNow} onChange={(e) => setPayNow(e.target.checked)} />
             Registrar el primer pago ahora
           </label>
           {payNow ? (

@@ -61,7 +61,7 @@ export function Settings({ store, notify }: { store: CotizadorStore; notify: (ms
             {({ id, invalid, describedBy }) => <NumInput id={id} value={draft.ivaPct} onChange={(v) => set("ivaPct", v)} invalid={invalid} describedBy={describedBy} />}
           </ErrField>
           <label className="flex items-center gap-2 text-sm text-text sm:col-span-2">
-            <input type="checkbox" checked={draft.applyIva} onChange={(e) => set("applyIva", e.target.checked)} className="size-4 accent-[var(--color-brand-ink)]" />
+            <input type="checkbox" checked={draft.applyIva} onChange={(e) => set("applyIva", e.target.checked)} className="size-4 pointer-coarse:size-6 accent-[var(--color-brand-ink)]" />
             Sumar IVA por defecto
           </label>
           <ErrField label="Condiciones" error={errors.terms} className="sm:col-span-2" hint="Salen al final de cada cotización nueva; se pueden cambiar en cada una.">

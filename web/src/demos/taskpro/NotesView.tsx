@@ -194,7 +194,7 @@ function NoteEditor({
         </Field>
       </div>
       <label className="flex items-center gap-2 text-sm text-text">
-        <input type="checkbox" className="size-4 accent-[var(--color-brand)]" checked={pinned} onChange={(e) => setPinned(e.target.checked)} />
+        <input type="checkbox" className="size-4 pointer-coarse:size-6 accent-[var(--color-brand)]" checked={pinned} onChange={(e) => setPinned(e.target.checked)} />
         Fijar en Hoy
       </label>
 

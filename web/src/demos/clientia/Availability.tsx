@@ -170,7 +170,7 @@ function ScheduleEditor({ store, notify }: { store: ClientiaStore; notify: (msg:
             return (
               <li key={day} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
                 <label className="flex w-32 items-center gap-2 text-sm font-semibold text-text">
-                  <input type="checkbox" checked={h.open} onChange={(e) => change(day, { open: e.target.checked })} aria-label={`Abierto el ${name}`} className="size-4 accent-brand" />
+                  <input type="checkbox" checked={h.open} onChange={(e) => change(day, { open: e.target.checked })} aria-label={`Abierto el ${name}`} className="size-4 pointer-coarse:size-6 accent-brand" />
                   {WEEKDAYS[day]}
                 </label>
                 {h.open ? (
@@ -182,7 +182,7 @@ function ScheduleEditor({ store, notify }: { store: ClientiaStore; notify: (msg:
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 text-sm text-text-muted">
                       <label className="flex items-center gap-2">
-                        <input type="checkbox" checked={h.hasBreak} onChange={(e) => change(day, { hasBreak: e.target.checked })} aria-label={`Descanso el ${name}`} className="size-4 accent-brand" />
+                        <input type="checkbox" checked={h.hasBreak} onChange={(e) => change(day, { hasBreak: e.target.checked })} aria-label={`Descanso el ${name}`} className="size-4 pointer-coarse:size-6 accent-brand" />
                         Descanso
                       </label>
                       {h.hasBreak && (
@@ -252,7 +252,7 @@ function ProFields({ pro, store, onClose, notify }: { pro: Professional | null; 
               <label key={d} className="flex items-center gap-1.5 rounded-md border border-border-strong px-2.5 py-1.5 text-sm text-text">
                 <input
                   type="checkbox"
-                  className="size-4 accent-brand"
+                  className="size-4 pointer-coarse:size-6 accent-brand"
                   checked={days.includes(d)}
                   onChange={(e) => setDays((list) => (e.target.checked ? [...list, d] : list.filter((x) => x !== d)))}
                 />

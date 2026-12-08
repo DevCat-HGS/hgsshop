@@ -100,6 +100,10 @@ test("rechaza una solicitud con motivo obligatorio y la franja queda libre", asy
 });
 
 test("las reglas de reserva se validan y se respetan en la página pública", async ({ page }) => {
+  // Reloj fijo a media tarde: el plazo de 72 horas depende de la hora del día y, de madrugada (CI en UTC), la última franja caía fuera.
+  const tarde = new Date();
+  tarde.setHours(14, 0, 0, 0);
+  await page.clock.setFixedTime(tarde);
   await openDemo(page, "reservas");
   await tab(page, "Compartir y reglas").click();
   const rules = page.getByRole("form", { name: "Reglas de reserva" });

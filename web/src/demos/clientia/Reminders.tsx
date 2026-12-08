@@ -162,7 +162,7 @@ function SettingsForm({ store, notify }: { store: ClientiaStore; notify: (msg: s
         className="flex flex-col gap-4"
       >
         <label className="flex items-center gap-2 text-sm font-semibold text-text">
-          <input type="checkbox" className="size-4 accent-brand" checked={draft.enabled} onChange={(e) => setDraft((d) => ({ ...d, enabled: e.target.checked }))} />
+          <input type="checkbox" className="size-4 pointer-coarse:size-6 accent-brand" checked={draft.enabled} onChange={(e) => setDraft((d) => ({ ...d, enabled: e.target.checked }))} />
           Enviar recordatorios automáticos
         </label>
 

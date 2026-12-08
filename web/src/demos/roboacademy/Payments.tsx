@@ -129,7 +129,7 @@ function MonthPayments({ academy, notify, onReceipt }: ScreenProps & { onReceipt
         </div>
         <SearchField value={query} onChange={setQuery} label="Buscar en pagos" placeholder="Estudiante o acudiente" />
         <label className="flex items-center gap-2 pb-2 text-sm text-text">
-          <input type="checkbox" checked={onlyPending} onChange={(e) => setOnlyPending(e.target.checked)} className="size-4 accent-[var(--color-brand)]" />
+          <input type="checkbox" checked={onlyPending} onChange={(e) => setOnlyPending(e.target.checked)} className="size-4 pointer-coarse:size-6 accent-[var(--color-brand)]" />
           Solo pendientes
         </label>
         <Btn size="sm" className="sm:ml-auto sm:mb-1" aria-label="Exportar pagos a CSV" onClick={exportCsv} disabled={visible.length === 0}>

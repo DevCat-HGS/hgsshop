@@ -283,7 +283,7 @@ export function TimeView({
                       <Pill tone="success">{billingState(e)}</Pill>
                     ) : (
                       <label className="flex items-center gap-2 text-[13px] text-text-muted">
-                        <input type="checkbox" className="size-4 accent-[var(--color-brand)]" checked={e.billable} onChange={() => toggleBillable(e)} aria-label={`Facturable: entrada ${when}`} />
+                        <input type="checkbox" className="size-4 pointer-coarse:size-6 accent-[var(--color-brand)]" checked={e.billable} onChange={() => toggleBillable(e)} aria-label={`Facturable: entrada ${when}`} />
                         {e.billable ? "Por cobrar" : "No facturable"}
                       </label>
                     )}
@@ -430,7 +430,7 @@ function EntryDialog({
           {(id) => <input id={id} className={inputClass} value={note} maxLength={120} onChange={(e) => setNote(e.target.value)} />}
         </Field>
         <label className="flex items-center gap-2 text-sm text-text">
-          <input type="checkbox" className="size-4 accent-[var(--color-brand)]" checked={billable} onChange={(e) => setBillable(e.target.checked)} />
+          <input type="checkbox" className="size-4 pointer-coarse:size-6 accent-[var(--color-brand)]" checked={billable} onChange={(e) => setBillable(e.target.checked)} />
           Facturable (se puede incluir en una cuenta de cobro)
         </label>
         {billable && projectOf(projectId) && projectOf(projectId)!.hourlyRate <= 0 && (

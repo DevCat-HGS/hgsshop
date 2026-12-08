@@ -119,7 +119,7 @@ export function QuoteEditor({
           </ErrField>
         </div>
         <label className="mt-4 flex items-center gap-2 text-sm text-text">
-          <input type="checkbox" checked={applyIva} onChange={(e) => setApplyIva(e.target.checked)} className="size-4 accent-[var(--color-brand-ink)]" />
+          <input type="checkbox" checked={applyIva} onChange={(e) => setApplyIva(e.target.checked)} className="size-4 pointer-coarse:size-6 accent-[var(--color-brand-ink)]" />
           Sumar IVA ({ivaPct} %)
         </label>
         {customers.length === 0 && <p className="mt-3 text-[13px] text-warning">Todavía no hay clientes: créalos primero en la sección Clientes.</p>}

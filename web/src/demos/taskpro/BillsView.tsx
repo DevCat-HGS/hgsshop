@@ -473,7 +473,7 @@ function NewBillDialog({
 
         <section aria-label="Horas del periodo" className="flex flex-col gap-2 rounded-md border border-border bg-bg p-3">
           <label className="flex items-center gap-2 font-semibold text-text">
-            <input type="checkbox" className="size-4 accent-[var(--color-brand)]" checked={includeTime} onChange={(e) => setIncludeTime(e.target.checked)} />
+            <input type="checkbox" className="size-4 pointer-coarse:size-6 accent-[var(--color-brand)]" checked={includeTime} onChange={(e) => setIncludeTime(e.target.checked)} />
             Incluir las horas facturables sin cobrar del periodo
           </label>
           {!validRange ? (

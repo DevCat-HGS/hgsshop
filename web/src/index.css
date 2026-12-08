@@ -317,3 +317,30 @@
 
 }
 
+
+/* Demos en pantalla táctil: los enlaces de tabla, los botones de icono, los chips y las casillas miden 16-30 px
+   y se fallan con el dedo. Se agrandan solo con puntero grueso y en la capa de componentes, así que cualquier
+   clase de utilidad (h-*, min-h-*) sigue ganando. */
+@layer components {
+  @media (pointer: coarse) {
+    [data-ui] button,
+    [data-ui] [role="tab"],
+    [data-ui] select {
+      min-height: 2.5rem;
+    }
+    [data-ui] td button,
+    [data-ui] th button {
+      display: inline-flex;
+      align-items: center;
+    }
+    [data-ui] button:has(> svg:only-child) {
+      min-width: 2.5rem;
+      justify-content: center;
+    }
+    [data-ui] input[type="checkbox"],
+    [data-ui] input[type="radio"] {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+}

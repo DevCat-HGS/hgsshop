@@ -186,7 +186,7 @@ function TaskForm({
               <li key={s.id} className="flex items-center gap-2 rounded-md bg-bg px-2 py-1.5">
                 <input
                   type="checkbox"
-                  className="size-4 accent-[var(--color-brand)]"
+                  className="size-4 pointer-coarse:size-6 accent-[var(--color-brand)]"
                   checked={s.done}
                   aria-label={`Subtarea "${s.title}" terminada`}
                   onChange={(e) => setSubtasks((list) => list.map((x) => (x.id === s.id ? { ...x, done: e.target.checked } : x)))}
