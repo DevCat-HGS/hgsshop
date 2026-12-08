@@ -8,6 +8,7 @@ import {
   buildOutbox,
   buildSeed,
   collectedByMonth,
+  debtorSummary,
   dayNumber,
   daysBetween,
   DEFAULT_REMINDERS,
@@ -18,6 +19,7 @@ import {
   parseDayText,
   renderTemplate,
   settlePayment,
+  statementOf,
   statusOf,
   topDebtors,
   totalOverdue,
@@ -300,3 +302,36 @@ describe("datos de ejemplo", () => {
 function paidTotalOk(i: Invoice) {
   return i.payments.reduce((s, p) => s + p.amount, 0) <= i.amount;
 }
+
+describe("estado de cuenta", () => {
+  const seed = buildSeed(Date.parse("2026-12-07T15:00:00-05:00"));
+  const today = "2026-12-07";
+
+  it("coincide con el resumen del cliente: saldo, vencido y antigüedad", () => {
+    for (const debtor of seed.debtors) {
+      const st = statementOf(debtor, seed.invoices, today);
+      const summary = debtorSummary(debtor, seed.invoices, today);
+      expect(st.balance).toBe(summary.balance);
+      expect(st.overdue).toBe(summary.overdue);
+      expect(st.open).toHaveLength(summary.openCount);
+      expect(st.aging.reduce((sum, r) => sum + r.amount, 0)).toBe(st.balance);
+    }
+  });
+
+  it("lista primero las cuentas que vencen antes y deja los abonos del más reciente al más antiguo", () => {
+    const top = topDebtors(seed.debtors, seed.invoices, today, 1)[0].debtor;
+    const st = statementOf(top, seed.invoices, today);
+    expect(st.open.length).toBeGreaterThan(1);
+    expect(st.open.map((i) => i.due)).toEqual([...st.open.map((i) => i.due)].sort());
+    const dates = st.payments.map((p) => p.payment.date);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it("no cuenta las cuentas anuladas ni limita mal los abonos", () => {
+    const debtor = seed.debtors[0];
+    const voided = seed.invoices.map((i) => (i.debtorId === debtor.id ? { ...i, voided: { reason: "prueba", date: today } } : i));
+    const st = statementOf(debtor, voided, today);
+    expect(st).toMatchObject({ balance: 0, overdue: 0, paid: 0, open: [], payments: [] });
+    expect(statementOf(debtor, seed.invoices, today, 1).payments.length).toBeLessThanOrEqual(1);
+  });
+});

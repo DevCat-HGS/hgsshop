@@ -315,3 +315,35 @@ test("reiniciar los datos vuelve a la semilla", async ({ page }) => {
   await page.getByLabel("Estado", { exact: true }).selectOption({ label: "Pagada" });
   await expect(page.getByText("1 de 14 cuentas")).toBeVisible();
 });
+
+test("estado de cuenta: resumen, cuentas con saldo, antigüedad y solo el documento al imprimir", async ({ page }) => {
+  await openDemo(page, "clientes");
+  await page.getByRole("button", { name: "Estado de cuenta de Restaurante Sabor Casero" }).click();
+  const doc = page.getByRole("article", { name: "Estado de cuenta de Restaurante Sabor Casero" });
+  await expect(doc).toBeVisible();
+  await expect(doc).toContainText("$ 5.590.000");
+  const open = doc.getByRole("region", { name: "Cuentas con saldo" });
+  await expect(open).toContainText("CC-0004");
+  await expect(open.getByRole("row")).toHaveCount(4);
+  await expect(doc.getByRole("region", { name: "Antigüedad del saldo" })).toContainText("61 a 90 días");
+  await expect(doc.getByRole("region", { name: "Últimos abonos" })).toBeVisible();
+
+  // Volver deja la lista de clientes como estaba.
+  await page.getByRole("button", { name: "Volver a clientes" }).click();
+  await expect(page.getByRole("table", { name: "Clientes" })).toBeVisible();
+
+  // Al imprimir, el menú y los botones desaparecen: queda solo el documento.
+  await page.getByRole("button", { name: "Estado de cuenta de Restaurante Sabor Casero" }).click();
+  await page.evaluate(() => {
+    (window as unknown as { __printed: number }).__printed = 0;
+    window.print = () => {
+      (window as unknown as { __printed: number }).__printed += 1;
+    };
+  });
+  await page.getByRole("button", { name: "Imprimir estado de cuenta" }).click();
+  expect(await page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(1);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("navigation", { name: "Secciones de Cartera" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Volver a clientes" })).toBeHidden();
+  await expect(page.getByRole("article", { name: "Estado de cuenta de Restaurante Sabor Casero" })).toBeVisible();
+});

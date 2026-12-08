@@ -414,6 +414,38 @@ export function topDebtors(debtors: Debtor[], invoices: Invoice[], today: Day, l
 }
 
 /** Cuentas abiertas que vencen hoy o en los próximos 7 días, la más próxima primero. */
+export interface Statement {
+  debtor: Debtor;
+  /** Cuentas con saldo, las que vencen primero arriba. */
+  open: Invoice[];
+  balance: number;
+  overdue: number;
+  /** Lo que ya abonó el cliente en las cuentas anuladas o no: todo lo pagado en cuentas vigentes. */
+  paid: number;
+  aging: AgingRow[];
+  /** Últimos abonos, del más reciente al más antiguo. */
+  payments: { invoice: Invoice; payment: Payment }[];
+}
+
+/** Estado de cuenta de un cliente: lo que debe, lo vencido, su antigüedad y sus últimos abonos. */
+export function statementOf(debtor: Debtor, invoices: Invoice[], today: Day, paymentLimit = 8): Statement {
+  const mine = invoices.filter((i) => i.debtorId === debtor.id && !i.voided);
+  const open = mine.filter(isOpen).sort((a, b) => a.due.localeCompare(b.due) || a.number - b.number);
+  const payments = mine
+    .flatMap((invoice) => invoice.payments.map((payment) => ({ invoice, payment })))
+    .sort((a, b) => b.payment.date.localeCompare(a.payment.date) || b.invoice.number - a.invoice.number)
+    .slice(0, paymentLimit);
+  return {
+    debtor,
+    open,
+    balance: open.reduce((sum, i) => sum + balance(i), 0),
+    overdue: open.filter((i) => statusOf(i, today) === "vencida").reduce((sum, i) => sum + balance(i), 0),
+    paid: mine.reduce((sum, i) => sum + paidTotal(i), 0),
+    aging: agingBuckets(open, today),
+    payments,
+  };
+}
+
 export function dueThisWeek(invoices: Invoice[], today: Day): Invoice[] {
   return invoices.filter((i) => isOpen(i) && statusOf(i, today) === "por_vencer").sort((a, b) => a.due.localeCompare(b.due) || a.number - b.number);
 }

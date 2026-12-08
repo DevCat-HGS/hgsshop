@@ -4,6 +4,7 @@ import { formatMoney, matches } from "@/demos/kit/format";
 import { Btn, Dialog, Empty, Field, inputClass, SearchField, Table } from "@/demos/kit/ui";
 import { invalid } from "./a11y";
 import { FieldError } from "./parts";
+import { Statement } from "./Statement";
 import { debtorSummary, newId, validateDebtor, type Debtor, type DebtorSummary } from "./data";
 import type { CarteraStore } from "./store";
 
@@ -20,6 +21,7 @@ export function Debtors({ store, notify, onViewAccounts, creating, onCreatingCha
   const [query, setQuery] = useState("");
   const [editing, setEditing] = useState<Debtor | null>(null);
   const [deleting, setDeleting] = useState<Debtor | null>(null);
+  const [statementFor, setStatementFor] = useState<string | null>(null);
 
   const rows = debtors
     .filter((d) => !query || matches(`${d.name} ${d.document} ${d.phone}`, query))
@@ -41,6 +43,8 @@ export function Debtors({ store, notify, onViewAccounts, creating, onCreatingCha
       rows.map((s) => [s.debtor.name, s.debtor.document, s.debtor.phone, s.totalCount, s.balance, s.overdue, s.openCount ? s.oldestAge : ""]),
     );
   }
+
+  if (statementFor) return <Statement store={store} debtorId={statementFor} onBack={() => setStatementFor(null)} />;
 
   return (
     <div className="flex flex-col gap-4">
@@ -86,6 +90,9 @@ export function Debtors({ store, notify, onViewAccounts, creating, onCreatingCha
                 <div className="flex gap-1">
                   <Btn size="sm" variant="ghost" onClick={() => onViewAccounts(s.debtor.id)} aria-label={`Ver cuentas de ${s.debtor.name}`}>
                     Cuentas
+                  </Btn>
+                  <Btn size="sm" variant="ghost" onClick={() => setStatementFor(s.debtor.id)} aria-label={`Estado de cuenta de ${s.debtor.name}`}>
+                    Estado de cuenta
                   </Btn>
                   <Btn size="sm" variant="ghost" onClick={() => setEditing(s.debtor)} aria-label={`Editar a ${s.debtor.name}`}>
                     Editar

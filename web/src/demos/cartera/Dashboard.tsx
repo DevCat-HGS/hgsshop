@@ -51,7 +51,7 @@ export function Dashboard({ store, onOpenInvoice, onOpenDebtor, onGo }: { store:
         <Stat label="Vencen en 7 días" value={String(soon.length)} tone={soon.length ? "warning" : undefined} detail={soon.length ? formatMoney(soon.reduce((s, i) => s + balance(i), 0)) : "Nada por vencer pronto"} />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start gap-5 lg:grid-cols-2">
         <Panel title="Antigüedad de la cartera">
           <AgingChart rows={aging} />
           <p className="mt-3 text-[12px] text-text-subtle">Días desde la emisión de cada cuenta, sobre lo que aún se debe.</p>
