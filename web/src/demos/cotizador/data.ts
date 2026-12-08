@@ -384,8 +384,44 @@ export function duplicateQuote(q: Quote, id: string, number: number, now: number
 // Semilla (datos ficticios, fechas relativas a hoy)
 // ---------------------------------------------------------------------------------------------------------------------
 
+/** Paquete: un conjunto de ítems de la lista de precios con su cantidad, para armar una cotización de un solo toque. */
+export interface Bundle {
+  id: string;
+  name: string;
+  lines: { itemId: string; qty: number }[];
+}
+
+export type BundleField = "name" | "lines";
+
+export function validateBundle(values: { name: string; lines: { itemId: string; qty: number | null }[] }, others: Bundle[], items: PriceItem[]): Errors<BundleField> {
+  const errors: Errors<BundleField> = {};
+  const name = values.name.trim();
+  if (name.length < 3) errors.name = "Escribe el nombre del paquete (mínimo 3 letras).";
+  else if (name.length > 60) errors.name = "El nombre es muy largo (máximo 60 caracteres).";
+  else if (others.some((b) => b.name.trim().toLowerCase() === name.toLowerCase())) errors.name = "Ya hay un paquete con ese nombre.";
+  if (values.lines.length === 0) errors.lines = "Agrega al menos un ítem al paquete.";
+  else if (values.lines.some((l) => !items.some((i) => i.id === l.itemId))) errors.lines = "Elige un ítem de la lista de precios en cada fila.";
+  else if (values.lines.some((l) => l.qty === null || !(l.qty > 0) || l.qty > 99_999 || Math.round(l.qty * 100) !== l.qty * 100)) errors.lines = "Las cantidades deben ser mayores que cero (hasta 2 decimales).";
+  else if (new Set(values.lines.map((l) => l.itemId)).size !== values.lines.length) errors.lines = "Un ítem no puede repetirse dentro del paquete.";
+  return errors;
+}
+
+/** Líneas de cotización de un paquete con los precios de hoy; se omiten los ítems que ya no existen. */
+export function bundleLines(bundle: Bundle, items: PriceItem[], newLineId: () => string): QuoteLine[] {
+  return bundle.lines.flatMap((l) => {
+    const item = items.find((i) => i.id === l.itemId);
+    return item ? [{ id: newLineId(), itemId: item.id, description: item.name, unit: item.unit, qty: l.qty, unitPrice: item.price, discountPct: 0 }] : [];
+  });
+}
+
+/** Total del paquete a precios de hoy, sin descuento ni IVA. */
+export function bundlePrice(bundle: Bundle, items: PriceItem[]): number {
+  return bundleLines(bundle, items, () => "").reduce((sum, l) => sum + lineTotal(l), 0);
+}
+
 export interface Seed {
   items: PriceItem[];
+  bundles: Bundle[];
   customers: Customer[];
   quotes: Quote[];
   business: BusinessSettings;
@@ -405,6 +441,11 @@ const ITEMS: PriceItem[] = [
   { id: "i-11", name: "Pintura vinilo tipo 1 (galón)", kind: "product", unit: "galón", price: 89_900, category: "Materiales" },
   { id: "i-12", name: "Lámpara empotrable LED", kind: "product", unit: "und", price: 24_500, category: "Materiales" },
   { id: "i-13", name: "Mesón de cocina en cuarzo", kind: "product", unit: "ml", price: 690_000, category: "Materiales" },
+];
+
+const BUNDLES: Bundle[] = [
+  { id: "b-1", name: "Remodelación de cocina básica", lines: [{ itemId: "i-4", qty: 6 }, { itemId: "i-7", qty: 6 }, { itemId: "i-13", qty: 4 }, { itemId: "i-9", qty: 8 }] },
+  { id: "b-2", name: "Renovación de sala (pintura y luz)", lines: [{ itemId: "i-5", qty: 60 }, { itemId: "i-11", qty: 5 }, { itemId: "i-12", qty: 8 }, { itemId: "i-9", qty: 3 }] },
 ];
 
 const CUSTOMERS: Customer[] = [
@@ -451,7 +492,7 @@ function Q(number: number, customerId: string, status: Quote["status"], ageDays:
 
 export function buildSeed(): Seed {
   const business = { ...DEFAULT_BUSINESS };
-  if (isBlankStart(SLUG)) return { items: [], customers: [], quotes: [], business };
+  if (isBlankStart(SLUG)) return { items: [], bundles: [], customers: [], quotes: [], business };
   lineCounter = 0;
   const quotes: Quote[] = [
     Q(1, "c-1", "accepted", 52, 30, [L("i-4", 12), L("i-8", 40), L("i-9", 6)], { globalDiscountPct: 5, notes: "Incluye retiro de escombros." }),
@@ -465,5 +506,5 @@ export function buildSeed(): Seed {
     Q(8, "c-6", "sent", 2, 15, [L("i-1", 1), L("i-2", 64), L("i-3", 2)]),
     Q(9, "c-2", "draft", 0, 15, [L("i-8", 22), L("i-7", 6)]),
   ];
-  return { items: ITEMS.map((i) => ({ ...i })), customers: CUSTOMERS.map((c) => ({ ...c })), quotes, business };
+  return { items: ITEMS.map((i) => ({ ...i })), bundles: BUNDLES.map((b) => ({ ...b, lines: b.lines.map((l) => ({ ...l })) })), customers: CUSTOMERS.map((c) => ({ ...c })), quotes, business };
 }

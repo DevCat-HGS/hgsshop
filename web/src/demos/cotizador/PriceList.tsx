@@ -4,6 +4,7 @@ import { ImportDialog, type ImportField, type RowResult } from "@/demos/kit/Impo
 import { formatMoney, matches } from "@/demos/kit/format";
 import { uid } from "@/demos/kit/storage";
 import { Btn, ConfirmButton, Dialog, Empty, Field, inputClass, Pill, SearchField, Table } from "@/demos/kit/ui";
+import { BundlesPanel } from "./Bundles";
 import { ErrField, NumInput } from "./shared";
 import { KIND_LABEL, validateItem, type Errors, type ItemField, type ItemKind, type PriceItem } from "./data";
 import type { CotizadorStore } from "./store";
@@ -106,6 +107,8 @@ export function PriceList({ store, notify, creating, onCreatingChange, importing
           ))}
         </Table>
       )}
+
+      <BundlesPanel store={store} notify={notify} />
 
       <ItemImport store={store} open={importing} onClose={() => onImportingChange(false)} onDone={(n) => notify(`${n} ${n === 1 ? "ítem importado" : "ítems importados"}`)} />
       <Dialog

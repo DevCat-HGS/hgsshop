@@ -266,3 +266,45 @@ test("empezar vacío deja Cotizador sin registros y permite crear lo primero", a
   await page.getByRole("button", { name: "Nueva cotización" }).click();
   await expect(page.getByText("Todavía no hay clientes: créalos primero")).toBeVisible();
 });
+
+test("paquetes: se crean con validación y se agregan a una cotización de un toque", async ({ page }) => {
+  await openDemo(page, "precios");
+  const panel = page.getByRole("region", { name: "Paquetes" });
+  await expect(panel).toContainText("Remodelación de cocina básica");
+
+  await panel.getByRole("button", { name: "Nuevo paquete" }).click();
+  const dialog = page.getByRole("dialog", { name: "Nuevo paquete" });
+  await dialog.getByRole("button", { name: "Guardar paquete" }).click();
+  await expect(dialog.getByText("Escribe el nombre del paquete")).toBeVisible();
+  await expect(dialog.getByText("Elige un ítem de la lista de precios")).toBeVisible();
+
+  await dialog.getByLabel("Nombre del paquete").fill("Baño completo");
+  await dialog.getByLabel("Ítem 1", { exact: true }).selectOption("i-5");
+  await dialog.getByLabel("Cantidad del ítem 1").fill("30");
+  await dialog.getByRole("button", { name: "Agregar ítem" }).click();
+  await dialog.getByLabel("Ítem 2", { exact: true }).selectOption("i-5");
+  await dialog.getByRole("button", { name: "Guardar paquete" }).click();
+  await expect(dialog.getByText("no puede repetirse")).toBeVisible();
+  await dialog.getByLabel("Ítem 2", { exact: true }).selectOption("i-12");
+  await dialog.getByLabel("Cantidad del ítem 2").fill("6");
+  await dialog.getByRole("button", { name: "Guardar paquete" }).click();
+  await expect(panel).toContainText("Baño completo");
+  // 30 m² x 14.500 + 6 x 24.500 = 582.000
+  await expect(panel).toContainText("2 ítems · $ 582.000");
+
+  // En una cotización nueva, el paquete reemplaza la línea vacía de partida y suma sus líneas.
+  await nav(page, "Cotizaciones").click();
+  await page.getByRole("button", { name: "Nueva cotización" }).click();
+  const form = page.getByRole("form", { name: "Nueva cotización" });
+  await form.getByLabel("Agregar un paquete").selectOption({ label: "Baño completo" });
+  await expect(form.getByLabel("Descripción (línea 1)")).toHaveValue("Pintura de muros (2 manos)");
+  await expect(form.getByLabel("Descripción (línea 2)")).toHaveValue("Lámpara empotrable LED");
+  await expect(form.getByLabel("Descripción (línea 3)")).toHaveCount(0);
+
+  // Eliminar el paquete no toca la cotización en curso.
+  await form.getByRole("button", { name: "Cancelar" }).click();
+  await nav(page, "Lista de precios").click();
+  await panel.getByRole("button", { name: 'Eliminar paquete "Baño completo"' }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Eliminar" }).click();
+  await expect(panel).not.toContainText("Baño completo");
+});

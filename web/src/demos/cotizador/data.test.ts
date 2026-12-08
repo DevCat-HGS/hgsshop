@@ -3,6 +3,8 @@ import {
   allowedTransitions,
   applyStatus,
   buildSeed,
+  bundleLines,
+  bundlePrice,
   computeTotals,
   daysLeft,
   duplicateQuote,
@@ -17,6 +19,7 @@ import {
   quoteTotals,
   roundDiv,
   validateCustomer,
+  validateBundle,
   validateItem,
   validateLine,
   validateQuote,
@@ -264,5 +267,46 @@ describe("semilla", () => {
     const now = Date.now();
     const states = new Set(buildSeed().quotes.map((q) => effectiveStatus(q, now)));
     expect([...states].sort()).toEqual(["accepted", "draft", "expired", "rejected", "sent"]);
+  });
+});
+
+describe("paquetes", () => {
+  const seed = buildSeed();
+  const kitchen = seed.bundles[0];
+
+  it("la semilla trae paquetes con ítems que existen", () => {
+    expect(seed.bundles.length).toBeGreaterThanOrEqual(2);
+    for (const b of seed.bundles) for (const l of b.lines) expect(seed.items.some((i) => i.id === l.itemId)).toBe(true);
+  });
+
+  it("convierte un paquete en líneas con los precios de hoy y ids nuevos", () => {
+    let n = 0;
+    const lines = bundleLines(kitchen, seed.items, () => `n-${++n}`);
+    expect(lines).toHaveLength(kitchen.lines.length);
+    expect(lines.map((l) => l.id)).toEqual(["n-1", "n-2", "n-3", "n-4"]);
+    expect(lines[0]).toMatchObject({ itemId: "i-4", description: "Demolición de muro divisorio", unit: "m²", qty: 6, unitPrice: 65_000, discountPct: 0 });
+  });
+
+  it("omite los ítems que ya no existen en la lista de precios", () => {
+    const items = seed.items.filter((i) => i.id !== "i-7");
+    expect(bundleLines(kitchen, items, () => "x")).toHaveLength(kitchen.lines.length - 1);
+  });
+
+  it("el precio del paquete suma sus líneas a precios de hoy", () => {
+    // 6 m² x 65.000 + 6 puntos x 95.000 + 4 ml x 690.000 + 8 jornadas x 110.000
+    expect(bundlePrice(kitchen, seed.items)).toBe(390_000 + 570_000 + 2_760_000 + 880_000);
+  });
+
+  it("valida nombre, ítems y cantidades", () => {
+    const ok = { name: "Baño completo", lines: [{ itemId: "i-4", qty: 2 }] };
+    expect(validateBundle(ok, seed.bundles, seed.items)).toEqual({});
+    expect(validateBundle({ ...ok, name: "ab" }, seed.bundles, seed.items).name).toMatch(/mínimo 3/);
+    expect(validateBundle({ ...ok, name: "remodelación de cocina básica" }, seed.bundles, seed.items).name).toMatch(/Ya hay/);
+    expect(validateBundle({ ...ok, lines: [] }, seed.bundles, seed.items).lines).toMatch(/al menos un ítem/);
+    expect(validateBundle({ ...ok, lines: [{ itemId: "", qty: 1 }] }, seed.bundles, seed.items).lines).toMatch(/Elige un ítem/);
+    expect(validateBundle({ ...ok, lines: [{ itemId: "i-4", qty: 0 }] }, seed.bundles, seed.items).lines).toMatch(/mayores que cero/);
+    expect(validateBundle({ ...ok, lines: [{ itemId: "i-4", qty: null }] }, seed.bundles, seed.items).lines).toMatch(/mayores que cero/);
+    expect(validateBundle({ ...ok, lines: [{ itemId: "i-4", qty: 1.234 }] }, seed.bundles, seed.items).lines).toMatch(/2 decimales/);
+    expect(validateBundle({ ...ok, lines: [{ itemId: "i-4", qty: 1 }, { itemId: "i-4", qty: 2 }] }, seed.bundles, seed.items).lines).toMatch(/repetirse/);
   });
 });

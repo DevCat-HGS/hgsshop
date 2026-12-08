@@ -4,7 +4,7 @@ import { uid } from "@/demos/kit/storage";
 import { Btn, inputClass, Panel } from "@/demos/kit/ui";
 import { TotalsList } from "./QuoteDocument";
 import { ErrField, NumInput } from "./shared";
-import { computeTotals, hasErrors, lineTotal, nextQuoteNumber, validateQuote, type Quote, type QuoteLine } from "./data";
+import { bundleLines, computeTotals, hasErrors, lineTotal, nextQuoteNumber, validateQuote, type Quote, type QuoteLine } from "./data";
 import type { CotizadorStore } from "./store";
 
 const FREE = "";
@@ -53,6 +53,18 @@ export function QuoteEditor({
 
   function updateLine(id: string, change: Partial<QuoteLine>) {
     setLines((list) => list.map((l) => (l.id === id ? { ...l, ...change } : l)));
+  }
+
+  /** Agrega las líneas de un paquete; si solo hay una línea vacía (la de partida), la reemplaza. */
+  function addBundle(bundleId: string) {
+    const bundle = store.bundles.find((b) => b.id === bundleId);
+    if (!bundle) return;
+    const added = bundleLines(bundle, items, () => uid("l"));
+    if (added.length === 0) return;
+    setLines((list) => {
+      const onlyBlank = list.length === 1 && !list[0].description.trim() && list[0].itemId === FREE && !list[0].unitPrice;
+      return onlyBlank ? added : [...list, ...added];
+    });
   }
 
   function pickItem(line: QuoteLine, itemId: string) {
@@ -128,9 +140,26 @@ export function QuoteEditor({
       <Panel
         title="Líneas"
         actions={
-          <Btn size="sm" onClick={() => setLines((list) => [...list, newLine()])}>
-            Agregar línea
-          </Btn>
+          <div className="flex flex-wrap items-center gap-2">
+            {store.bundles.length > 0 && (
+              <select
+                aria-label="Agregar un paquete"
+                className={`${inputClass} w-auto py-1 text-[13px]`}
+                value=""
+                onChange={(e) => addBundle(e.target.value)}
+              >
+                <option value="">Agregar paquete…</option>
+                {store.bundles.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+            )}
+            <Btn size="sm" onClick={() => setLines((list) => [...list, newLine()])}>
+              Agregar línea
+            </Btn>
+          </div>
         }
       >
         {shown.fields.lines && (
