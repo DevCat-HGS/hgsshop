@@ -6,8 +6,9 @@
 // aquí; una ficha inexistente cae en dist/404.html con estado 404 real.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { products } from "../src/data/products.ts";
-import { productSeo, staticPageSeo, type PageSeo } from "../src/data/seo.ts";
+import { jsonLdScript, productJsonLd, productSeo, staticPageSeo, type PageSeo } from "../src/data/seo.ts";
 import { site } from "../src/config/site.ts";
+import type { Product } from "../src/types/product.ts";
 
 const dist = new URL("../dist/", import.meta.url);
 const template = readFileSync(new URL("index.html", dist), "utf8");
@@ -19,7 +20,7 @@ function replaceOnce(html: string, pattern: RegExp, replacement: string, what: s
   return html.replace(pattern, () => replacement);
 }
 
-function render(page: PageSeo): string {
+function render(page: PageSeo, product?: Product): string {
   const title = escapeAttr(`${page.title} · ${site.brand.name}`);
   const description = escapeAttr(page.description);
   const url = `${site.url}${page.path}`;
@@ -40,14 +41,19 @@ function render(page: PageSeo): string {
     html = replaceOnce(html, /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${title}" />`, "og:image:alt");
     html = replaceOnce(html, /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${image}" />`, "twitter:image");
   }
+  if (product) {
+    // Datos estructurados de la ficha, junto a los de la organización que ya trae el index.html.
+    html = replaceOnce(html, /<\/head>/, `${jsonLdScript(productJsonLd(product))}\n  </head>`, "</head>");
+  }
   return html;
 }
 
+const bySlug = new Map(products.map((p) => [`/productos/${p.slug}`, p]));
 const pages = [...staticPageSeo, ...products.map(productSeo)];
 for (const page of pages) {
   const folder = new URL(`.${page.path}/`, dist);
   mkdirSync(folder, { recursive: true });
-  writeFileSync(new URL("index.html", folder), render(page));
+  writeFileSync(new URL("index.html", folder), render(page, bySlug.get(page.path)));
 }
 
 // Cada imagen referenciada tiene que existir en dist (la genera generate-og.ts justo antes).
@@ -58,5 +64,12 @@ for (const page of pages) {
 // Si algo no se escribió, el build falla: mejor eso que publicar fichas que responden 404.
 for (const page of pages) {
   if (!existsSync(new URL(`.${page.path}/index.html`, dist))) throw new Error(`prerender: falta ${page.path}`);
+}
+// Cada ficha debe llevar su JSON-LD parseable.
+for (const product of products) {
+  const html = readFileSync(new URL(`./productos/${product.slug}/index.html`, dist), "utf8");
+  const match = html.match(/<script type="application\/ld\+json" data-producto>([^<]*)<\/script>/);
+  if (!match) throw new Error(`prerender: ${product.slug} no tiene JSON-LD`);
+  JSON.parse(match[1]);
 }
 console.log(`prerender: ${pages.length} rutas con su propio título y descripción`);

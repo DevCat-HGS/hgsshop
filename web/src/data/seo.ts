@@ -64,3 +64,40 @@ export function seoFor(path: string): PageSeo {
   if (!page) throw new Error(`Sin SEO definido para ${path}`);
   return page;
 }
+
+/**
+ * Datos estructurados (JSON-LD) de una ficha: la app de software y sus migas de pan. No se declaran precios ni
+ * valoraciones: solo lo que la ficha ya dice. Los escribe el prerender; el navegador no los necesita.
+ */
+export function productJsonLd(product: Product): Record<string, unknown> {
+  const url = `${site.url}/productos/${product.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${url}#software`,
+        name: product.name,
+        description: product.shortDescription,
+        url,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        inLanguage: "es",
+        publisher: { "@id": `${site.url}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Catálogo", item: `${site.url}/productos` },
+          { "@type": "ListItem", position: 3, name: product.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** JSON listo para ir dentro de un `<script>`: `<` se escapa para que ningún texto pueda cerrar la etiqueta. */
+export function jsonLdScript(data: Record<string, unknown>): string {
+  return `<script type="application/ld+json" data-producto>${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
