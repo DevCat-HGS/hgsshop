@@ -198,6 +198,21 @@ test("el reporte del día resume las ventas y se exporta a CSV", async ({ page }
   expect(text.trim().split("\r\n")).toHaveLength(7);
 });
 
+test("el reporte muestra propinas por mesero y no deja cerrar la caja con mesas abiertas", async ({ page }) => {
+  await openDemo(page, "reporte");
+  const tips = page.getByRole("table", { name: "Propinas por mesero" });
+  await expect(tips).toBeVisible();
+  await expect(tips.getByRole("row")).not.toHaveCount(1);
+
+  const form = page.getByRole("form", { name: "Cerrar la caja" });
+  await expect(form).toContainText("Efectivo esperado hoy");
+  await form.getByRole("button", { name: "Cerrar caja" }).click();
+  await expect(form.getByRole("alert")).toContainText(/mesas? abiertas?/);
+  await form.getByLabel("Efectivo contado en caja").fill("1000");
+  await expect(form.getByRole("alert")).toHaveCount(0);
+  await expect(page.getByRole("list", { name: "Cierres de hoy" })).toHaveCount(0);
+});
+
 test("mover y juntar mesas", async ({ page }) => {
   await openDemo(page);
   await page.getByRole("button", { name: /^Mesa 7, ocupada/ }).click();

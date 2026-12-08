@@ -5,7 +5,11 @@ import {
   allocate,
   billTotals,
   buildSeed,
+  cashExpected,
   closeBill,
+  closeCash,
+  closesOfDay,
+  differenceText,
   dayReport,
   delayLevel,
   elapsedMs,
@@ -25,14 +29,17 @@ import {
   splitByItems,
   splitEqual,
   subtotal,
+  tipsByWaiter,
   suggestedTip,
   ticketElapsed,
+  validateCashClose,
   validateDish,
   validateGuests,
   validateSend,
   WARN_AFTER,
   type Dish,
   type Line,
+  type Sale,
   type Table,
   type Ticket,
 } from "./data";
@@ -274,5 +281,52 @@ describe("carta y semilla", () => {
     expect(seed.tickets.some((t) => delayLevel(t, NOW) === "late")).toBe(true);
     expect(seed.tables.some((t) => t.status === "reserved")).toBe(true);
     for (const l of seed.lines) expect(seed.tickets.some((t) => t.id === l.ticketId)).toBe(true);
+  });
+});
+
+describe("cierre de caja y propinas", () => {
+  const sale = (id: string, waiter: string, subtotal: number, tip: number, cash: number, at = NOW): Sale =>
+    ({ id, closedAt: at, tableName: "Mesa 1", guests: 2, items: [], subtotal, tip, total: subtotal + tip, tickets: 1, waiter, payments: [{ label: "Persona 1", method: "cash", amount: cash }, { label: "Persona 2", method: "card", amount: subtotal + tip - cash }] });
+  const sales = [sale("a", "Camila", 40_000, 4_000, 30_000), sale("b", "Camila", 20_000, 2_000, 0), sale("c", "", 10_000, 0, 10_000), sale("old", "Marta", 99_000, 9_900, 99_000, NOW - 2 * 86_400_000)];
+
+  it("agrupa propinas por mesero solo con el día de hoy y deja \"Sin asignar\"", () => {
+    const rows = tipsByWaiter(sales, NOW);
+    expect(rows[0]).toEqual({ waiter: "Camila", bills: 2, sales: 60_000, tips: 6_000 });
+    expect(rows.find((r) => r.waiter === "Sin asignar")).toMatchObject({ bills: 1, tips: 0 });
+    expect(rows.some((r) => r.waiter === "Marta")).toBe(false);
+  });
+
+  it("el efectivo esperado suma solo pagos en efectivo de hoy", () => {
+    expect(cashExpected(sales, NOW)).toBe(40_000);
+  });
+
+  it("no deja cerrar con mesas abiertas, sin cuentas o con un valor inválido", () => {
+    expect(validateCashClose("40000", 2, 3)).toMatch(/2 mesas abiertas/);
+    expect(validateCashClose("40000", 1, 3)).toMatch(/1 mesa abierta/);
+    expect(validateCashClose("40000", 0, 0)).toMatch(/ninguna cuenta/);
+    expect(validateCashClose("  ", 0, 3)).toMatch(/Escribe/);
+    expect(validateCashClose("abc", 0, 3)).toMatch(/pesos/);
+    expect(validateCashClose("0", 0, 3)).toBeNull();
+    expect(validateCashClose("40.000", 0, 3)).toBeNull();
+  });
+
+  it("calcula la diferencia: faltante, sobrante o cuadre", () => {
+    expect(closeCash(sales, "38000", NOW, "x")).toMatchObject({ expected: 40_000, counted: 38_000, difference: -2_000, bills: 3 });
+    expect(differenceText(-2_000, (n) => String(n))).toBe("Faltan 2000.");
+    expect(differenceText(500, (n) => String(n))).toBe("Sobran 500.");
+    expect(differenceText(0, String)).toBe("La caja cuadra.");
+  });
+
+  it("solo lista los cierres de hoy, el más reciente primero", () => {
+    const a = closeCash(sales, "40000", NOW, "1");
+    const b = closeCash(sales, "40000", NOW + MINUTE, "2");
+    const old = { ...a, id: "3", at: NOW - 2 * 86_400_000 };
+    expect(closesOfDay([a, old, b], NOW).map((c) => c.id)).toEqual(["2", "1"]);
+  });
+
+  it("abrir una mesa guarda el mesero y liberarla lo borra", () => {
+    const opened = openTable(tables(), "a", 2, NOW, "Marta");
+    expect(opened[0].waiter).toBe("Marta");
+    expect(releaseTable(opened, "a")[0].waiter).toBe("");
   });
 });

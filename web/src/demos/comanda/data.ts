@@ -69,7 +69,13 @@ export interface Table {
   mergedInto: string | null;
   /** Nota de la reserva ("Familia Pardo · 8:30 p. m."); solo con estado reservada. */
   reservation: string;
+  /** Quién atiende la mesa mientras está abierta (de `WAITERS`). Vacío o ausente: sin asignar. */
+  waiter?: string;
 }
+
+/** Meseros ficticios del restaurante. */
+export const WAITERS = ["Camila", "Julián", "Marta"];
+export const NO_WAITER = "Sin asignar";
 
 /** `held`: tiempo siguiente en espera, todavía no se lanza a cocina. */
 export type TicketStatus = "held" | "new" | "preparing" | "ready" | "delivered";
@@ -138,6 +144,8 @@ export interface Sale {
   total: number;
   payments: Payment[];
   tickets: number;
+  /** Mesero que atendió la mesa. */
+  waiter?: string;
 }
 
 /* ------------------------------------------------------------------------------------------------ Dinero */
@@ -277,8 +285,8 @@ export function validateGuests(guests: number, seats: number): string | null {
 }
 
 /** Abre una mesa libre o reservada con `guests` personas. */
-export function openTable(tables: Table[], id: string, guests: number, now: number): Table[] {
-  return tables.map((t) => (t.id === id && (t.status === "free" || t.status === "reserved") ? { ...t, status: "occupied", guests, openedAt: now, reservation: "" } : t));
+export function openTable(tables: Table[], id: string, guests: number, now: number, waiter = ""): Table[] {
+  return tables.map((t) => (t.id === id && (t.status === "free" || t.status === "reserved") ? { ...t, status: "occupied", guests, openedAt: now, reservation: "", waiter } : t));
 }
 
 export function requestBill(tables: Table[], id: string): Table[] {
@@ -290,7 +298,7 @@ export function reopenTable(tables: Table[], id: string): Table[] {
   return tables.map((t) => (t.id === id && t.status === "bill" ? { ...t, status: "occupied" } : t));
 }
 
-const FREE_TABLE = (t: Table): Table => ({ ...t, status: "free", guests: 0, openedAt: null, mergedInto: null, reservation: "" });
+const FREE_TABLE = (t: Table): Table => ({ ...t, status: "free", guests: 0, openedAt: null, mergedInto: null, reservation: "", waiter: "" });
 
 /** Libera una mesa y las que tenía juntadas. Las reservas de otras mesas no se tocan. */
 export function releaseTable(tables: Table[], id: string): Table[] {
@@ -438,6 +446,7 @@ export function closeBill(
     total: totals.total,
     payments,
     tickets: tickets.filter((t) => t.tableId === tableId).length,
+    waiter: table?.waiter || "",
   };
   return {
     sale,
@@ -457,6 +466,69 @@ export function paymentsMatch(payments: Payment[], total: number): boolean {
 export function salesOfDay(sales: Sale[], now: number): Sale[] {
   const start = startOfDay(now);
   return sales.filter((s) => s.closedAt >= start && s.closedAt < start + 86_400_000);
+}
+
+export interface WaiterTips {
+  waiter: string;
+  bills: number;
+  /** Ventas sin propina. */
+  sales: number;
+  tips: number;
+}
+
+/** Propinas del día por mesero, de mayor a menor; las cuentas sin mesero van a "Sin asignar". */
+export function tipsByWaiter(sales: Sale[], now: number): WaiterTips[] {
+  const rows = new Map<string, WaiterTips>();
+  for (const s of salesOfDay(sales, now)) {
+    const waiter = s.waiter || NO_WAITER;
+    const row = rows.get(waiter) ?? { waiter, bills: 0, sales: 0, tips: 0 };
+    row.bills += 1;
+    row.sales += s.subtotal;
+    row.tips += s.tip;
+    rows.set(waiter, row);
+  }
+  return [...rows.values()].sort((a, b) => b.tips - a.tips || a.waiter.localeCompare(b.waiter, "es"));
+}
+
+/** Efectivo que debería haber en la caja por lo cobrado hoy (propina en efectivo incluida). */
+export function cashExpected(sales: Sale[], now: number): number {
+  return salesOfDay(sales, now).reduce((sum, s) => sum + s.payments.filter((p) => p.method === "cash").reduce((n, p) => n + p.amount, 0), 0);
+}
+
+/** Cierre de caja: lo esperado contra lo contado. `difference` > 0 es sobrante y < 0 es faltante. */
+export interface CashClose {
+  id: string;
+  at: number;
+  expected: number;
+  counted: number;
+  difference: number;
+  bills: number;
+}
+
+export function differenceText(difference: number, money: (n: number) => string): string {
+  if (difference === 0) return "La caja cuadra.";
+  return difference > 0 ? `Sobran ${money(difference)}.` : `Faltan ${money(-difference)}.`;
+}
+
+/** Texto de error si el cierre no puede hacerse todavía; `null` si se puede. */
+export function validateCashClose(countedText: string, openTables: number, bills: number): string | null {
+  if (openTables > 0) return `Todavía hay ${openTables} ${openTables === 1 ? "mesa abierta" : "mesas abiertas"}: cóbralas antes de cerrar la caja.`;
+  if (bills === 0) return "Hoy no se ha cobrado ninguna cuenta: no hay nada que cerrar.";
+  if (countedText.trim() === "") return "Escribe cuánto efectivo contaste (puede ser 0).";
+  if (parseAmount(countedText) === null) return "El efectivo debe ser un valor en pesos, sin letras ni decimales.";
+  if ((parseAmount(countedText) as number) > 999_999_999) return "Ese valor es demasiado alto.";
+  return null;
+}
+
+export function closeCash(sales: Sale[], countedText: string, now: number, id: string): CashClose {
+  const expected = cashExpected(sales, now);
+  const counted = parseAmount(countedText) ?? 0;
+  return { id, at: now, expected, counted, difference: counted - expected, bills: salesOfDay(sales, now).length };
+}
+
+export function closesOfDay(closes: CashClose[], now: number): CashClose[] {
+  const start = startOfDay(now);
+  return closes.filter((c) => c.at >= start && c.at < start + 86_400_000).sort((a, b) => b.at - a.at);
 }
 
 export interface DayReport {
@@ -519,6 +591,7 @@ export interface Seed {
   lines: Line[];
   tickets: Ticket[];
   sales: Sale[];
+  closes: CashClose[];
 }
 
 function tableSeed(id: number, seats: number, patch: Partial<Table> = {}): Table {
@@ -553,7 +626,7 @@ function blankTables(): Table[] {
 }
 
 export function buildSeed(now: number = Date.now()): Seed {
-  if (isBlankStart(SLUG)) return { tables: blankTables(), dishes: [], lines: [], tickets: [], sales: [] };
+  if (isBlankStart(SLUG)) return { tables: blankTables(), dishes: [], lines: [], tickets: [], sales: [], closes: [] };
 
   const dish = (n: number) => SEED_DISHES.find((d) => d.id === `d-${n}`)!;
   const line = (id: string, tableId: string, n: number, qty: number, ticketId: string, course: number, extra: Partial<Line> = {}): Line => ({
@@ -581,13 +654,13 @@ export function buildSeed(now: number = Date.now()): Seed {
   });
 
   const tables: Table[] = [
-    tableSeed(1, 4, { status: "occupied", guests: 3, openedAt: now - 38 * MINUTE }),
-    tableSeed(2, 2, { status: "occupied", guests: 2, openedAt: now - 22 * MINUTE }),
+    tableSeed(1, 4, { status: "occupied", guests: 3, openedAt: now - 38 * MINUTE, waiter: "Camila" }),
+    tableSeed(2, 2, { status: "occupied", guests: 2, openedAt: now - 22 * MINUTE, waiter: "Julián" }),
     tableSeed(3, 2),
-    tableSeed(4, 4, { status: "bill", guests: 4, openedAt: now - 70 * MINUTE }),
+    tableSeed(4, 4, { status: "bill", guests: 4, openedAt: now - 70 * MINUTE, waiter: "Marta" }),
     tableSeed(5, 4, { status: "reserved", reservation: "Familia Pardo · 8:30 p. m." }),
     tableSeed(6, 6),
-    tableSeed(7, 2, { status: "occupied", guests: 2, openedAt: now - 6 * MINUTE }),
+    tableSeed(7, 2, { status: "occupied", guests: 2, openedAt: now - 6 * MINUTE, waiter: "Camila" }),
     tableSeed(8, 4),
   ];
 
@@ -646,8 +719,9 @@ export function buildSeed(now: number = Date.now()): Seed {
       total: sub + tip,
       payments: [{ label: "Cuenta completa", method: h.method, amount: sub + tip }],
       tickets: h.tickets,
+      waiter: WAITERS[i % WAITERS.length],
     };
   });
 
-  return { tables, dishes: SEED_DISHES, lines, tickets, sales };
+  return { tables, dishes: SEED_DISHES, lines, tickets, sales, closes: [] };
 }

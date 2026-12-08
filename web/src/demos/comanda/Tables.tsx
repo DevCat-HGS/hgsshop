@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { formatMoney } from "@/demos/kit/format";
 import { Dialog, Empty, Field, FormError, inputClass, Pill, type Tone } from "@/demos/kit/ui";
-import { billTotals, formatMinutes, openTable, seatsOf, TABLE_STATUS_LABEL, tableLabel, validateGuests, visibleTables, type Table, type TableStatus } from "./data";
+import { billTotals, formatMinutes, openTable, seatsOf, TABLE_STATUS_LABEL, tableLabel, validateGuests, visibleTables, WAITERS, type Table, type TableStatus } from "./data";
 import { BillDialog } from "./Bill";
 import { OrderPanel } from "./OrderPanel";
 import type { ComandaStore } from "./store";
@@ -86,9 +86,9 @@ export function Tables({ store, notify, selectedId, onSelect }: { store: Comanda
         table={opening}
         seats={opening ? seatsOf(tables, opening.id) : 0}
         onClose={() => setOpening(null)}
-        onOpen={(guests) => {
+        onOpen={(guests, waiter) => {
           if (!opening) return;
-          store.setTables((list) => openTable(list, opening.id, guests, store.clock()));
+          store.setTables((list) => openTable(list, opening.id, guests, store.clock(), waiter));
           notify(`${opening.name} abierta`);
           onSelect(opening.id);
           setOpening(null);
@@ -133,7 +133,7 @@ function ServiceSummary({ store, onSelect }: { store: ComandaStore; onSelect: (i
               <button type="button" onClick={() => onSelect(t.id)} className="flex w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left hover:bg-surface-hover">
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold text-text">{tableLabel(tables, t.id)}</span>
-                  <span className="block text-[12px] text-text-muted">{t.status === "bill" ? "Pidió la cuenta" : t.openedAt ? formatMinutes(now - t.openedAt) : "Recién abierta"}</span>
+                  <span className="block text-[12px] text-text-muted">{[t.waiter, t.status === "bill" ? "Pidió la cuenta" : t.openedAt ? formatMinutes(now - t.openedAt) : "Recién abierta"].filter(Boolean).join(" · ")}</span>
                 </span>
                 <span className="shrink-0 text-sm font-semibold tabular-nums text-text">{formatMoney(total)}</span>
               </button>
@@ -146,8 +146,9 @@ function ServiceSummary({ store, onSelect }: { store: ComandaStore; onSelect: (i
   );
 }
 
-function OpenTableDialog({ table, seats, onClose, onOpen }: { table: Table | null; seats: number; onClose: () => void; onOpen: (guests: number) => void }) {
+function OpenTableDialog({ table, seats, onClose, onOpen }: { table: Table | null; seats: number; onClose: () => void; onOpen: (guests: number, waiter: string) => void }) {
   const [text, setText] = useState("");
+  const [waiter, setWaiter] = useState(WAITERS[0]);
   const [error, setError] = useState("");
   // Cada vez que se elige otra mesa, el formulario parte de cero (ajuste de estado durante el render).
   const [forId, setForId] = useState<string | null>(null);
@@ -161,7 +162,7 @@ function OpenTableDialog({ table, seats, onClose, onOpen }: { table: Table | nul
     const guests = Number(text);
     const problem = text.trim() === "" ? "Indica cuántas personas son (al menos 1)." : validateGuests(guests, seats);
     if (problem) return setError(problem);
-    onOpen(guests);
+    onOpen(guests, waiter);
   }
 
   return (
@@ -184,6 +185,17 @@ function OpenTableDialog({ table, seats, onClose, onOpen }: { table: Table | nul
                 aria-invalid={error ? true : undefined}
                 className={`${inputClass} min-h-12 text-base`}
               />
+            )}
+          </Field>
+          <Field label="Mesero" className="max-w-xs">
+            {(id) => (
+              <select id={id} value={waiter} onChange={(e) => setWaiter(e.target.value)} className={`${inputClass} min-h-12 text-base`}>
+                {WAITERS.map((w) => (
+                  <option key={w} value={w}>
+                    {w}
+                  </option>
+                ))}
+              </select>
             )}
           </Field>
           <FormError>{error}</FormError>
