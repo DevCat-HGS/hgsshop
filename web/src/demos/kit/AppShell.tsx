@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { CommandPalette, type Command } from "@/demos/kit/CommandPalette";
 import { themeStyle, type ProductTheme } from "@/demos/kit/themes";
+import { Dialog } from "@/demos/kit/ui";
 
 /** Props que reciben todas las demos. `embedded`: incrustada en la portada (S5), sin tocar la URL. */
 export interface DemoAppProps {
@@ -51,6 +52,33 @@ export function AppShell<V extends string>({
   logo?: ReactNode;
   children: ReactNode;
 }) {
+  const [help, setHelp] = useState(false);
+  const shortcuts = !embedded;
+
+  // Atajos de teclado: ? abre la ayuda y 1-9 saltan a cada sección. Se ignoran al escribir, con teclas modificadoras
+  // o con un diálogo abierto, para no pisar nada.
+  useEffect(() => {
+    if (!shortcuts) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (document.querySelector("dialog[open]")) return;
+      if (event.key === "?") {
+        event.preventDefault();
+        setHelp(true);
+        return;
+      }
+      const index = /^[1-9]$/.test(event.key) ? Number(event.key) - 1 : -1;
+      if (index >= 0 && index < nav.length) {
+        event.preventDefault();
+        onNavigate(nav[index].id);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [shortcuts, nav, onNavigate]);
+
   return (
     <div data-ui style={theme ? themeStyle(theme) : undefined} className="flex h-full min-h-0 flex-col bg-bg-raised text-text lg:flex-row">
       <nav aria-label={`Secciones de ${appName}`} className="shrink-0 border-b border-border bg-bg lg:flex lg:w-56 lg:flex-col lg:border-r lg:border-b-0">
@@ -83,6 +111,17 @@ export function AppShell<V extends string>({
             );
           })}
         </ul>
+        {shortcuts && (
+          <button
+            type="button"
+            onClick={() => setHelp(true)}
+            aria-keyshortcuts="?"
+            className="mx-2 mb-2 hidden items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-[13px] text-text-subtle hover:bg-surface hover:text-text-muted pointer-fine:flex"
+          >
+            Atajos de teclado
+            <kbd className="rounded-sm bg-surface-hover px-1.5 text-[12px] text-text-muted">?</kbd>
+          </button>
+        )}
         {sidebarFooter && <div className="hidden border-t border-border p-4 lg:block">{sidebarFooter}</div>}
       </nav>
 
@@ -101,6 +140,31 @@ export function AppShell<V extends string>({
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">{children}</div>
         {sidebarFooter && <div className="border-t border-border px-4 py-3 lg:hidden">{sidebarFooter}</div>}
       </div>
+      <Dialog open={help} onClose={() => setHelp(false)} title="Atajos de teclado">
+        <dl className="flex flex-col gap-2 text-sm">
+          {[
+            ["Ctrl K  (⌘ K)", "Buscar en toda la demo"],
+            ["?", "Abrir esta ayuda"],
+            ["1 – " + Math.min(nav.length, 9), "Ir a la sección de ese número"],
+            ["Esc", "Cerrar un diálogo"],
+          ].map(([keys, text]) => (
+            <div key={keys} className="flex items-center justify-between gap-4 border-b border-border pb-2 last:border-b-0 last:pb-0">
+              <dt className="text-text-muted">{text}</dt>
+              <dd>
+                <kbd className="rounded-sm bg-surface-hover px-2 py-0.5 text-[13px] whitespace-nowrap text-text">{keys}</kbd>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <ol className="mt-4 grid gap-x-6 gap-y-1 text-[13px] text-text-muted sm:grid-cols-2" aria-label="Secciones y su número">
+          {nav.slice(0, 9).map((item, i) => (
+            <li key={item.id}>
+              <kbd className="mr-2 rounded-sm bg-surface-hover px-1.5 text-text">{i + 1}</kbd>
+              {item.label}
+            </li>
+          ))}
+        </ol>
+      </Dialog>
     </div>
   );
 }

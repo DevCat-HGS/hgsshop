@@ -71,3 +71,30 @@ test("la copia de seguridad se descarga y se restaura, y rechaza la de otro prod
   await expect(dialog).toBeHidden();
   await expect(page.getByRole("navigation", { name: "Secciones de TaskPro" })).toBeVisible();
 });
+
+// Atajos de teclado del marco común (AppShell): ? abre la ayuda, 1-9 navegan, y no se activan al escribir.
+for (const { slug, nombre, segunda } of [
+  { slug: "stockflow", nombre: "StockFlow", segunda: "Productos" },
+  { slug: "pase", nombre: "Pase", segunda: "Socios" },
+]) {
+  test(`${nombre}: ? abre la ayuda de atajos y los números cambian de sección`, async ({ page }) => {
+    await page.addInitScript((s) => window.localStorage.setItem(`hgs-demo-ui:tour:${s}`, "1"), slug);
+    await page.goto(`/demos/${slug}`);
+    const nav = page.getByRole("navigation", { name: `Secciones de ${nombre}` });
+    await expect(nav).toBeVisible();
+    await page.keyboard.press("?");
+    const help = page.getByRole("dialog", { name: "Atajos de teclado" });
+    await expect(help).toBeVisible();
+    await expect(help).toContainText("Buscar en toda la demo");
+    await page.keyboard.press("Escape");
+    await expect(help).toBeHidden();
+
+    await page.keyboard.press("2");
+    await expect(nav.getByRole("button", { name: new RegExp(`^${segunda}`) })).toHaveAttribute("aria-current", "page");
+
+    // Al escribir en un campo los atajos no se disparan.
+    await page.keyboard.press("Control+k");
+    await page.getByRole("dialog").getByRole("combobox").or(page.getByRole("dialog").getByRole("textbox")).first().fill("3?");
+    await expect(page.getByRole("dialog", { name: "Atajos de teclado" })).toHaveCount(0);
+  });
+}
