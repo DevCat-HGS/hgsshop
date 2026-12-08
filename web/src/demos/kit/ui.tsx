@@ -105,7 +105,7 @@ export function Empty({ children }: { children: ReactNode }) {
 /** Tabla con desplazamiento horizontal propio: la página nunca se desborda en móvil. */
 export function Table({ label, head, children, minWidth = "40rem" }: { label: string; head: ReactNode[]; children: ReactNode; minWidth?: string }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-border bg-bg">
+    <div className="relative overflow-x-auto rounded-lg border border-border bg-bg">
       <table aria-label={label} className="w-full text-left text-sm" style={{ minWidth }}>
         <thead className="text-[13px] text-text-muted">
           <tr>

@@ -160,7 +160,7 @@ export function BoardView({
                     type="button"
                     onClick={() => onOpenTask(null, { status: column.id, projectId: projectId !== "all" ? projectId : undefined })}
                     aria-label={`Nueva tarea en ${column.label}`}
-                    className="rounded px-1.5 text-base leading-6 text-text-subtle hover:bg-surface-hover hover:text-text"
+                    className="rounded px-1.5 text-base leading-6 text-text-subtle hover:bg-surface-hover hover:text-text pointer-coarse:min-w-10"
                   >
                     +
                   </button>
