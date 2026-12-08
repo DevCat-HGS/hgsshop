@@ -14,6 +14,8 @@ export interface PageSeo {
   description: string;
   /** Ruta sin dominio. */
   path: string;
+  /** Imagen para compartir, ruta sin dominio. Si falta, se queda la genérica (`/og.jpg`). */
+  image?: string;
 }
 
 /** Páginas fijas que se indexan. Las demos (`/demos/*`) llevan noindex y no se prerenderizan. */
@@ -54,7 +56,7 @@ export const staticPageSeo: PageSeo[] = [
 ];
 
 export function productSeo(product: Product): PageSeo {
-  return { path: `/productos/${product.slug}`, title: product.name, description: product.shortDescription };
+  return { path: `/productos/${product.slug}`, title: product.name, description: product.shortDescription, image: `/og/${product.slug}.png` };
 }
 
 export function seoFor(path: string): PageSeo {

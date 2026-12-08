@@ -32,6 +32,14 @@ function render(page: PageSeo): string {
   html = replaceOnce(html, /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`, "og:url");
   html = replaceOnce(html, /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${title}" />`, "twitter:title");
   html = replaceOnce(html, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${description}" />`, "twitter:description");
+  if (page.image) {
+    // Imagen propia del producto (scripts/generate-og.ts): se cambian también tipo y texto alternativo.
+    const image = `${site.url}${page.image}`;
+    html = replaceOnce(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${image}" />`, "og:image");
+    html = replaceOnce(html, /<meta\s+property="og:image:type"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:type" content="image/png" />`, "og:image:type");
+    html = replaceOnce(html, /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${title}" />`, "og:image:alt");
+    html = replaceOnce(html, /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${image}" />`, "twitter:image");
+  }
   return html;
 }
 
@@ -40,6 +48,11 @@ for (const page of pages) {
   const folder = new URL(`.${page.path}/`, dist);
   mkdirSync(folder, { recursive: true });
   writeFileSync(new URL("index.html", folder), render(page));
+}
+
+// Cada imagen referenciada tiene que existir en dist (la genera generate-og.ts justo antes).
+for (const page of pages) {
+  if (page.image && !existsSync(new URL(`.${page.image}`, dist))) throw new Error(`prerender: falta la imagen ${page.image}`);
 }
 
 // Si algo no se escribió, el build falla: mejor eso que publicar fichas que responden 404.
