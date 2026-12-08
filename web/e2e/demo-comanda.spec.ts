@@ -213,6 +213,41 @@ test("el reporte muestra propinas por mesero y no deja cerrar la caja con mesas 
   await expect(page.getByRole("list", { name: "Cierres de hoy" })).toHaveCount(0);
 });
 
+test("con todas las mesas cobradas, la caja se cierra: cuadra o muestra el faltante, y queda en el historial", async ({ page }) => {
+  await openDemo(page, "reporte");
+  // Se dejan las mesas libres (como si ya se hubieran cobrado todas) conservando las ventas del día.
+  await page.evaluate(() => {
+    const key = "hgs-demo:comanda:mesas.v1";
+    const tables = JSON.parse(window.localStorage.getItem(key) ?? "[]") as { status: string }[];
+    window.localStorage.setItem(key, JSON.stringify(tables.map((t) => ({ ...t, status: "free" }))));
+  });
+  await page.reload();
+  await expect(page.getByRole("navigation", { name: "Secciones de Comanda" })).toBeVisible();
+
+  const form = page.getByRole("form", { name: "Cerrar la caja" });
+  const text = await form.locator("span.tabular-nums").first().innerText();
+  const expected = Number(text.replace(/[^0-9]/g, ""));
+  expect(expected).toBeGreaterThan(0);
+
+  await form.getByRole("button", { name: "Cerrar caja" }).click();
+  await expect(form.getByRole("alert")).toContainText("Escribe cuánto efectivo contaste");
+
+  await form.getByLabel("Efectivo contado en caja").fill(String(expected - 5000));
+  await form.getByRole("button", { name: "Cerrar caja" }).click();
+  const history = page.getByRole("list", { name: "Cierres de hoy" });
+  await expect(history.getByRole("listitem")).toHaveCount(1);
+  await expect(history).toContainText("Faltan");
+  await expect(form.getByLabel("Efectivo contado en caja")).toHaveValue("");
+
+  await form.getByLabel("Efectivo contado en caja").fill(String(expected));
+  await form.getByRole("button", { name: "Cerrar caja" }).click();
+  await expect(history.getByRole("listitem")).toHaveCount(2);
+  await expect(history).toContainText("La caja cuadra.");
+
+  await page.reload();
+  await expect(page.getByRole("list", { name: "Cierres de hoy" }).getByRole("listitem")).toHaveCount(2);
+});
+
 test("mover y juntar mesas", async ({ page }) => {
   await openDemo(page);
   await page.getByRole("button", { name: /^Mesa 7, ocupada/ }).click();
