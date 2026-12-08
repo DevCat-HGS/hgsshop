@@ -243,6 +243,30 @@ export const productThemes = {
       danger: "#a53249",
     },
   },
+  // Mostrador técnico: turquesa agua y espuma. Esquinas casi rectas (2 px), como la ficha de un equipo electrónico.
+  imeon: {
+    brand: "#7ad8da",
+    hover: "#95e1e2",
+    soft: "#a8e8e8",
+    radius: 2,
+    palette: {
+      bg: "#d8f2f1",
+      raised: "#eefaf9",
+      surface: "#ffffff",
+      surfaceHover: "#cdecea",
+      depth: "#bce3e1",
+      border: "#c8e6e4",
+      borderStrong: "#a9d4d2",
+      text: "#0f3235",
+      textMuted: "#34595c",
+      textSubtle: "#42676a",
+      ink: "#0b6e74",
+      contrast: "#0f3235",
+      success: "#126043",
+      warning: "#744a00",
+      danger: "#a32f47",
+    },
+  },
 } satisfies Record<string, ProductTheme>;
 
 export function themeStyle(theme: ProductTheme): CSSProperties {

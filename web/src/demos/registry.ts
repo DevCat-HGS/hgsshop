@@ -15,4 +15,5 @@ export const inAppDemos: Partial<Record<string, LazyExoticComponent<ComponentTyp
   cartera: lazy(() => import("@/demos/cartera/CarteraDemo").then((m) => ({ default: m.CarteraDemo }))),
   comanda: lazy(() => import("@/demos/comanda/ComandaDemo").then((m) => ({ default: m.ComandaDemo }))),
   pase: lazy(() => import("@/demos/pase/PaseDemo").then((m) => ({ default: m.PaseDemo }))),
+  imeon: lazy(() => import("@/demos/imeon/ImeonDemo").then((m) => ({ default: m.ImeonDemo }))),
 };

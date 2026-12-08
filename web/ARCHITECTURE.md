@@ -13,7 +13,7 @@ coinciden, el documento está desactualizado: corrígelo en el mismo cambio.
 | Rutas | `react-router-dom` 7, una ruta = un chunk | — |
 | Catálogo | Datos tipados en `src/data/`, leídos solo vía `src/lib/catalog.ts` | Fase 2: base de datos + panel |
 | Formularios | Admin del portafolio (`admin.hgsportafolio.site/api/shop-form`): guarda y envía correos | Fase 2: backend propio con la misma validación |
-| Demos | Registro en `src/demos/registry.ts`; StockFlow, Clientia, RoboAcademy y TaskPro corren en la app | Demos pesadas: subdominio propio |
+| Demos | Registro en `src/demos/registry.ts`; las nueve demos internas corren en la app (ver Demos) | Demos pesadas: subdominio propio |
 | Analítica | Capa sin proveedor (`src/lib/analytics.ts`), no envía nada | Al elegir proveedor respetuoso con la privacidad |
 | Pagos | **No existen** | Fase 4, con demanda validada |
 | Despliegue | Netlify (`netlify.toml`), Base directory `web` | — |
@@ -63,7 +63,7 @@ router.tsx              rutas; mantener sincronizado con netlify.toml y el sitem
   FlowAuto (`/productos/flowauto/ejemplos`, datos en `src/data/flowExamples.ts`, diagramas en `FlowDiagram`).
 - `website` opcional: producto ya en vivo en su propio sitio (un SaaS propio, p. ej. Imeon en imeon.shop). Su
   acción principal (`actionUrl`, "Probar 7 días gratis") reemplaza a "Contratar" en la ficha. Si el sitio exige
-  registro no hay demo pública aquí y la ficha lo dice; los datos de la ficha salen de lo que el propio sitio publica.
+  registro y no hay maqueta interna, no hay demo pública aquí y la ficha lo dice (Imeon sí tiene una maqueta, con `demo` además de `website`); los datos de la ficha salen de lo que el propio sitio publica.
 - `limitations`: obligatorio y no vacío para todo producto no disponible (lo verifica un test).
 - `isSampleContent`: marca contenido ilustrativo que debe revisarse antes del lanzamiento comercial.
 
@@ -203,12 +203,12 @@ Criterio para elegir: demos ligeras y sin backend → dentro de la app (como Tas
 base de datos o autenticación → despliegue propio en un subdominio (`demo-<producto>.…`), con su propia
 base de datos de prueba que se reinicia, nunca compartiendo datos ni credenciales con producción.
 
-Hay ocho demos internas: StockFlow, Clientia, RoboAcademy y TaskPro, más Cotizador, Cartera, Comanda y Pase (primeras versiones, en estado prototipo). Cada una es la aplicación completa,
+Hay nueve demos internas: StockFlow, Clientia, RoboAcademy y TaskPro, más Cotizador, Cartera, Comanda y Pase (primeras versiones, en estado prototipo) e Imeon (maqueta ilustrativa de un SaaS que ya existe en imeon.shop: la ficha conserva su CTA "Probar 7 días gratis" y aclara que la prueba real se hace allí con cuenta propia). Cada una es la aplicación completa,
 a pantalla completa en `/demos/<slug>` (fuera del `Layout`, con una barra de entorno de prueba). Comparten
 `src/demos/kit/`: `AppShell` (navegación), `useView` (pantalla en `?vista=`), `usePersistentState`
 (localStorage con el prefijo `hgs-demo:<slug>:`, con respaldo en memoria si no hay almacenamiento) y piezas
 de interfaz. Sin red: nada sale del navegador, y "Reiniciar datos" borra el prefijo y vuelve a montar la
-app. Lo que la demo simula (los recordatorios de Clientia, Cartera y Pase; la impresora de comandas de Comanda; el envío de cotizaciones) lo dice en pantalla y en la ficha. Cada demo trae su recorrido (`kit/tours.ts`), su tema (`kit/themes.ts`) y su `e2e/demo-<slug>.spec.ts`.
+app. Lo que la demo simula (los recordatorios de Clientia, Cartera y Pase; la impresora de comandas de Comanda; el envío de cotizaciones) lo dice en pantalla y en la ficha (Imeon, además, deja claro que es una maqueta con datos ficticios y que su verificación de IMEI no consulta fuentes oficiales). Cada demo trae su recorrido (`kit/tours.ts`), su tema (`kit/themes.ts`) y su `e2e/demo-<slug>.spec.ts`.
 Encima de las apps, la página de demo agrega:
 
 - **Recorrido** de 4 pasos en la primera visita (`kit/tours.ts`), que se puede volver a abrir desde "Acerca
@@ -286,7 +286,7 @@ implementarlo en `src/lib/analytics.ts` y ampliar `script-src`/`connect-src` en 
 
 - `npm test`: Vitest, unitarias de validación, catálogo y formato (`src/**/*.test.ts`).
 - `npm run test:e2e`: Playwright en escritorio y móvil (`e2e/`): búsqueda, filtros en la URL, estado
-  vacío, ficha de servicio sin demo fingida, 404 con `noindex`, las ocho demos (`e2e/demo-*.spec.ts`), salto de contenido con
+  vacío, ficha de servicio sin demo fingida, 404 con `noindex`, las nueve demos (`e2e/demo-*.spec.ts`), salto de contenido con
   teclado, y los dos formularios (validación, envío con etiquetas legibles, error del servidor y límite). El
   POST al admin se intercepta: el envío real se comprueba en producción.
 

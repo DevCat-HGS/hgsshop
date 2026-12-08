@@ -56,4 +56,10 @@ export const tours: Record<string, TourStep[]> = {
     { title: "Renueva una membresía", body: "En Pagos, registra el pago de un socio por vencer: el vencimiento se corre desde la fecha actual y puedes imprimir el comprobante." },
     { title: "Congela y avisa", body: "En Socios, congela una membresía y reactívala: los días congelados se suman al vencimiento. En Avisos verás los mensajes de vencimiento, simulados." },
   ],
+  imeon: [
+    { title: "Bienvenido a la maqueta de Imeon", body: "Es una maqueta ilustrativa de una tienda de iPhone ficticia en Medellín, con datos inventados guardados solo en este navegador. El producto real, con tu propia cuenta de prueba de 7 días, está en imeon.shop." },
+    { title: "Registra un equipo", body: "En Equipos, crea uno nuevo. El IMEI se valida (15 dígitos y dígito de control) y no deja repetir uno que ya existe. Cada equipo guarda un historial que solo crece." },
+    { title: "Vende con pagos mixtos", body: "En Punto de venta, busca por IMEI o código, agrega al carrito y reparte el pago entre efectivo, transferencia y tarjeta: tienen que cuadrar con el total. La venta crea la garantía del equipo." },
+    { title: "Cambia de usuario", body: "Abajo en el menú, \"Usar la demo como\" cambia de usuario. El vendedor no ve costos ni cierra la caja; en Caja, el propietario hace el arqueo del día." },
+  ],
 };

@@ -54,11 +54,22 @@ export const products: Product[] = [
       "En desarrollo o en gestión, sin fechas prometidas: factura electrónica en todos los planes, consulta de IMEI con proveedores oficiales, otros dispositivos (Android de cualquier marca, tabletas, portátiles, consolas) y modo sin internet para el punto de venta.",
     ],
     website: { url: "https://imeon.shop", actionLabel: "Probar 7 días gratis", actionUrl: "https://imeon.shop/registro" },
+    demo: {
+      url: "/demos/imeon",
+      instructions:
+        "Maqueta ilustrativa de una tienda de iPhone ficticia en Medellín, con datos inventados. Registra un equipo con su IMEI (se valida y no deja repetir uno), vende con pagos mixtos y mira la garantía que nace ligada al IMEI, abre una orden de servicio y haz el arqueo de la caja. Cambia de usuario para ver que el vendedor no ve costos ni cierra la caja. El producto real está en imeon.shop.",
+      isolation: "100% local: los datos se guardan solo en este navegador y no se envían a ningún servidor. \"Reiniciar datos\" vuelve a los de ejemplo.",
+      limitations: [
+        "Es una maqueta con datos ficticios para ver cómo se siente, no el producto real: la prueba real de 7 días se hace con tu propia cuenta en imeon.shop.",
+        "La verificación de IMEI solo registra quién y cuándo la hizo; no consulta fuentes oficiales ni garantiza que un equipo esté libre de reportes.",
+        "No incluye permutas, compras y proveedores, devoluciones ni factura electrónica, y los usuarios se eligen en un selector, sin contraseñas.",
+      ],
+    },
     faqs: [
       {
         question: "¿Puedo probarlo antes de pagar?",
         answer:
-          "Sí: hay una prueba gratuita de 7 días, sin tarjeta de crédito (solo un correo). Al terminar, la cuenta se suspende hasta que elijas un plan y no se borran tus datos. No hay una demo sin registro: la prueba se hace con tu propia cuenta en imeon.shop.",
+          "Sí: hay una prueba gratuita de 7 días, sin tarjeta de crédito (solo un correo). Al terminar, la cuenta se suspende hasta que elijas un plan y no se borran tus datos. Aquí además hay una maqueta con datos ficticios para ver cómo se siente (el botón Probar demo), pero no es el producto real: la prueba real de 7 días se hace con tu propia cuenta en imeon.shop.",
       },
       {
         question: "¿Cuánto cuesta?",
