@@ -5,6 +5,7 @@ import { FieldError, FormActions, Imei, SelectField } from "./parts";
 import { invalid } from "./a11y";
 import {
   addAbono,
+  isCashClosed,
   creditStatus,
   CREDIT_LABEL,
   CREDIT_TONE,
@@ -202,6 +203,7 @@ function SaleDetail({ sale, store, onBack, notify }: { sale: Sale; store: ImeonS
         {paying && (
           <AbonoFields
             sale={sale}
+            cashClosed={isCashClosed(store.closes, today)}
             onClose={() => setPaying(false)}
             onSave={(method, amount) => {
               const next = addAbono(sale, method, amount, currentUser, Date.now());
@@ -215,7 +217,7 @@ function SaleDetail({ sale, store, onBack, notify }: { sale: Sale; store: ImeonS
   );
 }
 
-function AbonoFields({ sale, onClose, onSave }: { sale: Sale; onClose: () => void; onSave: (method: Method, amount: number) => void }) {
+function AbonoFields({ sale, cashClosed, onClose, onSave }: { sale: Sale; cashClosed: boolean; onClose: () => void; onSave: (method: Method, amount: number) => void }) {
   const left = saleBalance(sale);
   const [amount, setAmount] = useState("");
   const [method, setMethod] = useState<Method>("efectivo");
@@ -227,7 +229,7 @@ function AbonoFields({ sale, onClose, onSave }: { sale: Sale; onClose: () => voi
       aria-label="Registrar abono"
       onSubmit={(e) => {
         e.preventDefault();
-        const problem = validateAbono(sale, amount, formatMoney);
+        const problem = validateAbono(sale, amount, formatMoney, method, cashClosed);
         setError(problem);
         if (problem) return;
         onSave(method, parseAmount(amount) as number);
@@ -251,7 +253,7 @@ function AbonoFields({ sale, onClose, onSave }: { sale: Sale; onClose: () => voi
           </>
         )}
       </Field>
-      <SelectField label="Medio de pago" value={method} onChange={(v) => setMethod(v as Method)}>
+      <SelectField label="Medio de pago" value={method} onChange={(v) => (setMethod(v as Method), setError(null))}>
         {METHODS.map((m) => (
           <option key={m} value={m}>
             {METHOD_LABEL[m]}

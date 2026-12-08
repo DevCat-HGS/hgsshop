@@ -607,8 +607,11 @@ export function buildSale(
   return { sale, warranties, devices: nextDevices };
 }
 
-/** Valida un abono a un crédito: no puede superar el saldo. */
-export function validateAbono(sale: Sale, amountText: string, money: (n: number) => string): string | null {
+/**
+ * Valida un abono a un crédito: no puede superar el saldo, y con la caja de hoy cerrada no se recibe efectivo
+ * (cambiaría un arqueo ya hecho; el propietario puede reabrir la caja, o el cliente paga por otro medio).
+ */
+export function validateAbono(sale: Sale, amountText: string, money: (n: number) => string, method: Method = "efectivo", cashClosed = false): string | null {
   if (!sale.credit) return "Esta venta fue de contado: no tiene saldo.";
   const left = saleBalance(sale);
   if (left === 0) return "El crédito ya está pagado.";
@@ -616,6 +619,7 @@ export function validateAbono(sale: Sale, amountText: string, money: (n: number)
   if (!amountText.trim()) return "Escribe el valor del abono.";
   if (amount === null || amount <= 0) return "El abono debe ser mayor que cero, en pesos enteros.";
   if (amount > left) return `El abono no puede superar el saldo (${money(left)}).`;
+  if (cashClosed && method === "efectivo") return "La caja de hoy ya está cerrada: no se recibe efectivo. Elige otro medio de pago o pide al propietario que reabra la caja.";
   return null;
 }
 

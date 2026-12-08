@@ -237,6 +237,10 @@ describe("venta con pagos mixtos", () => {
     expect(validateAbono(sale, "0", money)).toMatch(/mayor que cero/);
     expect(validateAbono(sale, "1.790.001", money)).toMatch(/no puede superar el saldo/);
     expect(validateAbono(sale, "1790000", money)).toBeNull();
+    // Con la caja cerrada no entra efectivo, pero sí otros medios.
+    expect(validateAbono(sale, "100000", money, "efectivo", true)).toMatch(/caja de hoy ya está cerrada/);
+    expect(validateAbono(sale, "100000", money, "transferencia", true)).toBeNull();
+    expect(validateAbono(sale, "100000", money, "efectivo", false)).toBeNull();
 
     const paid = addAbono(sale, "transferencia", 1_790_000, seller, NOW + 1000);
     expect(saleBalance(paid)).toBe(0);
